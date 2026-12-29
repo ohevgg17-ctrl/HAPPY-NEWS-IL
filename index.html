@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדשות טובות | Happy News</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f9fc;--ink:#14324a;--card:#fff;--sun:#ffd23f;--line:#cfe0ea;--link:#0a66a8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2233;--ink:#eaf4fa;--card:#17304a;--sun:#a87b00;--line:#2c4a66;--link:#8fd0ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,Arial,sans-serif;line-height:1.6}
+header{background:var(--sun);padding:32px 16px;text-align:center}
+h1{margin:0;font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800}
+header p{margin:4px 0 0}
+main{max-width:680px;margin:auto;padding:16px}
+label{font-weight:500}
+select{font:inherit;padding:6px 10px;margin-inline-start:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+h2{margin:0;font-size:1.25rem}
+article p{margin:6px 0}
+small{font-weight:500}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<header>
+  <h1>חדשות טובות</h1>
+  <p>Happy News: הדברים הטובים שקרו בישראל</p>
+</header>
+<main>
+  <p><strong>שימו לב:</strong> הידיעות כאן הן דוגמאות בדויות, לבדיקת העיצוב בלבד.</p>
+  <label>בחירת יום<select id="day"></select></label>
+  <div id="list"></div>
+</main>
+<script>
+// כאן נמצאות הידיעות. כל שורה היא ידיעה אחת.
+const news = [
+  {date:"2026-12-29", category:"קהילה",  title:"דוגמה: מתנדבים שיפצו גינה שכונתית", summary:"תקציר קצר של הידיעה יופיע כאן.", link:"#"},
+  {date:"2026-12-29", category:"סביבה", title:"דוגמה: ניטעו עצים חדשים בפארק עירוני", summary:"תקציר קצר של הידיעה יופיע כאן.", link:"#"},
+  {date:"2026-12-28", category:"מדע",   title:"דוגמה: תלמידים זכו בתחרות מדעים", summary:"תקציר קצר של הידיעה יופיע כאן.", link:"#"}
+];
+
+const select = document.getElementById("day");
+const list = document.getElementById("list");
+
+// רשימת הימים, מהחדש לישן
+const dates = [...new Set(news.map(n => n.date))].sort().reverse();
+for (const d of dates) {
+  select.add(new Option(new Date(d).toLocaleDateString("he-IL"), d));
+}
+
+// מציג את הידיעות של היום שנבחר
+function show() {
+  list.innerHTML = "";
+  for (const n of news.filter(n => n.date === select.value)) {
+    const card = document.createElement("article");
+    const add = (tag, text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      card.append(el);
+      return el;
+    };
+    add("small", n.category);
+    add("h2", n.title);
+    add("p", n.summary);
+    add("a", "לכתבה המלאה").href = n.link;
+    list.append(card);
+  }
+}
+
+select.addEventListener("change", show);
+show();
+</script>
+</body>
+</html>
