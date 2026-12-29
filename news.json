@@ -1,0 +1,68 @@
+{
+  "updated": "2026-12-29T21:50:00+00:00",
+  "items": [
+    {
+      "date": "2026-12-29",
+      "category": "סביבה",
+      "title": "הפריחה שכולם מחכים לה: הכלניות חוזרות לצבוע את ישראל",
+      "summary": "חוקרים מאוניברסיטת תל אביב והחברה להגנת הטבע מבקשים מהציבור לדווח היכן ראו כלניות ובאיזה צבע.",
+      "source": "מעריב",
+      "link": "https://www.maariv.co.il/news/israel/article-1403292",
+      "image": "https://images.maariv.co.il/image/upload/f_auto,fl_lossy/c_fill,g_faces:center,h_675,w_1200/1182186"
+    },
+    {
+      "date": "2026-12-28",
+      "category": "סביבה",
+      "title": "חיות את הרגע: שבלולית המדבר",
+      "summary": "היכרות קצרה עם שבלולית המדבר, במדור החיות של זווית.",
+      "source": "זווית",
+      "link": "https://www.zavit.org.il/%d7%97%d7%99%d7%95%d7%aa-%d7%90%d7%aa-%d7%94%d7%a8%d7%92%d7%a2-%d7%a9%d7%91%d7%9c%d7%95%d7%9c%d7%99%d7%aa-%d7%94%d7%9e%d7%93%d7%91%d7%a8/",
+      "image": "https://www.zavit.org.il/wp-content/uploads/2026/12/2-37AA_1.jpg"
+    },
+    {
+      "date": "2026-12-27",
+      "category": "ספורט",
+      "title": "שטיינברג ודולגופיאט נבחרו לספורטאי השנה",
+      "summary": "הוועד האולימפי מסכם שנה עם 16 מדליות באליפויות העולם ואירופה, בשמונה ענפים.",
+      "source": "ערוץ הספורט",
+      "link": "https://www.sport5.co.il/articles.aspx?FolderID=413&docID=574915",
+      "image": ""
+    },
+    {
+      "date": "2026-12-25",
+      "category": "בריאות",
+      "title": "לפצח את הסרטן: חמש פריצות דרך ב־2026 שמשנות את כללי המשחק",
+      "summary": "בין השאר: בדיקת דם ניסיונית ממכון ויצמן והאוניברסיטה העברית לגילוי מוקדם של סרטן השד. היא עדיין בשלב המחקר.",
+      "source": "ynet",
+      "link": "https://www.ynet.co.il/economy/healthy/article/sjldwxbb7l",
+      "image": "https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/12/17/SJxr00P7bW7g/SJxr00P7bW7g_0_57_1318_742_0_large.jpg"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "קהילה",
+      "title": "כמעט כל ישראלי רביעי מתנדב: התרומה למשק - 5 מיליארד שקל",
+      "summary": "כ־1.65 מיליון בני 20 ומעלה התנדבו בשנה האחרונה, לפי המועצה הישראלית להתנדבות.",
+      "source": "וואלה",
+      "link": "https://www.walla.co.il/news/israel/383964217",
+      "image": "https://img.wcdn.co.il/f_auto,q_auto,w_1200,t_54/3/5/2/8/3528314-46.png"
+    },
+    {
+      "date": "2026-11-29",
+      "category": "מדע",
+      "title": "חוקרים ישראלים מצאו דרך חדשה להפקת מימן נקי וזול יותר",
+      "summary": "צוות ממכון HIT ומאוניברסיטת אריאל שיפר חומר זול שעשוי להחליף פלטינה יקרה.",
+      "source": "ynet",
+      "link": "https://www.ynet.co.il/environment-science/article/rji4msvkxl",
+      "image": "https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/25/HJWLzgHNJ7l/HJWLzgHNJ7l_0_0_1000_563_0_large.jpg"
+    },
+    {
+      "date": "2026-11-05",
+      "category": "מדע",
+      "title": "פריצת דרך: חוקרים מהטכניון הצליחו לנתב תנועת אלקטרונים בטווחי זמן מזעריים",
+      "summary": "בעזרת פולסים של לייזר הם שלטו בכיוון התנועה, צעד לעבר אלקטרוניקה שנשלטת באור.",
+      "source": "ynet",
+      "link": "https://www.ynet.co.il/environment-science/article/hkjim3oafg",
+      "image": "https://ynet-pic1.yit.co.il/picserver6/crop_images/2026/11/05/SJBCO5KpMg/SJBCO5KpMg_0_160_1536_865_0_large.jpg"
+    }
+  ]
+}
