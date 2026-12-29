@@ -2,48 +2,70 @@
 GitHub מריץ את הקובץ הזה לבד. כתבות מימים קודמים נשארות בארכיון."""
 import html, json, re, urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 FILE = Path(__file__).with_name("news.json")
-MAX_NEW = 12          # כמה כתבות חדשות לכל היותר בכל עדכון
+MAX_NEW = 45          # כמה כתבות חדשות לכל היותר בכל עדכון
+MAX_PER_CATEGORY = 8  # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
+MAX_AGE_DAYS = 14     # כתבות ישנות יותר לא נכנסות
 IL = ZoneInfo("Asia/Jerusalem")
 
+M = "https://www.maariv.co.il/rss/"
 # (שם המקור, כתובת, מדור קבוע או None, האם כל כתבה מתאימה גם בלי מילה חיובית)
 FEEDS = [
-    ("ynet", "https://www.ynet.co.il/Integration/StoryRss2.xml", None, False),
+    ("מעריב", M + "rssfeedsmozika", "מוזיקה", True),
+    ("יוסמיוסיק", "https://yosmusic.com/feed/", "מוזיקה", True),
+    ("מעריב", M + "rssfeedsomanotvebama", "תרבות", True),
+    ("ynet", "https://www.ynet.co.il/Integration/StoryRss538.xml", "תרבות", False),
+    ("מעריב", M + "rssfeedschadashotbaarez", None, False),
+    ("מעריב", M + "rsshamekomon", None, False),
+    ("מעריב", M + "rsseducation", None, False),
+    ("מעריב", M + "rssfeedsbriotveyeoz", "בריאות", False),
+    ("מעריב", M + "rssfeedstechnologeya", "טכנולוגיה", False),
+    ("גיקטיים", "https://www.geektime.co.il/feed/", "טכנולוגיה", False),
+    ("מעריב", M + "rssfeedssport", "ספורט", False),
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
+    ("מעריב", M + "rssfeedsenvironment", "סביבה", False),
+    ("זווית", "https://www.zavit.org.il/feed/", "סביבה", True),
+    ("ynet", "https://www.ynet.co.il/Integration/StoryRss2.xml", None, False),
     ("וואלה", "https://www.walla.co.il/rss/feed/news/israel", None, False),
     ("ישראל היום", "https://www.israelhayom.co.il/rss.xml", None, False),
-    ("זווית", "https://www.zavit.org.il/feed/", "סביבה", True),
+    ("סרוגים", "https://www.srugim.co.il/feed", None, False),
 ]
 
 # כתבה נכנסת אם יש בה מילה חיובית. הסימן * אומר: כל סיומת
-GOOD = """פריצת־דרך פורץ־דרך פורצת־דרך מתנדב* התנדב* מרגש* הציל הצילה הצילו ניצל ניצלה ניצלו
+GOOD = """נכנסת־לעולם הגיע־לישראל הגיעה־לישראל פריצת־דרך פורץ־דרך פורצת־דרך מתנדב* התנדב* מרגש* הציל הצילה הצילו ניצל ניצלה ניצלו
 חילץ חילצה חילצו מדליה מדליית מדליות אליפות אלוף אלופת אלופי תרם תרמה תרמו תרומה תרומת תרומות
 פיתחו פיתח פיתחה חוקרים־ישראלים זכה־בפרס זכתה־בפרס זכו־בפרס פרס־ישראל שיא־ישראלי הישג הישגים
 החלים החלימה החלמה מחלים איחוד־מרגש התאחדו השראה פורחת פורחות פריחה פריחת כלניות סטארט־אפ סטארטאפ
-אקזיט חנוכת נחנך נחנכה הנגשה מחווה גאווה־ישראלית ראשון־מסוגו ראשונה־מסוגה חסד""".split()
+אקזיט חנוכת נחנך נחנכה הנגשה מחווה גאווה־ישראלית ראשון־מסוגו ראשונה־מסוגה חסד
+שדרוג מיזם משיק משיקה משיקים השיק השיקה השיקו בחינם זוכים זוכות זכייה פורחים מציל מצילה הצלת־חיים התרגשות נרגש* מאושר*
+חוזר־לבמה חוזרת־לבמה חגגו חוגג חוגגת חוגגים להישאר מתרשם ניצחון ניצחה ניצחו זכתה־באליפות מקום־ראשון פסטיבל תערוכה""".split()
 
 # מילה אחת מכאן מספיקה כדי לפסול את הכתבה
-BAD = """נהרג* הרוג* נרצח* רצח רוצח* נפצע* פצוע* פצועים מת מתה מתו מוות מותו מותה נפטר* נספה נספתה נספו
+BAD = """השבתה מושבת נהרג* הרוג* נרצח* רצח רוצח* נפצע* פצוע* פצועים מת מתה מתו מוות מותו מותה נפטר* נספה נספתה נספו
 פיגוע* טרור מחבל* טיל טילים רקט* ירי יריות יורה תקיפה תקיפת תקיפות תקף פצצ* פיצוץ רימון נשק מלחמה מלחמת חמאס חיזבאללה איראן
 חוות׳ים קרב לחימה חטוף חטופים חטופה שבי טבח תאונה תאונת תאונות דקיר* אונס מינית מיניות מיני הטרדה התעללות התעלל* אלימות אלימ*
 נעצר* מעצר חשוד* חשד* חשוד אישום נאשם* הורשע* משטרה המשטרתי משפט ריגול פשע פשיעה גניבה נגנב* הונאה
 שריפה הצפות שיטפון סופה אסון טראומה משבר סכנה מסוכן* אזהרה מזהיר* חשש פוליטי* כנסת ממשלה ממשלת השר השרה ח״כ ח"כים ח"כ קואליציה
 אופוזיציה בחירות נתניהו איזנקוט בנט לפיד ליברמן גולן בן־גביר סמוטריץ׳ הפגנה הפגנת הפגנות מחאה פלסטיני* מתנחל* בג״ץ בג"ץ יועמ"שית היועמ"שית
-סרטן־בבית כלבת מחלה־קשה התאבד* אובדנ* גזענות הסתה הורוסקופ מזל פרסומת הפסד הודח* איום איומים סכנת היעלמות סם סמים שלילי זיהום ז"ל שנפל שנפלו""".split()
+סרטן־בבית כלבת מחלה־קשה התאבד* אובדנ* גזענות הסתה הורוסקופ מזל פרסומת הפסד הודח* איום איומים סכנת היעלמות הלך־לעולמו הלכה־לעולמה הלכו־לעולמם הספד מתקפ* האקר* סייבר גרעיני* הברחות להברחות טראמפ תביעה נתבע* תבע תבעה חסמה
+קורס קרס קריסה השתבש לוחם פוסט־טראומה באוקטובר מדאיג* אימה אלים ונדליזם מחיר־הכבד איום־קיומי מתעלל* עלוקה כישלון נכשל נכשלה סגירה פוטרו פיטורים
+זינוק־של סיגריות נגיף לאשפוז להזדקן כולסטרול בגד בגידה תוקף תקפה תקפו שערורייה סערה הדיח חרם חרמות ערעור עבריין גנב גנבה סם סמים שלילי זיהום ז"ל שנפל שנפלו""".split()
 
 CATS = [
+    ("מוזיקה", "מוזיקה מוזיקלי* זמר זמרת זמרים שיר שירים אלבום סינגל קונצרט תזמורת אירוויזיון לאירוויזיון ג׳אז להקה להקת"),
     ("ספורט", "מדליה מדליית מדליות אליפות אלוף אלופת נבחרת אולימפי* ספורטאי* כדורגל כדורסל שחיי* ג׳ודו התעמלות"),
     ("בריאות", "רופא* רפואי* רפואה בית־החולים סרטן מחלה חולים ניתוח טיפול תרופה החלים החלימה בריאות השתלה כליה"),
     ("סביבה", "טבע פריחה פריחת פורחות פורחת כלניות חיות ציפורים שמורת אקלים סביבה ים־המלח מיחזור צב צבים"),
     ("טכנולוגיה", "סטארטאפ סטארט־אפ הייטק טכנולוגיה טכנולוגי* אקזיט שבב רובוט* בינה־מלאכותית"),
-    ("מדע", "חוקרים חוקרות מחקר מדען* מדעי* אוניברסיטת אוניברסיטה טכניון הטכניון ויצמן חלל קוונטי*"),
-    ("תרבות", "סרט מוזיקה זמר זמרת תיאטרון ספר ספרים מוזיאון אמן אמנית פסטיבל קולנוע"),
+    ("מדע", "חוקרים חוקרות מחקר מדען* מדעי* אוניברסיטת אוניברסיטה טכניון הטכניון ויצמן החלל קוונטי*"),
+    ("תרבות", "סרט תיאטרון תערוכה הצגה ספר ספרים מוזיאון אמן אמנית פסטיבל קולנוע"),
 ]
 
 
@@ -57,6 +79,7 @@ def matcher(words):
 
 
 GOOD_RE, BAD_RE = matcher(GOOD), matcher(BAD)
+SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*".split())
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
@@ -79,7 +102,7 @@ def clean(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def shorten(text, n=160):
+def shorten(text, n=600):
     text = re.sub(r"\s*(\[(…|\.\.\.)\]|Read More).*", "…", text)   # זנב אוטומטי של חלק מהאתרים
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
@@ -95,6 +118,11 @@ def feed_image(item, raw):
             return url
     m = re.search(r"<img[^>]+src=[\"']([^\"']+)", html.unescape(raw))
     return html.unescape(m.group(1)) if m else ""
+
+
+def big(url):
+    """מעדיף גרסה גדולה וחדה של התמונה."""
+    return url.replace("http://", "https://", 1).replace("h_438,w_778", "h_675,w_1200")
 
 
 def page_image(link):
@@ -113,8 +141,11 @@ def page_image(link):
 
 def read_feed(source, url, fixed, trusted):
     out = []
+    oldest = datetime.now(IL) - timedelta(days=MAX_AGE_DAYS)
     for item in ET.fromstring(get(url)).iter("item"):
-        title = clean(item.findtext("title")).strip('"') if item.findtext("title") else ""
+        title = clean(item.findtext("title"))
+        if title.startswith('"') and title.endswith('"') and title.count('"') == 2:
+            title = title[1:-1]
         link = (item.findtext("link") or "").strip()
         raw = item.findtext("description") or ""
         body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
@@ -127,11 +158,18 @@ def read_feed(source, url, fixed, trusted):
                 when = when.replace(tzinfo=IL)
         except Exception:
             when = datetime.now(IL)
+        if when < oldest:
+            continue
+        cat = fixed or category(title + " " + summary)
+        if "/culture/music/" in link:
+            cat = "מוזיקה"
+        elif source == "זווית" and SCIENCE_RE.search(title + " " + summary):
+            cat = "מדע"
         out.append((when, {
             "date": when.astimezone(IL).date().isoformat(),
-            "category": fixed or category(title + " " + summary),
+            "category": cat,
             "title": title, "summary": shorten(summary), "source": source, "link": link,
-            "image": feed_image(item, raw + body).replace("http://", "https://", 1),
+            "image": big(feed_image(item, raw + body)),
         }))
     return out
 
@@ -151,12 +189,13 @@ def main():
     if not working:
         raise SystemExit("אף מקור לא נקרא, news.json לא השתנה")
 
-    fresh = []
+    fresh, per_cat = [], Counter()
     for _, n in sorted(found, key=lambda x: x[0], reverse=True):
-        if n["link"] in known or n["title"] in known:
+        if n["link"] in known or n["title"] in known or per_cat[n["category"]] >= MAX_PER_CATEGORY:
             continue
+        per_cat[n["category"]] += 1
         known |= {n["link"], n["title"]}
-        n["image"] = n["image"] or page_image(n["link"])
+        n["image"] = n["image"] or big(page_image(n["link"]))
         fresh.append(n)
         if len(fresh) == MAX_NEW:
             break
