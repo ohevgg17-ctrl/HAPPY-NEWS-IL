@@ -183,6 +183,29 @@ footer p{margin:0;max-width:75ch;color:#d5e0ea}
   .read{padding:18px 20px 28px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.tick>div{overflow-x:auto}}
+
+/* ראש אתר קומפקטי */
+.hero{min-height:380px}
+@media(max-width:600px){.hero{min-height:400px}.slide .txt{padding-top:80px}}
+.mast{padding-bottom:12px}
+.mast .wrap{padding-block:8px;gap:14px}
+.logo{gap:12px}
+.logo img{width:84px;height:84px}
+.logo span{font-size:clamp(1rem,1.6vw,1.3rem);max-width:none}
+.tools{display:flex;width:auto;gap:8px}
+.tools input{width:200px;padding:6px 10px;font-size:.95rem}
+.lucky{padding:6px 12px;font-size:.95rem;white-space:nowrap}
+.sea{height:20px}
+.sea i{background-size:120px 20px;-webkit-mask-size:120px 20px;mask-size:120px 20px}
+.sea i:first-child{top:-5px;bottom:5px}
+nav a{padding-block:8px}
+.tick>b,.tick ul{padding-block:6px}
+@media(max-width:600px){
+  .mast .wrap{gap:8px;padding-block:6px}
+  .logo img{width:68px;height:68px}
+  .tools{width:100%}
+  .tools input{flex:1;min-width:0;width:auto}
+}
 </style>
 </head>
 <body>
