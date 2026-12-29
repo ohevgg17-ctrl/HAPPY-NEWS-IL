@@ -206,12 +206,16 @@ nav a{padding-block:8px}
   .tools{width:100%}
   .tools input{flex:1;min-width:0;width:auto}
 }
+.util .wrap{align-items:center}
+.acct{display:flex;align-items:center;gap:12px}
+#login{padding:4px 14px;border:0;border-radius:6px;background:var(--sun);color:var(--navy);font-weight:700;white-space:nowrap}
+@media(max-width:600px){#updated,#who{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
-<div class="util"><div class="wrap"><span id="today"></span><span id="updated"></span></div></div>
+<div class="util"><div class="wrap"><span id="today"></span><span class="acct"><span id="updated"></span><span id="who"></span><button type="button" id="login" hidden>כניסה / הרשמה</button></span></div></div>
 
 <header class="mast">
   <div class="wrap">
@@ -251,6 +255,7 @@ nav a{padding-block:8px}
 <footer><div class="wrap">
   <b>חדשות טובות</b>
   <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p>
+  <p><a href="privacy.html">פרטיות</a></p>
 </div></footer>
 
 <dialog id="read" aria-label="כתבה"></dialog>
@@ -455,5 +460,6 @@ load().then(data => {
   $("grid").append(el("p", "empty", "רעננו את הדף. אם זה נמשך, בדקו שהקובץ news.json נמצא ב-GitHub ליד index.html."));
 });
 </script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
