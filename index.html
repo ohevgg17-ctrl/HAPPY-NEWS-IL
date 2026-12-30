@@ -8,6 +8,14 @@
 <meta property="og:title" content="חדשות טובות">
 <meta property="og:description" content="כל הדברים הטובים שקורים בישראל, במקום אחד, בכל יום.">
 <meta property="og:locale" content="he_IL">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="חדשות טובות">
+<meta property="og:url" content="https://ohevgg17-ctrl.github.io/HAPPY-NEWS-IL/">
+<meta property="og:image" content="https://ohevgg17-ctrl.github.io/HAPPY-NEWS-IL/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="הלוגו של חדשות טובות: שמש מעל הים">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,13 +217,22 @@ nav a{padding-block:8px}
 .util .wrap{align-items:center}
 .acct{display:flex;align-items:center;gap:12px}
 #login{padding:4px 14px;border:0;border-radius:6px;background:var(--sun);color:var(--navy);font-weight:700;white-space:nowrap}
+#mine{font-weight:700;text-decoration:underline;white-space:nowrap}
 @media(max-width:600px){#updated,#who{display:none}}
+/* שיתוף ושמירה מתחת לכל כתבה */
+.mini{display:flex;gap:8px;margin-top:10px}
+.mini a,.mini button{padding:5px 12px;border:1px solid currentColor;border-radius:6px;background:none;color:var(--navy);font-size:.92rem;font-weight:600;line-height:1.5}
+.mini a:hover,.mini button:hover{background:var(--soft);color:var(--navy)}
+.mini .on,.acts .on{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.dark .mini a,.dark .mini button:not(.on){color:#fff}
+.dark .mini a:hover,.dark .mini button:not(.on):hover{color:var(--navy)}
+.side .mini,.rels .mini,.slide .mini{display:none}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
-<div class="util"><div class="wrap"><span id="today"></span><span class="acct"><span id="updated"></span><span id="who"></span><button type="button" id="login" hidden>כניסה / הרשמה</button></span></div></div>
+<div class="util"><div class="wrap"><span id="today"></span><span class="acct"><span id="updated"></span><span id="who"></span><a id="mine" href="#שמורות" hidden>הכתבות שלי</a><button type="button" id="login" hidden>כניסה / הרשמה</button></span></div></div>
 
 <header class="mast">
   <div class="wrap">
@@ -266,7 +283,9 @@ const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let news = [], shown = PAGE, timer;
-const state = {cat:"", day:"", q:""};
+const state = {cat:"", day:"", q:"", mine:false};
+// הכתבות ששמרתם. auth.js ממלא את הרשימה אחרי ההתחברות
+const mine = {ids: new Set(), user: false, toggle: () => alert("השמירה עדיין נטענת. נסו שוב בעוד רגע.")};
 
 const nice = d => new Date(d + "T12:00:00").toLocaleDateString("he-IL", {day:"numeric",month:"long",year:"numeric"});
 
@@ -299,6 +318,39 @@ function picture(n, eager){
 
 const meta = n => el("p", "meta", el("bdi", "", n.source), " · ", el("bdi", "", nice(n.date)));
 
+// מזהה קצר וקבוע לכל כתבה, לפי הקישור שלה
+function idOf(n){
+  let h = 5381;
+  for (const c of n.link) h = (h * 33 ^ c.charCodeAt(0)) >>> 0;
+  return h.toString(36);
+}
+// הקישור בוואטסאפ מוביל לכתבה באתר שלנו, ומשם לאתר המקור
+function share(n, text){
+  const a = el("a", "", text);
+  a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + location.origin + location.pathname + "?a=" + idOf(n));
+  a.target = "_blank"; a.rel = "noopener";
+  a.setAttribute("aria-label", "שיתוף בוואטסאפ: " + n.title);
+  return a;
+}
+function paint(b){
+  const on = mine.ids.has(b.dataset.save);
+  b.classList.toggle("on", on);
+  b.setAttribute("aria-pressed", on);
+  b.textContent = on ? "נשמרה" : "שמירה";
+}
+function save(n){
+  const b = btn("", () => mine.toggle(idOf(n)));
+  b.dataset.save = idOf(n);
+  paint(b);
+  return b;
+}
+// נקרא מ-auth.js כשמשהו השתנה ברשימה
+function refreshMine(){
+  $("mine").hidden = !mine.user;
+  document.querySelectorAll("[data-save]").forEach(paint);
+  if (state.mine) render();
+}
+
 // לחיצה רגילה פותחת את חלון הקריאה. Ctrl+לחיצה פותחת את אתר המקור
 function link(n, ...kids){
   const a = el("a", "", ...kids);
@@ -308,7 +360,8 @@ function link(n, ...kids){
 }
 function card(n, cls = "card", eager){
   const art = el("article", cls, link(n, picture(n, eager), el("div", "txt",
-    el("span", "cat", n.category), el("h3", "", n.title), n.summary && el("p", "body", n.summary), meta(n))));
+    el("span", "cat", n.category), el("h3", "", n.title), n.summary && el("p", "body", n.summary), meta(n))),
+    el("div", "mini", share(n, "וואטסאפ"), save(n)));
   art.dataset.c = n.category;
   return art;
 }
@@ -318,11 +371,8 @@ function read(n){
   const box = $("read"), txt = el("div", "read");
   const go = el("a", "go", "לכתבה המלאה ב", el("bdi", "", n.source));
   go.href = n.link; go.target = "_blank"; go.rel = "noopener";
-  const wa = el("a", "", "שיתוף בוואטסאפ");
-  wa.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + n.link);
-  wa.target = "_blank"; wa.rel = "noopener";
   txt.append(el("span", "cat", n.category), el("h2", "", n.title), meta(n),
-    el("p", "full", n.summary || ""), el("div", "acts", go, wa));
+    el("p", "full", n.summary || ""), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
   const rel = news.filter(x => x !== n && x.category === n.category).slice(0, 3);
   if (rel.length) txt.append(el("h3", "rel", "עוד ב" + n.category), el("div", "rels", ...rel.map(x => card(x))));
   const x = btn("×", () => box.close(), "close");
@@ -385,24 +435,25 @@ function home(){
 }
 
 function render(){
-  const isHome = !state.cat && !state.day && !state.q;
+  const isHome = !state.cat && !state.day && !state.q && !state.mine;
   clearInterval(timer); timer = 0;
   $("home").hidden = !isHome; $("list").hidden = isHome;
   if (isHome) home();
   else {
-    const items = news.filter(n =>
+    const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
       (!state.cat || n.category === state.cat) && (!state.day || n.date === state.day) &&
       (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
-    $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q :
+    $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && nice(state.day)].filter(Boolean).join(" · ");
     $("grid").replaceChildren(...items.slice(0, shown).map(n => card(n)));
-    if (!items.length) $("grid").append(el("p", "empty", "אין כאן כתבות עדיין. אפשר לבחור מדור או יום אחר."));
+    if (!items.length) $("grid").append(el("p", "empty", !state.mine ? "אין כאן כתבות עדיין. אפשר לבחור מדור או יום אחר." :
+      mine.user ? "עוד לא שמרתם כתבות. לחצו על \"שמירה\" מתחת לכתבה שאהבתם." : "כדי לראות את הכתבות ששמרתם, התחברו למעלה."));
     $("more").hidden = items.length <= shown;
   }
   $("nav").replaceChildren(...["", ...CATEGORIES].map(c => {
     const a = el("a", "", c || "ראשי");
     a.href = "#" + c;
-    if (c === state.cat) a.setAttribute("aria-current", "page");
+    if (c === state.cat && !state.mine) a.setAttribute("aria-current", "page");
     return a;
   }));
 }
@@ -411,6 +462,7 @@ function route(){
   const c = decodeURIComponent(location.hash.slice(1));
   if (c === "main") return;
   state.cat = CATEGORIES.includes(c) ? c : "";
+  state.mine = c === "שמורות";
   state.day = state.q = $("day").value = $("q").value = "";
   shown = PAGE;
   render();
@@ -442,8 +494,8 @@ async function load(){
 }
 
 $("today").textContent = new Date().toLocaleDateString("he-IL", {weekday:"long",day:"numeric",month:"long",year:"numeric"});
-$("q").oninput = e => { state.q = e.target.value.trim(); state.day = $("day").value = ""; shown = PAGE; render(); };
-$("day").onchange = e => { state.day = e.target.value; state.cat = state.q = $("q").value = ""; shown = PAGE; render(); scrollTo({top: 0}); };
+$("q").oninput = e => { state.q = e.target.value.trim(); state.mine = false; state.day = $("day").value = ""; shown = PAGE; render(); };
+$("day").onchange = e => { state.day = e.target.value; state.mine = false; state.cat = state.q = $("q").value = ""; shown = PAGE; render(); scrollTo({top: 0}); };
 $("more").onclick = () => { shown += PAGE; render(); };
 $("lucky").onclick = () => news.length && read(news[Math.floor(Math.random() * news.length)]);
 addEventListener("hashchange", route);
@@ -455,6 +507,11 @@ load().then(data => {
   for (const d of new Set(news.map(n => n.date))) $("day").add(new Option(nice(d), d));
   ticker();
   route();
+  // הגיעו מקישור ששותף: פותחים את הכתבה
+  const shared = new URLSearchParams(location.search).get("a");
+  const n = shared && news.find(n => idOf(n) === shared);
+  if (shared) history.replaceState(null, "", location.pathname + location.hash);
+  if (n) read(n);
 }).catch(() => {
   $("heading").textContent = "הכתבות לא נטענו";
   $("grid").append(el("p", "empty", "רעננו את הדף. אם זה נמשך, בדקו שהקובץ news.json נמצא ב-GitHub ליד index.html."));
