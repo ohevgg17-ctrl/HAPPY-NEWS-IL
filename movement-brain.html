@@ -21,36 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Assistant,Arial,sans-serif}
-main{max-width:1000px;margin:auto;padding:0 20px 56px}
-article>*{max-width:680px;margin-inline:auto}
-h1,h2{font-family:var(--serif);color:var(--navy);line-height:1.18;text-wrap:balance}
-h1{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;margin-block:26px 14px}
-h2{font-size:1.7rem;margin-block:46px 10px}
-.lead{font-size:1.35rem;line-height:1.6;color:#33414e;margin-block:0 12px}
-.by{color:var(--muted);font-size:1rem;margin-block:0 24px}
-.art{display:block;width:100%;max-width:1000px;height:auto;border-radius:10px;margin-block:0 30px}
-p{margin-block:0 18px}
-a{color:#0f62a8;text-underline-offset:3px}
-sup{line-height:0}
-sup a{text-decoration:none;font-size:.8em;padding:0 2px}
-.cap{margin:10px 0 30px;font-size:1rem;line-height:1.5;color:#33414e}
-figure{margin-block:14px 24px}
-figure img{display:block;width:100%;height:auto;object-fit:cover;border-radius:10px;background:#eef5fb}
-figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaption small{font-size:.875rem;color:var(--muted)}
-.src{margin-top:52px;border-top:1px solid var(--line);padding-top:4px;font-size:1rem}
-.src h2{font-size:1.3rem;margin-top:22px}
-.src ol{padding-inline-start:26px}.src li{margin-block:4px}
-.note{color:var(--muted)}
-.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.end a{padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--navy)}
-.end .home{background:var(--navy);color:#fff}
-.end .wa{background:#25d366}
-:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-</style>
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <!--ראש העמוד: נוצר ב-pages.py-->
@@ -72,33 +43,28 @@ figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaptio
 <header class="mast"><div class="wide"><a href="./"><img src="icon.svg" alt=""><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
 <nav class="menu" aria-label="מדורים"><div class="wide"><a href="./">דף הבית</a><a href="heroes.html">גיבורים בינינו</a><a href="community.html">קהילה</a><a href="music.html">מוזיקה</a><a href="culture.html">תרבות</a><a href="science.html">מדע</a><a href="health.html">בריאות</a><a href="environment.html">סביבה</a><a href="technology.html">טכנולוגיה</a><a href="sport.html">ספורט</a><a href="olympic.html">ספורט אולימפי</a><a href="animals.html">בעלי חיים</a></div></nav>
 <!--/ראש העמוד-->
-<main>
+<main class="move">
 <article>
-<h1>הליכה, משקולות, ריקוד, פינג פונג ונשימה: מה כל אחד עושה למוח</h1>
+<header class="full hero"><div>
+<div><h1>הליכה, משקולות, ריקוד, פינג פונג ונשימה: מה כל אחד עושה למוח</h1>
 <p class="lead">ברשת מסתובב פוסט שאומר בקיצור: תנועה היא תרופה. בדקנו מה המחקרים באמת מצאו על כל אחת מהפעילויות. התשובה מעודדת, וגם קצת יותר מעניינת מהסיסמה.</p>
-<p class="by"><bdi>חדשות טובTO</bdi> · 30 בדצמבר 2026</p>
-<img class="art" src="movement-brain-2.jpg" width="1200" height="675" alt="איור של מוח כחול זוהר, ולידו: הליכה למצב הרוח, משקולות לזיכרון, ריקוד לגמישות המוח, פינג פונג לחשיבה מהירה, נשימות להורדת לחץ">
-<h2>הליכה: עוזרת גם למצב הרוח</h2>
-<p>סקירה גדולה שפורסמה ב-2024 בכתב העת הרפואי BMJ חיברה תוצאות של 218 מחקרים, עם יותר מ-14 אלף אנשים שמתמודדים עם דיכאון. הליכה או ריצה קלה הפחיתו את התסמינים במידה בינונית, וגם יוגה ואימוני כוח עזרו.<sup><a href="#s1">[1]</a></sup></p>
-<p>בינואר 2026 פרסם גם ארגון המחקר הרפואי Cochrane סקירה מעודכנת, של 73 מחקרים. המסקנה: ייתכן שפעילות גופנית מקילה על תסמיני דיכאון במידה דומה לטיפול פסיכולוגי. גם ההשוואה לתרופות נראתה דומה, אבל שם הראיות חלשות יותר.<sup><a href="#s2">[2]</a></sup></p>
-<p>החוקרים בשתי הסקירות מזהירים שרבים מהמחקרים קטנים או לא מושלמים.<sup><a href="#s1">[1]</a></sup><sup><a href="#s2">[2]</a></sup> ב-Cochrane מוסיפים שזה עוזר לחלק מהאנשים, ולא לכולם.<sup><a href="#s2">[2]</a></sup></p>
-<h2>משקולות: אימון גם לזיכרון</h2>
-<p>באוניברסיטת קמפינס בברזיל עקבו אחרי 44 מבוגרים עם ירידה קלה בזיכרון ובחשיבה. חצי מהם התאמנו במשקולות פעמיים בשבוע, במשך חצי שנה. אצל מי שלא התאמנו הצטמקו אזורים במוח שקשורים לזיכרון. אצל המתאמנים האזורים האלה נשמרו בצד ימין של המוח, והם גם הצליחו יותר במבחן זיכרון.<sup><a href="#s3">[3]</a></sup></p>
-<p>זה מחקר קטן וקצר, ולכן הוא לא מוכיח שמשקולות מונעות דמנציה. הוא כן נותן סיבה טובה להמשיך לבדוק, ולהתאמן.</p>
-<h2>ריקוד: המוח לומד צעדים חדשים</h2>
-<p>במחקר בגרמניה השוו בין שתי קבוצות של בני 63 עד 80. אחת עשתה אימון כושר רגיל, והשנייה למדה במשך חצי שנה ריקודים חדשים שהלכו והסתבכו. הכושר השתפר אצל כולם באותה מידה, אבל אצל הרוקדים נמדדה עלייה בנפח של יותר אזורים במוח.<sup><a href="#s4">[4]</a></sup></p>
-<p>ומה עם הזיכרון והקשב? שתי הקבוצות השתפרו, בלי הבדל ברור ביניהן. במחקר השתתפו רק 38 אנשים.<sup><a href="#s4">[4]</a></sup> כלומר, אם אתם אוהבים לרקוד יש לכם סיבה מצוינת, ואם אתם מעדיפים כושר רגיל, גם זה טוב.</p>
-<h2>פינג פונג: לחשוב מהר</h2>
-<p>במשחק מחבטים צריך לקרוא את הכדור, להחליט ולהגיב, הכול בתוך רגע. במחקר על 64 גברים מבוגרים ובריאים, חלק שיחקו טניס שולחן במשך חצי שנה, חלק הלכו או רכבו על אופניים, והשאר לא התאמנו.<sup><a href="#s5">[5]</a></sup></p>
-<p>שחקני הטניס שולחן נעשו מהירים יותר במשימה שבה צריך לעבור בין כללים. ההולכים והרוכבים השתפרו דווקא במשימת זיכרון קשה יותר.<sup><a href="#s5">[5]</a></sup> אז אין כאן מנצח אחד: כל פעילות אימנה משהו אחר.</p>
-<h2>נשימות: להוריד הילוך</h2>
-<p>סקירה של 12 מחקרים, עם 785 משתתפים, מצאה שמי שתרגלו נשימות דיווחו על פחות לחץ ממי שלא תרגלו. ההשפעה הייתה קטנה עד בינונית, והחוקרים עצמם מבקשים לא להיסחף אחרי ההתלהבות.<sup><a href="#s6">[6]</a></sup> מצד שני, זה בחינם, ואפשר לנסות עכשיו.</p>
-<h2>אז כמה צריך לזוז?</h2>
-<p>ארגון הבריאות העולמי ממליץ למבוגרים על 150 עד 300 דקות בשבוע של פעילות במאמץ בינוני, למשל הליכה מהירה, ועל חיזוק שרירים לפחות פעמיים בשבוע.<sup><a href="#s7">[7]</a></sup></p>
-<p>רחוקים מזה? לא נורא. לפי הארגון, קצת פעילות עדיפה על כלום, ואפשר להתחיל בקטן ולהוסיף לאט.<sup><a href="#s7">[7]</a></sup> הליכה קצרה עם חבר, שיר אחד לרקוד איתו במטבח, או משחק עם הילדים הם התחלה טובה.</p>
-<h2>חשוב לדעת</h2>
-<p>תנועה יכולה לעזור מאוד, אבל היא לא מחליפה טיפול. אם אתם מטופלים, אל תפסיקו תרופות או טיפול בלי לדבר עם הרופא או הרופאה. אם יש לכם מחלה או כאבים, התייעצו לפני שמתחילים להתאמן.</p>
-<p>עובר עליכם זמן קשה? אפשר לדבר עם ער"ן, עזרה ראשונה נפשית, בטלפון <a href="tel:1201">1201</a>.</p>
+<p class="by"><bdi>חדשות טובTO</bdi> · 30 בדצמבר 2026</p></div>
+<img class="art" src="brain.webp" width="736" height="900" alt="איור של מוח כחול זוהר, במבט מלמעלה">
+<ul class="jump"><li><a href="#walk"><b>הליכה</b>למצב הרוח</a></li><li><a href="#lift"><b>משקולות</b>לזיכרון</a></li><li><a href="#dance"><b>ריקוד</b>לגמישות המוח</a></li><li><a href="#ping"><b>פינג פונג</b>לחשיבה מהירה</a></li><li><a href="#air-now"><b>נשימות</b>להורדת לחץ</a></li></ul>
+</div></header>
+<section class="act" id="walk"><div class="pic" style="--c:#cfe8fb"><svg viewBox="0 0 480 400" role="img" aria-label="איור: אדם הולך בחוץ"><circle cx="390" cy="92" r="46" fill="#ffcb2e"/><path d="M0 350V296q60-46 120-14t130-6 120 0 110 6v68z" fill="#8fbf6a"/><path d="M0 350h480v50H0z" fill="#5f9a45"/><circle cx="240" cy="86" r="27" fill="#0b2c4a"/><path d="M240 130L232 226M232 226L284 272L272 338M232 226L186 278L140 326M240 142L290 180L326 158M240 142L192 180L186 226" fill="none" stroke="#0b2c4a" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h2>הליכה: עוזרת גם למצב הרוח</h2><p class="n">218 מחקרים, יותר מ-14 אלף אנשים</p><p>סקירה גדולה שפורסמה ב-2024 בכתב העת הרפואי BMJ חיברה תוצאות של 218 מחקרים, עם יותר מ-14 אלף אנשים שמתמודדים עם דיכאון. הליכה או ריצה קלה הפחיתו את התסמינים במידה בינונית, וגם יוגה ואימוני כוח עזרו.<sup><a href="#s1">[1]</a></sup></p><p>בינואר 2026 פרסם גם ארגון המחקר הרפואי Cochrane סקירה מעודכנת, של 73 מחקרים. המסקנה: ייתכן שפעילות גופנית מקילה על תסמיני דיכאון במידה דומה לטיפול פסיכולוגי. גם ההשוואה לתרופות נראתה דומה, אבל שם הראיות חלשות יותר.<sup><a href="#s2">[2]</a></sup></p><p>החוקרים בשתי הסקירות מזהירים שרבים מהמחקרים קטנים או לא מושלמים.<sup><a href="#s1">[1]</a></sup><sup><a href="#s2">[2]</a></sup> ב-Cochrane מוסיפים שזה עוזר לחלק מהאנשים, ולא לכולם.<sup><a href="#s2">[2]</a></sup></p></div></section>
+<section class="act" id="lift"><div class="pic" style="--c:#ffcb2e"><svg viewBox="0 0 480 400" role="img" aria-label="איור: אדם מרים משקולת מעל הראש"><path d="M0 350h480v50H0z" fill="#e5a90f"/><circle cx="240" cy="140" r="27" fill="#0b2c4a"/><path d="M240 184V258M240 258L190 292L184 338M240 258L290 292L296 338M240 192L176 160L170 92M240 192L304 160L310 92" fill="none" stroke="#0b2c4a" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 88H414" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/><g fill="#c2410c"><rect x="92" y="34" width="28" height="108" rx="8"/><rect x="360" y="34" width="28" height="108" rx="8"/></g><g fill="#0b2c4a"><rect x="66" y="52" width="20" height="72" rx="7"/><rect x="394" y="52" width="20" height="72" rx="7"/></g></svg></div><div><h2>משקולות: אימון גם לזיכרון</h2><p class="n">מחקר אחד, 44 אנשים, חצי שנה</p><p>באוניברסיטת קמפינס בברזיל עקבו אחרי 44 מבוגרים עם ירידה קלה בזיכרון ובחשיבה. חצי מהם התאמנו במשקולות פעמיים בשבוע, במשך חצי שנה. אצל מי שלא התאמנו הצטמקו אזורים במוח שקשורים לזיכרון. אצל המתאמנים האזורים האלה נשמרו בצד ימין של המוח, והם גם הצליחו יותר במבחן זיכרון.<sup><a href="#s3">[3]</a></sup></p><p>זה מחקר קטן וקצר, ולכן הוא לא מוכיח שמשקולות מונעות דמנציה. הוא כן נותן סיבה טובה להמשיך לבדוק, ולהתאמן.</p></div></section>
+<section class="act" id="dance"><div class="pic" style="--c:#c2410c"><svg viewBox="0 0 480 400" role="img" aria-label="איור: זוג רוקד"><path d="M0 350h480v50H0z" fill="#8f2f08"/><g fill="#ffcb2e"><path d="M66 92v-52l34-9v52" fill="none" stroke="#ffcb2e" stroke-width="8"/><ellipse cx="55" cy="93" rx="15" ry="11"/><ellipse cx="89" cy="84" rx="15" ry="11"/><path d="M414 128V70" fill="none" stroke="#ffcb2e" stroke-width="8"/><ellipse cx="403" cy="129" rx="15" ry="11"/></g><circle cx="166" cy="112" r="27" fill="#0b2c4a"/><path d="M166 156L176 240M176 240L136 286L150 338M176 240L222 284L236 338M166 166L212 138L240 88M166 166L122 192L92 168" fill="none" stroke="#0b2c4a" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="316" cy="112" r="27" fill="#ffffff"/><path d="M316 156L306 230M306 240L286 338M306 240L350 292L364 338M316 166L270 138L240 88M316 166L358 194L392 178" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M306 196L366 282H250z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/></svg></div><div><h2>ריקוד: המוח לומד צעדים חדשים</h2><p class="n">מחקר אחד, 38 אנשים, חצי שנה</p><p>במחקר בגרמניה השוו בין שתי קבוצות של בני 63 עד 80. אחת עשתה אימון כושר רגיל, והשנייה למדה במשך חצי שנה ריקודים חדשים שהלכו והסתבכו. הכושר השתפר אצל כולם באותה מידה, אבל אצל הרוקדים נמדדה עלייה בנפח של יותר אזורים במוח.<sup><a href="#s4">[4]</a></sup></p><p>ומה עם הזיכרון והקשב? שתי הקבוצות השתפרו, בלי הבדל ברור ביניהן. במחקר השתתפו רק 38 אנשים.<sup><a href="#s4">[4]</a></sup> כלומר, אם אתם אוהבים לרקוד יש לכם סיבה מצוינת, ואם אתם מעדיפים כושר רגיל, גם זה טוב.</p></div></section>
+<section class="act" id="ping"><div class="pic" style="--c:#2f7d5b"><svg viewBox="0 0 480 400" role="img" aria-label="איור: אדם משחק טניס שולחן"><path d="M0 350h480v50H0z" fill="#205c42"/><circle cx="84" cy="118" r="27" fill="#ffffff"/><path d="M84 162L78 250M78 250L48 296L46 338M78 250L110 294L116 338M84 172L128 204L156 178M84 172L44 208L60 244" fill="none" stroke="#ffffff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M156 178L166 164" stroke="#ffcb2e" stroke-width="12" stroke-linecap="round"/><circle cx="178" cy="146" r="25" fill="#ffcb2e"/><path d="M168 258H462" stroke="#0b2c4a" stroke-width="20" stroke-linecap="round"/><path d="M200 268V340M432 268V340" stroke="#0b2c4a" stroke-width="12"/><path d="M315 248V214" stroke="#ffffff" stroke-width="8"/><path d="M212 132Q300 60 392 226" fill="none" stroke="#ffffff" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round"/><circle cx="318" cy="116" r="14" fill="#ffffff"/></svg></div><div><h2>פינג פונג: לחשוב מהר</h2><p class="n">מחקר אחד, 64 גברים, חצי שנה</p><p>במשחק מחבטים צריך לקרוא את הכדור, להחליט ולהגיב, הכול בתוך רגע. במחקר על 64 גברים מבוגרים ובריאים, חלק שיחקו טניס שולחן במשך חצי שנה, חלק הלכו או רכבו על אופניים, והשאר לא התאמנו.<sup><a href="#s5">[5]</a></sup></p><p>שחקני הטניס שולחן נעשו מהירים יותר במשימה שבה צריך לעבור בין כללים. ההולכים והרוכבים השתפרו דווקא במשימת זיכרון קשה יותר.<sup><a href="#s5">[5]</a></sup> אז אין כאן מנצח אחד: כל פעילות אימנה משהו אחר.</p></div></section>
+<section class="act" id="air-now"><div class="pic breath" id="breath" style="--c:#bfe3dc"><svg viewBox="0 0 480 400" role="img" aria-label="איור: אדם יושב ונושם, ומאחוריו עיגול שגדל וקטן"><g id="air"><circle cx="240" cy="200" r="180" fill="#8accc0"/><circle cx="240" cy="200" r="142" fill="#e4f5f1"/></g><circle cx="240" cy="122" r="27" fill="#0b2c4a"/><path d="M240 166V252M240 176L194 218L166 270M240 176L286 218L314 270M240 258L156 288L258 304M240 258L324 288L222 304" fill="none" stroke="#0b2c4a" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/></svg><p id="say">נושמים יחד דקה?</p><button type="button">להתחיל</button></div><div><h2>נשימות: להוריד הילוך</h2><p class="n">12 מחקרים, 785 אנשים</p><p>סקירה של 12 מחקרים, עם 785 משתתפים, מצאה שמי שתרגלו נשימות דיווחו על פחות לחץ ממי שלא תרגלו. ההשפעה הייתה קטנה עד בינונית, והחוקרים עצמם מבקשים לא להיסחף אחרי ההתלהבות.<sup><a href="#s6">[6]</a></sup> מצד שני, זה בחינם, ואפשר לנסות עכשיו.</p></div></section>
+<section class="full size"><div><h2>על כמה אנשים זה נבדק?</h2>
+<p>ככל שהעיגול גדול יותר, נבדקו יותר אנשים. על הליכה יש הרבה מידע. על ריקוד, משקולות ופינג פונג עוד צריך מחקרים גדולים יותר.</p>
+<ul><li><i style="--d:300px"></i><b><bdi dir="ltr">14,000+</bdi></b>הליכה ועוד פעילויות</li><li><i style="--d:71px"></i><b><bdi dir="ltr">785</bdi></b>נשימות</li><li><i style="--d:20px"></i><b><bdi dir="ltr">64</bdi></b>פינג פונג</li><li><i style="--d:17px"></i><b><bdi dir="ltr">44</bdi></b>משקולות</li><li><i style="--d:16px"></i><b><bdi dir="ltr">38</bdi></b>ריקוד</li></ul></div></section>
+<section class="row"><h2>אז כמה צריך לזוז?</h2><div><p>ארגון הבריאות העולמי ממליץ למבוגרים על 150 עד 300 דקות בשבוע של פעילות במאמץ בינוני, למשל הליכה מהירה, ועל חיזוק שרירים לפחות פעמיים בשבוע.<sup><a href="#s7">[7]</a></sup></p>
+<p><b>כך למשל יכול להיראות שבוע כזה, עם 150 דקות הליכה מהירה:</b></p>
+<ul class="week"><li>א<span>30<br>דקות</span><span class=no></span></li><li>ב<span>30<br>דקות</span><span>כוח</span></li><li>ג<span>30<br>דקות</span><span class=no></span></li><li>ד<span>30<br>דקות</span><span class=no></span></li><li>ה<span>30<br>דקות</span><span>כוח</span></li><li>ו<span class=no></span><span class=no></span></li><li>ש<span class=no></span><span class=no></span></li></ul>
+<p>רחוקים מזה? לא נורא. לפי הארגון, קצת פעילות עדיפה על כלום, ואפשר להתחיל בקטן ולהוסיף לאט.<sup><a href="#s7">[7]</a></sup> הליכה קצרה עם חבר, שיר אחד לרקוד איתו במטבח, או משחק עם הילדים הם התחלה טובה.</p></div></section>
+<section class="care"><div><h2>חשוב לדעת</h2><p>תנועה יכולה לעזור מאוד, אבל היא לא מחליפה טיפול. אם אתם מטופלים, אל תפסיקו תרופות או טיפול בלי לדבר עם הרופא או הרופאה. אם יש לכם מחלה או כאבים, התייעצו לפני שמתחילים להתאמן.</p><p>עובר עליכם זמן קשה? אפשר לדבר עם ער"ן, עזרה ראשונה נפשית, בטלפון 1201.</p></div><a class="btn" href="tel:1201">חיוג לער"ן: 1201</a></section>
 <div class="end">
 <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%94%D7%9C%D7%99%D7%9B%D7%94%2C%20%D7%9E%D7%A9%D7%A7%D7%95%D7%9C%D7%95%D7%AA%2C%20%D7%A8%D7%99%D7%A7%D7%95%D7%93%2C%20%D7%A4%D7%99%D7%A0%D7%92%20%D7%A4%D7%95%D7%A0%D7%92%20%D7%95%D7%A0%D7%A9%D7%99%D7%9E%D7%94%3A%20%D7%9E%D7%94%20%D7%9B%D7%9C%20%D7%90%D7%97%D7%93%20%D7%A2%D7%95%D7%A9%D7%94%20%D7%9C%D7%9E%D7%95%D7%97%0Ahttps%3A%2F%2Fhappynewsil.com%2Fmovement-brain.html">שיתוף בוואטסאפ</a>
 <a class="home" href="./">לדף הבית</a>
@@ -122,5 +88,21 @@ figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaptio
 </main>
 <script src="stats.js"></script>
 <script>stat("/כתבות/תנועה ומוח", "תנועה ומוח: מה המחקרים אומרים");</script>
+<script>
+// תרגיל הנשימה: פנימה 4 שניות, החוצה 6, שש פעמים. לחיצה נוספת עוצרת
+{
+  const box = document.getElementById("breath"), say = document.getElementById("say"), btn = box.querySelector("button");
+  let timer = 0;
+  const stop = text => { clearTimeout(timer); timer = 0; box.classList.remove("in", "out"); say.textContent = text; btn.textContent = "עוד פעם"; };
+  const step = n => {
+    if (n === 12) return stop("יפה. איך אתם מרגישים?");
+    const inhale = n % 2 === 0;
+    box.classList.toggle("in", inhale); box.classList.toggle("out", !inhale);
+    say.textContent = inhale ? "שואפים לאט" : "נושפים לאט";
+    timer = setTimeout(step, inhale ? 4000 : 6000, n + 1);
+  };
+  btn.onclick = () => { if (timer) return stop("עצרנו. אפשר לחזור מתי שרוצים."); btn.textContent = "לעצור"; step(0); };
+}
+</script>
 </body>
 </html>
