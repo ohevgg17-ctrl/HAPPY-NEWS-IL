@@ -437,6 +437,7 @@ nav a{padding-block:8px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script src="stats.js"></script>
+<script src="show.js"></script>
 <script>
 const CATEGORIES = ["גיבורים בינינו","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","ספורט אולימפי","בעלי חיים"];
 const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", OLYMPIC = "ספורט אולימפי", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
@@ -615,6 +616,7 @@ function home(){
   $("home").replaceChildren(
     el("div", "wrap daily", el("header", "", el("h1", "", "הטוב של " + day), el("p", "", NUM[list.length] + " שבחרנו להיום. קוראים, מחייכים, וזהו.")),
       ...all.slice(0, 3), trio, ...all.slice(6)),
+    el("div", "wrap", showBox()),
     el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
       el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
     el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
