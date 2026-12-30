@@ -240,8 +240,7 @@ nav a{padding-block:8px}
 .story .pic{aspect-ratio:3/2;border-radius:10px}
 .story h2{font-weight:900;font-size:clamp(1.6rem,2.7vw,2.2rem);color:var(--navy);margin:4px 0 10px}
 .story a:hover h2{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:6px}
-.story .where{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;color:var(--c)}
-.story .where b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--navy);font:900 1.1rem var(--serif)}
+.story .where{margin:0;font-weight:700;color:var(--c)}
 .story .sum{margin:0;font-size:1.12rem;max-width:58ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .story.lead{grid-template-columns:1.35fr 1fr;border:0;padding-top:0}
 .story.lead h2{font-size:clamp(2rem,3.6vw,3rem)}
@@ -267,7 +266,7 @@ nav a{padding-block:8px}
 .is-home .arch{margin-top:0;background:#fff}
 @media(max-width:800px){.story,.story.lead{grid-template-columns:1fr;padding-block:26px}.daily .story.mid>a:first-child{order:0!important}
   .trio{grid-template-columns:1fr;gap:22px;padding-block:26px}.trio .story{grid-template-columns:118px 1fr;gap:16px;align-items:start}.trio .story .pic{aspect-ratio:1}.trio .story h2{font-size:1.2rem;margin-bottom:4px}
-  .trio .where b{width:26px;height:26px;font-size:.95rem}.daily header{padding-block:10px 24px}}
+  .daily header{padding-block:10px 24px}}
 /* מדורים עם עמוד מעוצב: בעלי חיים וגיבורים בינינו */
 #list.feature .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
 #list.feature .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
@@ -534,7 +533,7 @@ function edition(){
 function story(n, i, cls){
   const art = el("article", "story " + cls,
     link(n, picture(n, i < 2)),
-    el("div", "", el("p", "where", el("b", "", String(i + 1)), n.category), link(n, el("h2", "", n.title)),
+    el("div", "", el("p", "where", n.category), link(n, el("h2", "", n.title)),
       n.summary && el("p", "sum", n.summary), meta(n), el("div", "mini", share(n, "וואטסאפ"), save(n))));
   art.dataset.c = n.category;
   return art;
