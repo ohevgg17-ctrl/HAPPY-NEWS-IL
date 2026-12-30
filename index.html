@@ -261,6 +261,12 @@ nav a{padding-block:8px}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
 #dogs{margin:0 0 24px;padding:14px 18px;border-radius:8px;background:var(--soft);font-size:1.1rem}
 #dogs a{color:var(--sea);font-weight:700;text-decoration:underline}
+#dogs p{margin:0}
+#dogs h3{margin:14px 0 8px}
+#dogs ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#dogs li a{display:grid;height:100%;box-sizing:border-box;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;text-decoration:none}
+#dogs li a:hover{border-color:var(--sea)}
+#dogs li span,#dogs .hint{color:var(--muted);font-weight:400;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -293,7 +299,9 @@ nav a{padding-block:8px}
   <div id="home"></div>
   <div id="list" class="wrap">
     <div class="bar"><h2 id="heading" aria-live="polite">טוען כתבות…</h2></div>
-    <p id="dogs" hidden>רוצים לאמץ? <a href="https://www.ynet.co.il/environment-science/article/sk00zxmt117e" target="_blank" rel="noopener">מדור האימוץ השבועי של ynet</a> מציג כלבים (וגם חתולים) מעמותות ברחבי הארץ. אפשר לפנות גם לכלבייה העירונית באזור שלכם.</p>
+    <div id="dogs" hidden><p>רוצים לאמץ? <a href="https://www.ynet.co.il/environment-science/article/sk00zxmt117e" target="_blank" rel="noopener">מדור האימוץ השבועי של ynet</a> מציג כלבים (וגם חתולים) מעמותות ברחבי הארץ.</p>
+      <h3>איפה מאמצים</h3><ul><li><a href="https://www.sospets.co.il/dogs-adopting" target="_blank" rel="noopener"><b>SOS חיות</b><span>אזור הרצליה</span></a></li><li><a href="https://www.letlive.org.il/" target="_blank" rel="noopener"><b>תנו לחיות לחיות</b><span>כפר רות</span></a></li><li><a href="https://herzelialovesanimals.org/" target="_blank" rel="noopener"><b>הרצליה ונתניה אוהבות חיות</b><span>השרון</span></a></li><li><a href="https://www.petprotect.org.il/adopt-dog" target="_blank" rel="noopener"><b>צער בעלי חיים חיפה</b><span>חיפה</span></a></li><li><a href="https://www.klavlove.co.il/ourdogs" target="_blank" rel="noopener"><b>כלבלאב</b><span>צפון</span></a></li><li><a href="https://www.tel-aviv.gov.il/Residents/Environment/Pages/DogsAdoption.aspx" target="_blank" rel="noopener"><b>הכלבייה העירונית תל אביב-יפו</b><span>תל אביב</span></a></li><li><a href="https://yad4.co.il/" target="_blank" rel="noopener"><b>לוח אימוץ יד4</b><span>כל הארץ</span></a></li></ul>
+      <p class="hint">ימי האימוץ, העלויות ותנאי ההתאמה שונים בין המקומות. כדאי לבדוק באתר שלהם לפני שמגיעים.</p></div>
     <section class="grid" id="grid"></section>
     <button class="more" id="more" type="button" hidden>עוד כתבות</button>
   </div>
