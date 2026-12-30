@@ -52,3 +52,44 @@ function showBox(){
   new IntersectionObserver(([e]) => box.classList.toggle("away", !e.isIntersecting)).observe(box);
   return box;
 }
+// אותה פרסומת בגדול, כשנכנסים לדף הבית. פעם אחת ביום לכל מבקר, ונסגרת ב-X, ב-Esc או בלחיצה מחוץ לה
+function showPopup(){
+  const today = new Date().toLocaleDateString("en-CA");
+  try { if (localStorage.getItem("show-seen") === today) return; } catch { return; }
+  const box = showBox();
+  if (!box || document.querySelector("dialog[open]")) return;
+  document.head.insertAdjacentHTML("beforeend", `<style>
+#show{width:min(1000px,calc(100% - 24px));max-height:calc(100dvh - 24px);background:#1c0f1a;border-radius:12px;overflow:auto;box-shadow:0 0 0 2px #ffd98a,0 30px 90px #000c}
+#show::backdrop{background:#0b0610d9;animation:dim .4s}
+#show[open]{animation:pop .55s cubic-bezier(.16,1,.3,1)}
+@keyframes dim{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.72) translateY(60px)}}
+#show .stage{margin:0;border-radius:0;padding:76px 48px 48px;min-height:min(560px,calc(100dvh - 24px))}
+#show .stage h2{font-size:clamp(3.2rem,8vw,6rem)}
+#show .stage .tag{top:22px}
+#show .stage .stop{top:18px;inset-inline-end:78px}
+#show .top{position:sticky;top:0;z-index:2;height:0}
+#show .x{position:absolute;top:12px;inset-inline-end:12px;width:52px;height:52px;border:0;border-radius:50%;background:#ffd98a;color:#1c0f1a;cursor:pointer;display:grid;place-items:center}
+#show .x svg{width:26px;height:26px;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+#show .x:hover{background:#fff}#show .x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){#show .stage{padding:72px 22px 28px}#show .stage p{line-height:1.45}}
+@media(prefers-reduced-motion:reduce){#show[open],#show::backdrop{animation:none}}
+</style>`);
+  const win = document.createElement("dialog");
+  win.id = "show";
+  win.setAttribute("aria-label", "פרסומת להצגה השתקפויות");
+  const x = document.createElement("button");
+  x.type = "button"; x.className = "x"; x.autofocus = true;
+  x.setAttribute("aria-label", "סגירת הפרסומת");
+  x.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>`;
+  x.onclick = () => win.close();
+  const top = document.createElement("div");   // נשאר למעלה גם כשגוללים בתוך הפרסומת
+  top.className = "top"; top.append(x);
+  win.append(top, box);
+  win.onclick = e => { if (e.target === win) win.close(); };
+  win.onclose = () => { document.body.classList.remove("lock"); win.remove(); };
+  document.body.append(win);
+  document.body.classList.add("lock");
+  win.showModal();
+  try { localStorage.setItem("show-seen", today); } catch {}
+  stat("פרסומת/השתקפויות קפצה", "פרסומת קופצת: השתקפויות", true);
+}

@@ -779,6 +779,7 @@ load().then(data => {
   const n = shared && news.find(n => idOf(n) === shared);
   if (shared) history.replaceState(null, "", location.pathname + location.hash);
   if (n) read(n);
+  else if (!state.cat && !state.mine) setTimeout(() => state.cat || state.mine || state.q || state.day || showPopup(), 700);
 }).catch(() => {
   $("heading").textContent = "הכתבות לא נטענו";
   $("grid").append(el("p", "empty", "רעננו את הדף. אם זה נמשך, בדקו שהקובץ news.json נמצא ב-GitHub ליד index.html."));
