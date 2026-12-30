@@ -21,36 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Assistant,Arial,sans-serif}
-main{max-width:1000px;margin:auto;padding:0 20px 56px}
-article>*{max-width:680px;margin-inline:auto}
-h1,h2{font-family:var(--serif);color:var(--navy);line-height:1.18;text-wrap:balance}
-h1{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;margin-block:26px 14px}
-h2{font-size:1.7rem;margin-block:46px 10px}
-.lead{font-size:1.35rem;line-height:1.6;color:#33414e;margin-block:0 12px}
-.by{color:var(--muted);font-size:1rem;margin-block:0 24px}
-.art{display:block;width:100%;max-width:1000px;height:auto;border-radius:10px;margin-block:0 30px}
-p{margin-block:0 18px}
-a{color:#0f62a8;text-underline-offset:3px}
-sup{line-height:0}
-sup a{text-decoration:none;font-size:.8em;padding:0 2px}
-.cap{margin:10px 0 30px;font-size:1rem;line-height:1.5;color:#33414e}
-figure{margin-block:14px 24px}
-figure img{display:block;width:100%;height:auto;object-fit:cover;border-radius:10px;background:#eef5fb}
-figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaption small{font-size:.875rem;color:var(--muted)}
-.src{margin-top:52px;border-top:1px solid var(--line);padding-top:4px;font-size:1rem}
-.src h2{font-size:1.3rem;margin-top:22px}
-.src ol{padding-inline-start:26px}.src li{margin-block:4px}
-.note{color:var(--muted)}
-.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.end a{padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--navy)}
-.end .home{background:var(--navy);color:#fff}
-.end .wa{background:#25d366}
-:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-</style>
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <!--ראש העמוד: נוצר ב-pages.py-->
@@ -72,55 +43,36 @@ figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaptio
 <header class="mast"><div class="wide"><a href="./"><img src="icon.svg" alt=""><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
 <nav class="menu" aria-label="מדורים"><div class="wide"><a href="./">דף הבית</a><a href="heroes.html">גיבורים בינינו</a><a href="community.html">קהילה</a><a href="music.html">מוזיקה</a><a href="culture.html">תרבות</a><a href="science.html">מדע</a><a href="health.html">בריאות</a><a href="environment.html">סביבה</a><a href="technology.html">טכנולוגיה</a><a href="sport.html">ספורט</a><a href="olympic.html">ספורט אולימפי</a><a href="animals.html">בעלי חיים</a></div></nav>
 <!--/ראש העמוד-->
-<main>
+<main class="oly">
 <article>
-<h1>הספורטאים שהביאו לישראל מדליות ב-2026, ואולי לא שמעתם עליהם</h1>
+<header class="full hero"><div><div class="words"><h1>הספורטאים שהביאו לישראל מדליות ב-2026, ואולי לא שמעתם עליהם</h1>
 <p class="lead">אלופת עולם בת 20, חץ אחד ששווה זהב, ומי שחזרו מפציעה קשה אל הפודיום. אלה כמה מהרגעים היפים של השנה בספורט האולימפי והפראלימפי.</p>
-<p class="by"><bdi>חדשות טובTO</bdi> · 30 בדצמבר 2026</p>
-<img class="art" src="olympic-2026-team.jpg" width="1200" height="675" alt="שבעה אנשים מחייכים עם מדליות ודגל ישראל על הפודיום">
+<p class="by"><bdi>חדשות טובTO</bdi> · 30 בדצמבר 2026</p></div><img class="art" src="olympic-2026-team.jpg" width="1200" height="675" alt="שבעה אנשים מחייכים עם מדליות ודגל ישראל על הפודיום"></div></header>
 <p class="cap">ספורטאים ישראלים עם מדליות מתחרות ג'יו ג'יטסו ברזילאי של IBJJF.</p>
-
-<p>לפי הוועד האולימפי, ספורטאים ישראלים זכו השנה ב-16 מדליות באליפויות העולם ואירופה, בשמונה ענפים אולימפיים. חמש מהן היו מזהב.<sup><a href="#s1">1</a></sup> מאחורי המספרים יש אנשים ששווה להכיר.</p>
-
-<h2>תמר שטיינברג, אלופת הרוח</h2>
-<p>באליפות העולם בגלישת רוח, בספטמבר, היא ניצחה בכל ארבעת השיוטים הראשונים והובילה לאורך כל השבוע. בגמר סיימה ראשונה, ומיד אחריה עוד ישראלית: שרון קנטור, שזכתה בכסף.<sup><a href="#s2">2</a></sup></p>
-<p>שטיינברג בת 20 בלבד, וכבר מחזיקה באותה שנה גם בתואר אלופת אירופה. "הגמר הזה היה נראה כמו אליפות ישראל", אמרה אחרי הזכייה.<sup><a href="#s2">2</a></sup> בדצמבר היא נבחרה לספורטאית השנה של הוועד האולימפי.<sup><a href="#s1">1</a></sup></p>
-
-<h2>ארטיום דולגופיאט, שוב על הפודיום</h2>
-<figure><img src="athletes/dolgopyat.jpg" width="960" height="1440" loading="lazy" alt="ארטיום דולגופיאט באליפות אירופה 2022 במינכן" style="aspect-ratio:3/2;object-position:50% 14%">
-<figcaption>ארטיום דולגופיאט באליפות אירופה 2022 במינכן. <small>צילום: <bdi>Norman Seibert</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AEuropean_Championships_2022-08-21_Senior_Men_Apparatus_finals_%28Norman_Seibert%29_-_DSC_7503.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure>
-<p>המתעמל בן ה-29 זכה באוגוסט באליפות אירופה בתרגיל הקרקע, בפעם השלישית בקריירה.<sup><a href="#s3">3</a></sup> באוקטובר הוסיף ארד באליפות העולם, המדליה הרביעית שלו באליפויות עולם.<sup><a href="#s4">4</a></sup></p>
-<p>הפעם הוא לא היה הישראלי היחיד בגמר. לצידו התחרה נועם ברקוביץ', בשנתו הראשונה בבוגרים, וסיים שביעי. זו הייתה הפעם הראשונה ששני ישראלים הגיעו יחד לגמר הקרקע באליפות העולם.<sup><a href="#s5">5</a></sup></p>
-
-<h2>42 קילומטרים, ועשר שניות מהזהב</h2>
-<figure><img src="athletes/ayale.jpg" width="960" height="1179" loading="lazy" alt="גשאו איילה במרתון האולימפי בפריז, 2024" style="aspect-ratio:1/1;object-position:50% 0">
-<figcaption>גשאו איילה במרתון האולימפי בפריז, 2024. <small>צילום: <bdi>Chabe01</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AGashau_Ayale_OG2024.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure>
-<p>נבחרת המרתון זכתה באליפות אירופה הקבוצתית, בפעם השנייה ברציפות והשלישית בתולדותיה. גשאו איילה זכה גם בארד אישי בזמן של 2:09:21 שעות, עשר שניות בלבד אחרי המנצח. טדסה גטהון סיים חמישי ואיימרו עלמאיה שמיני, ושלושתם יחד הביאו לישראל את הזהב.<sup><a href="#s6">6</a></sup></p>
-
-<h2>45 שניות של רז הרשקו</h2>
-<figure><img src="athletes/hershko.jpg" width="960" height="763" loading="lazy" alt="רז הרשקו, בכחול, במשחקים האולימפיים בפריז, 2024" style="aspect-ratio:3/2;object-position:50% 50%">
-<figcaption>רז הרשקו, בכחול, במשחקים האולימפיים בפריז, 2024. <small>צילום: <bdi>Daieuxetdailleurs</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AJudo_-_%C3%89preuve_mixte_par_%C3%A9quipe_-_Phase_%C3%A9liminatoire_Mongolie_vs_Isra%C3%ABl_-_Jeux_Olympiques_2024_-_Paris_Arena_Sud_%28FR75%29_-_2024-08-03_-_22.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener"><bdi>CC BY 4.0</bdi></a>.</small></figcaption></figure>
-<p>זה כל הזמן שהג'ודאית הייתה צריכה כדי לנצח בגמר אליפות אירופה באפריל, ולזכות בתואר בפעם השנייה בקריירה.<sup><a href="#s7">7</a></sup> באוקטובר זכתה בארד באליפות העולם. בדרך לשם ניצחה את ביאטריז סוזה הברזילאית, זו שגברה עליה בגמר האולימפי בפריז.<sup><a href="#s8">8</a></sup></p>
-
-<h2>הכול על חץ אחד</h2>
-<figure><img src="athletes/dror-moshe.jpg" width="960" height="1007" loading="lazy" alt="רועי דרור ומיכאלה משה, 2024" style="aspect-ratio:3/2;object-position:50% 45%">
-<figcaption>רועי דרור ומיכאלה משה, 2024. <small>צילום: <bdi>MaskedSinger</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3ARoy_Dror_and_Mikaella_Moshe.png" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure>
-<p>בגמר הזוגות המעורבים באליפות אירופה בקשתות הובילו רועי דרור ומיכאלה משה 4:0. הצרפתים השוו ל-4:4, וההכרעה עברה לחץ אחד לכל אחד. משה ירתה אחרונה, ופגעה ב-10. כך זכתה ישראל בפעם הראשונה בזהב בתחרות הזו.<sup><a href="#s9">9</a></sup></p>
-
-<h2>הדור הבא כבר כאן</h2>
-<p>זיו שטוב וליה שפלר פתחו את אליפות העולם לנוער בשייט במקום ה-27 בשיוט הראשון. ביום האחרון הם זינקו מהמקום הרביעי לראשון, וסיימו כאלופי העולם.<sup><a href="#s10">10</a></sup></p>
-<p>גם בכדורשער, ענף פראלימפי לעיוורים וללקויי ראייה, הייתה סיבה לחגוג. באליפות העולם לנבחרות צעירות זכו גם הגברים, עד גיל 21, וגם הנשים, עד גיל 23. שתי הנבחרות סיימו עם זהב באותו יום.<sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup></p>
-
-<h2>חוזרים מהפציעה אל הזירה</h2>
-<p>עומר בראל איבד את ידו במלחמה. הוא הצטרף לטאקוונדו הפראלימפי רק בתחילת השנה, ובספטמבר כבר זכה בכסף בסבב גביע העולם בשווייץ.<sup><a href="#s13">13</a></sup></p>
-<p>דוד מסחייב, צלם לוחם שאיבד את רגלו, הכיר את הקשתות בזמן השיקום, כשעוד התנייד בכיסא גלגלים. בסוף אוקטובר הוא זכה בזהב בתחרות בינלאומית בקפריסין.<sup><a href="#s14">14</a></sup></p>
-<figure><img src="athletes/yasur.jpg" width="960" height="640" loading="lazy" alt="אסף יסעור אחרי הזכייה בזהב הפראלימפי בפריז, 2024" style="aspect-ratio:3/2;object-position:50% 50%">
-<figcaption>אסף יסעור אחרי הזכייה בזהב הפראלימפי בפריז, 2024. <small>צילום: <bdi>לילך וייס-רוזנברג, הוועד הפראלימפי</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AAsaf_Yasur_-_Paris_2024_gold_medal.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>.</small></figcaption></figure>
-<p>ובפריז העפילו אסף יסעור ועדנאן מילאד לגמר באותה תחרות גרנד פרי, בפעם הראשונה ששני ישראלים עושים זאת בטאקוונדו הפראלימפי. יסעור זכה בזהב ומילאד בכסף.<sup><a href="#s15">15</a></sup></p>
-
-<h2>ומה עכשיו?</h2>
-<p>היעד הבא הוא לוס אנג'לס 2028. עד אז יהיו עוד אליפויות, ועוד שמות שכדאי לזכור. אנחנו נמשיך לספר עליהם ב<a href="olympic.html">מדור הספורט האולימפי</a>.</p>
-
+<section class="tally"><svg viewBox="0 0 460 180" role="img" aria-label="16 מדליות, חמש מהן זהב"><path d="M417 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="430" cy="58" r="22" fill="#ffcb2e" stroke="#0b2c4a" stroke-width="5"/><path d="M361 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="374" cy="58" r="22" fill="#ffcb2e" stroke="#0b2c4a" stroke-width="5"/><path d="M305 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="318" cy="58" r="22" fill="#ffcb2e" stroke="#0b2c4a" stroke-width="5"/><path d="M249 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="262" cy="58" r="22" fill="#ffcb2e" stroke="#0b2c4a" stroke-width="5"/><path d="M193 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="206" cy="58" r="22" fill="#ffcb2e" stroke="#0b2c4a" stroke-width="5"/><path d="M137 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="150" cy="58" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M81 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="94" cy="58" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M25 12l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="38" cy="58" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M417 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="430" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M361 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="374" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M305 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="318" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M249 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="262" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M193 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="206" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M137 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="150" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M81 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="94" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/><path d="M25 104l13 26 13-26" fill="none" stroke="#1273c4" stroke-width="9"/><circle cx="38" cy="150" r="22" fill="#fff" stroke="#0b2c4a" stroke-width="5"/></svg><p>לפי הוועד האולימפי, ספורטאים ישראלים זכו השנה ב-16 מדליות באליפויות העולם ואירופה, בשמונה ענפים אולימפיים. חמש מהן היו מזהב.<sup><a href="#s1">1</a></sup> מאחורי המספרים יש אנשים ששווה להכיר.</p></section>
+<section class="ath"><div class="sheet"><span class="big">4<small>מתוך 4</small></span><span>ניצחונות בארבעת השיוטים הראשונים באליפות העולם</span></div><div><h2>תמר שטיינברג, אלופת הרוח</h2>
+<ul class="medals"><li class="g"><span><b>זהב</b>, אליפות העולם</span></li><li class="g"><span><b>זהב</b>, אליפות אירופה</span></li></ul><p>באליפות העולם בגלישת רוח, בספטמבר, היא ניצחה בכל ארבעת השיוטים הראשונים והובילה לאורך כל השבוע. בגמר סיימה ראשונה, ומיד אחריה עוד ישראלית: שרון קנטור, שזכתה בכסף.<sup><a href="#s2">2</a></sup></p><p>שטיינברג בת 20 בלבד, וכבר מחזיקה באותה שנה גם בתואר אלופת אירופה. "הגמר הזה היה נראה כמו אליפות ישראל", אמרה אחרי הזכייה.<sup><a href="#s2">2</a></sup> בדצמבר היא נבחרה לספורטאית השנה של הוועד האולימפי.<sup><a href="#s1">1</a></sup></p></div></section>
+<section class="ath"><figure><img src="athletes/dolgopyat.jpg" width="960" height="1440" loading="lazy" alt="ארטיום דולגופיאט באליפות אירופה 2022 במינכן" style="aspect-ratio:3/2;object-position:50% 14%">
+<figcaption>ארטיום דולגופיאט באליפות אירופה 2022 במינכן. <small>צילום: <bdi>Norman Seibert</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AEuropean_Championships_2022-08-21_Senior_Men_Apparatus_finals_%28Norman_Seibert%29_-_DSC_7503.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure><div><h2>ארטיום דולגופיאט, שוב על הפודיום</h2>
+<ul class="medals"><li class="g"><span><b>זהב</b>, אליפות אירופה</span></li><li class="b"><span><b>ארד</b>, אליפות העולם</span></li></ul><p>המתעמל בן ה-29 זכה באוגוסט באליפות אירופה בתרגיל הקרקע, בפעם השלישית בקריירה.<sup><a href="#s3">3</a></sup> באוקטובר הוסיף ארד באליפות העולם, המדליה הרביעית שלו באליפויות עולם.<sup><a href="#s4">4</a></sup></p><p>הפעם הוא לא היה הישראלי היחיד בגמר. לצידו התחרה נועם ברקוביץ', בשנתו הראשונה בבוגרים, וסיים שביעי. זו הייתה הפעם הראשונה ששני ישראלים הגיעו יחד לגמר הקרקע באליפות העולם.<sup><a href="#s5">5</a></sup></p></div></section>
+<section class="ath"><figure><img src="athletes/ayale.jpg" width="960" height="1179" loading="lazy" alt="גשאו איילה במרתון האולימפי בפריז, 2024" style="aspect-ratio:1/1;object-position:50% 0">
+<figcaption>גשאו איילה במרתון האולימפי בפריז, 2024. <small>צילום: <bdi>Chabe01</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AGashau_Ayale_OG2024.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure><div><h2>42 קילומטרים, ועשר שניות מהזהב</h2>
+<p class="fig"><span class="big">10</span> <span>שניות בלבד הפרידו בין גשאו איילה לבין המנצח</span></p><ul class="medals"><li class="g"><span><b>זהב</b>, אליפות אירופה, קבוצתי</span></li><li class="b"><span><b>ארד</b>, אליפות אירופה, אישי</span></li></ul><p>נבחרת המרתון זכתה באליפות אירופה הקבוצתית, בפעם השנייה ברציפות והשלישית בתולדותיה. גשאו איילה זכה גם בארד אישי בזמן של 2:09:21 שעות, עשר שניות בלבד אחרי המנצח. טדסה גטהון סיים חמישי ואיימרו עלמאיה שמיני, ושלושתם יחד הביאו לישראל את הזהב.<sup><a href="#s6">6</a></sup></p></div></section>
+<section class="ath"><figure><img src="athletes/hershko.jpg" width="960" height="763" loading="lazy" alt="רז הרשקו, בכחול, במשחקים האולימפיים בפריז, 2024" style="aspect-ratio:3/2;object-position:50% 50%">
+<figcaption>רז הרשקו, בכחול, במשחקים האולימפיים בפריז, 2024. <small>צילום: <bdi>Daieuxetdailleurs</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AJudo_-_%C3%89preuve_mixte_par_%C3%A9quipe_-_Phase_%C3%A9liminatoire_Mongolie_vs_Isra%C3%ABl_-_Jeux_Olympiques_2024_-_Paris_Arena_Sud_%28FR75%29_-_2024-08-03_-_22.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener"><bdi>CC BY 4.0</bdi></a>.</small></figcaption></figure><div><h2>45 שניות של רז הרשקו</h2>
+<p class="fig"><span class="big">45</span> <span>שניות, וגמר אליפות אירופה נגמר</span></p><ul class="medals"><li class="g"><span><b>זהב</b>, אליפות אירופה</span></li><li class="b"><span><b>ארד</b>, אליפות העולם</span></li></ul><p>זה כל הזמן שהג'ודאית הייתה צריכה כדי לנצח בגמר אליפות אירופה באפריל, ולזכות בתואר בפעם השנייה בקריירה.<sup><a href="#s7">7</a></sup> באוקטובר זכתה בארד באליפות העולם. בדרך לשם ניצחה את ביאטריז סוזה הברזילאית, זו שגברה עליה בגמר האולימפי בפריז.<sup><a href="#s8">8</a></sup></p></div></section>
+<section class="ath"><figure><img src="athletes/dror-moshe.jpg" width="960" height="1007" loading="lazy" alt="רועי דרור ומיכאלה משה, 2024" style="aspect-ratio:3/2;object-position:50% 45%">
+<figcaption>רועי דרור ומיכאלה משה, 2024. <small>צילום: <bdi>MaskedSinger</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3ARoy_Dror_and_Mikaella_Moshe.png" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>. התמונה מוצגת חתוכה.</small></figcaption></figure><div><h2>הכול על חץ אחד</h2>
+<p class="fig"><span class="big">10</span> <span>נקודות בחץ האחרון, החץ שהכריע</span></p><ul class="medals"><li class="g"><span><b>זהב</b>, אליפות אירופה, זוגות מעורבים</span></li></ul><p>בגמר הזוגות המעורבים באליפות אירופה בקשתות הובילו רועי דרור ומיכאלה משה 4:0. הצרפתים השוו ל-4:4, וההכרעה עברה לחץ אחד לכל אחד. משה ירתה אחרונה, ופגעה ב-10. כך זכתה ישראל בפעם הראשונה בזהב בתחרות הזו.<sup><a href="#s9">9</a></sup></p></div></section>
+<section class="ath"><div class="sheet"><span class="big"><small>ממקום</small>27<small>למקום</small>1</span><span>הדרך של זיו שטוב וליה שפלר באליפות העולם לנוער</span></div><div><h2>הדור הבא כבר כאן</h2>
+<p>זיו שטוב וליה שפלר פתחו את אליפות העולם לנוער בשייט במקום ה-27 בשיוט הראשון. ביום האחרון הם זינקו מהמקום הרביעי לראשון, וסיימו כאלופי העולם.<sup><a href="#s10">10</a></sup></p><p>גם בכדורשער, ענף פראלימפי לעיוורים וללקויי ראייה, הייתה סיבה לחגוג. באליפות העולם לנבחרות צעירות זכו גם הגברים, עד גיל 21, וגם הנשים, עד גיל 23. שתי הנבחרות סיימו עם זהב באותו יום.<sup><a href="#s11">11</a></sup><sup><a href="#s12">12</a></sup></p></div></section>
+<section class="full back"><h2>חוזרים מהפציעה אל הזירה</h2><div class="three">
+<div><h3>עומר בראל</h3><ul class="medals"><li class="s"><span><b>כסף</b>, גביע העולם, שווייץ</span></li></ul><p>עומר בראל איבד את ידו במלחמה. הוא הצטרף לטאקוונדו הפראלימפי רק בתחילת השנה, ובספטמבר כבר זכה בכסף בסבב גביע העולם בשווייץ.<sup><a href="#s13">13</a></sup></p></div>
+<div><h3>דוד מסחייב</h3><ul class="medals"><li class="g"><span><b>זהב</b>, תחרות בינלאומית, קפריסין</span></li></ul><p>דוד מסחייב, צלם לוחם שאיבד את רגלו, הכיר את הקשתות בזמן השיקום, כשעוד התנייד בכיסא גלגלים. בסוף אוקטובר הוא זכה בזהב בתחרות בינלאומית בקפריסין.<sup><a href="#s14">14</a></sup></p></div>
+<div><h3>יסעור ומילאד</h3><ul class="medals"><li class="g"><span><b>זהב</b>, אסף יסעור</span></li><li class="s"><span><b>כסף</b>, עדנאן מילאד</span></li></ul><figure><img src="athletes/yasur.jpg" width="960" height="640" loading="lazy" alt="אסף יסעור אחרי הזכייה בזהב הפראלימפי בפריז, 2024" style="aspect-ratio:3/2;object-position:50% 50%">
+<figcaption>אסף יסעור אחרי הזכייה בזהב הפראלימפי בפריז, 2024. <small>צילום: <bdi>לילך וייס-רוזנברג, הוועד הפראלימפי</bdi>, <a href="https://commons.wikimedia.org/wiki/File%3AAsaf_Yasur_-_Paris_2024_gold_medal.jpg" target="_blank" rel="noopener">ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener"><bdi>CC BY-SA 4.0</bdi></a>.</small></figcaption></figure><p>בפריז העפילו אסף יסעור ועדנאן מילאד לגמר באותה תחרות גרנד פרי, בפעם הראשונה ששני ישראלים עושים זאת בטאקוונדו הפראלימפי. יסעור זכה בזהב ומילאד בכסף.<sup><a href="#s15">15</a></sup></p></div>
+</div></section>
+<section class="row"><h2>ומה עכשיו?</h2><div><p>היעד הבא הוא לוס אנג'לס 2028. עד אז יהיו עוד אליפויות, ועוד שמות שכדאי לזכור. אנחנו נמשיך לספר עליהם ב<a href="olympic.html">מדור הספורט האולימפי</a>.</p></div></section>
 <div class="end">
 <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%94%D7%A1%D7%A4%D7%95%D7%A8%D7%98%D7%90%D7%99%D7%9D%20%D7%A9%D7%94%D7%91%D7%99%D7%90%D7%95%20%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%93%D7%9C%D7%99%D7%95%D7%AA%20%D7%91-2026%0Ahttps%3A%2F%2Fhappynewsil.com%2Folympic-2026.html">שיתוף בוואטסאפ</a>
 <a class="home" href="./">לדף הבית</a>

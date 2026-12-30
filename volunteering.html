@@ -21,38 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif}
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Assistant,Arial,sans-serif}
-main{max-width:1000px;margin:auto;padding:0 20px 56px}
-article>*{max-width:680px;margin-inline:auto}
-h1,h2{font-family:var(--serif);color:var(--navy);line-height:1.18;text-wrap:balance}
-h1{font-size:clamp(2rem,5.4vw,3.2rem);font-weight:900;margin-block:26px 14px}
-h2{font-size:1.7rem;margin-block:46px 10px}
-.lead{font-size:1.35rem;line-height:1.6;color:#33414e;margin-block:0 12px}
-.by{color:var(--muted);font-size:1rem;margin-block:0 24px}
-.art{display:block;width:100%;max-width:1000px;height:auto;border-radius:10px;margin-block:0 30px}
-p{margin-block:0 18px}
-a{color:#0f62a8;text-underline-offset:3px}
-sup{line-height:0}
-sup a{text-decoration:none;font-size:.8em;padding:0 2px}
-.cap{margin:10px 0 30px;font-size:1rem;line-height:1.5;color:#33414e}
-figure{margin-block:14px 24px}
-figure img{display:block;width:100%;height:auto;object-fit:cover;border-radius:10px;background:#eef5fb}
-figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaption small{font-size:.875rem;color:var(--muted)}
-.top{max-width:1000px}.top .art{margin-block:0}.top figcaption{max-width:680px;margin-inline:auto}
-ul,ol{padding-inline-start:26px;margin-block:0 18px}li{margin-block:6px}
-.src{margin-top:52px;border-top:1px solid var(--line);padding-top:4px;font-size:1rem}
-.src h2{font-size:1.3rem;margin-top:22px}
-.src ol{padding-inline-start:26px}.src li{margin-block:4px}
-.note{color:var(--muted)}
-.end{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.end a{padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--navy)}
-.end .home{background:var(--navy);color:#fff}
-.end .wa{background:#25d366}
-:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
-</style>
+<link rel="stylesheet" href="story.css">
 </head>
 <body>
 <!--ראש העמוד: נוצר ב-pages.py-->
@@ -74,46 +43,44 @@ ul,ol{padding-inline-start:26px;margin-block:0 18px}li{margin-block:6px}
 <header class="mast"><div class="wide"><a href="./"><img src="icon.svg" alt=""><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
 <nav class="menu" aria-label="מדורים"><div class="wide"><a href="./">דף הבית</a><a href="heroes.html">גיבורים בינינו</a><a href="community.html">קהילה</a><a href="music.html">מוזיקה</a><a href="culture.html">תרבות</a><a href="science.html">מדע</a><a href="health.html">בריאות</a><a href="environment.html">סביבה</a><a href="technology.html">טכנולוגיה</a><a href="sport.html">ספורט</a><a href="olympic.html">ספורט אולימפי</a><a href="animals.html">בעלי חיים</a></div></nav>
 <!--/ראש העמוד-->
-<main>
+<main class="vol">
 <article>
-<h1>רוצים להתנדב ב-2027? כך מתחילים, גם אם יש לכם רק שעה</h1>
+<header class="full hero"><div>
+<div class="words"><h1>רוצים להתנדב ב-2027? כך מתחילים, גם אם יש לכם רק שעה</h1>
 <p class="lead">שנה חדשה מתחילה, והרבה אנשים אומרים לעצמם "השנה אני מתנדב". הנה דרך פשוטה להפוך את זה למשהו שבאמת קורה, גם בלי הרבה זמן פנוי.</p>
-<p class="by"><bdi>חדשות טובTO</bdi> · 31 בדצמבר 2026</p>
+<p class="by"><bdi>חדשות טובTO</bdi> · 31 בדצמבר 2026</p></div>
 <figure class="top"><img class="art" src="volunteering-2.jpg" width="1200" height="750" alt="צעירים בחולצות לבנות אורזים מזון בארגזים, ומאחוריהם שלט: מתנדבים בונים קהילה">
 <figcaption>תמונה להמחשה, נוצרה בבינה מלאכותית.</figcaption></figure>
-<h2>אתם לא לבד</h2>
+</div></header>
+<section class="count"><svg viewBox="0 0 420 230" role="img" aria-label="אחד מתוך ארבעה"><g transform="translate(325)" fill="#1273c4"><circle cx="45" cy="26" r="24"/><path d="M13 62h64q10 0 10 12v62q0 9-9 9t-9-9V84h-4v132q0 11-10 11t-10-11v-70h-2v70q0 11-10 11t-10-11V84h-4v52q0 9-9 9t-9-9V74q0-12 12-12z"/></g><g transform="translate(217)" fill="#d5dde5"><circle cx="45" cy="26" r="24"/><path d="M13 62h64q10 0 10 12v62q0 9-9 9t-9-9V84h-4v132q0 11-10 11t-10-11v-70h-2v70q0 11-10 11t-10-11V84h-4v52q0 9-9 9t-9-9V74q0-12 12-12z"/></g><g transform="translate(109)" fill="#d5dde5"><circle cx="45" cy="26" r="24"/><path d="M13 62h64q10 0 10 12v62q0 9-9 9t-9-9V84h-4v132q0 11-10 11t-10-11v-70h-2v70q0 11-10 11t-10-11V84h-4v52q0 9-9 9t-9-9V74q0-12 12-12z"/></g><g transform="translate(0)" fill="#d5dde5"><circle cx="45" cy="26" r="24"/><path d="M13 62h64q10 0 10 12v62q0 9-9 9t-9-9V84h-4v132q0 11-10 11t-10-11v-70h-2v70q0 11-10 11t-10-11V84h-4v52q0 9-9 9t-9-9V74q0-12 12-12z"/></g></svg><div><h2>אתם לא לבד</h2>
 <p>כ-1.65 מיליון ישראלים בני 20 ומעלה התנדבו בשנה האחרונה, כמעט אחד מכל ארבעה. ביחד הם נתנו כ-141 מיליון שעות, לפי נתונים של המועצה הישראלית להתנדבות.<sup><a href="#s1">[1]</a></sup></p>
-<p>רק דרך עמותת "רוח טובה", שמחברת בין מתנדבים לעמותות, נרשמו ב-2026 יותר מ-72 אלף אנשים. התחומים המבוקשים ביותר היו סיוע במזון, ואחריו חונכות וליווי.<sup><a href="#s2">[2]</a></sup></p>
-<h2>שלב 1: כמה זמן באמת יש לכם?</h2>
-<p>עדיף להבטיח מעט ולהגיע, מאשר להבטיח הרבה ולהיעלם. בחרו את מה שמתאים לשבוע הרגיל שלכם:</p>
-<ul>
-<li><b>פעם אחת, כדי לנסות:</b> למשל אריזת סלי מזון או עזרה בחלוקת ארוחות. יש גם התנדבויות חד-פעמיות עם אנשים עם מוגבלות ובבתי אבות.<sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup></li>
-<li><b>פעם בשבוע, לאורך זמן:</b> חונכות או ליווי של אדם אחד. כאן מישהו מחכה דווקא לכם, ולכן חשוב להתמיד. יש מקומות שמבקשים התחייבות לשנה.<sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup></li>
-<li><b>מהבית:</b> תמיכה טלפונית, או עזרה לעמותה באתר, בעיצוב ובשיווק.<sup><a href="#s3">[3]</a></sup><sup><a href="#s4">[4]</a></sup></li>
-</ul>
-<h2>שלב 2: עם מי ומה תרצו לעשות?</h2>
-<p>שאלו את עצמכם שאלה אחת: ממה אני יוצא עם חיוך? אוהבים אנשים מבוגרים? חיות? ילדים? מטבח? שקט ומחשב? יש מקום לכולם.</p>
-<p>כדאי לדעת: הפעילות שאליה הופנו הכי הרבה מתנדבים של "רוח טובה" ב-2026 הייתה עם כלבים וחתולים, באגודת צער בעלי חיים ברמת גן והסביבה.<sup><a href="#s2">[2]</a></sup></p>
-<h2>שלב 3: איפה מחפשים?</h2>
-<ul>
-<li><b>באתר <a href="https://www.ruachtova.org.il/" target="_blank" rel="noopener">רוח טובה</a>:</b> אפשר לחפש לפי אזור ולפי תחום, ולהירשם באתר.<sup><a href="#s4">[4]</a></sup></li>
-<li><b>ברשות המקומית:</b> בהרבה ערים ומועצות יש מי שאחראי על התנדבות. חפשו באתר העירייה "התנדבות", או התקשרו למוקד ושאלו.</li>
-<li><b>ממש לידכם:</b> 43% מהמתנדבים בישראל עושים את זה באופן פרטי, בלי ארגון.<sup><a href="#s1">[1]</a></sup> שכנה מבוגרת שצריכה עזרה בקניות היא התחלה מצוינת.</li>
-</ul>
-<h2>שלב 4: מה לשאול לפני שמתחילים?</h2>
-<ol>
-<li>מה בדיוק אעשה, ומי ילווה אותי בפעם הראשונה?</li>
-<li>כמה זמן מצפים שאתחייב?</li>
-<li>האם צריך הדרכה, אישור מסוים או גיל מינימלי?</li>
-<li>האם אתם גוף שמוסמך להפנות מתנדבים, כדי שאהיה מבוטח?</li>
-</ol>
-<p>השאלה האחרונה חשובה. הביטוח הלאומי יכול לפצות מתנדבים שנפגעו בזמן ההתנדבות או בדרך אליה וממנה, לפי כללים דומים לאלה של פגיעה בעבודה. זה תלוי בתנאים, ובין השאר בכך שהופניתם על ידי גוף שמוסמך לכך.<sup><a href="#s5">[5]</a></sup> אפשר לברר בביטוח הלאומי, בטלפון <a href="tel:*6050"><bdi dir="ltr">*6050</bdi></a>.</p>
-<h2>וזה עושה טוב גם לכם?</h2>
+<p>רק דרך עמותת "רוח טובה", שמחברת בין מתנדבים לעמותות, נרשמו ב-2026 יותר מ-72 אלף אנשים. התחומים המבוקשים ביותר היו סיוע במזון, ואחריו חונכות וליווי.<sup><a href="#s2">[2]</a></sup></p></div></section>
+<div class="cols"><div>
+<section class="step"><div class="big" aria-hidden="true">1</div><div>
+<h2>כמה זמן באמת יש לכם?</h2>
+<p>עדיף להבטיח מעט ולהגיע, מאשר להבטיח הרבה ולהיעלם. בחרו את מה שמתאים לשבוע הרגיל שלכם:</p><ul class="pick"><li style="--c:#ffcb2e"><b>פעם אחת, כדי לנסות</b>למשל אריזת סלי מזון או עזרה בחלוקת ארוחות. יש גם התנדבויות חד-פעמיות עם אנשים עם מוגבלות ובבתי אבות.<sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup></li><li style="--c:#1273c4"><b>פעם בשבוע, לאורך זמן</b>חונכות או ליווי של אדם אחד. כאן מישהו מחכה דווקא לכם, ולכן חשוב להתמיד. יש מקומות שמבקשים התחייבות לשנה.<sup><a href="#s2">[2]</a></sup><sup><a href="#s3">[3]</a></sup></li><li style="--c:#c2410c"><b>מהבית</b>תמיכה טלפונית, או עזרה לעמותה באתר, בעיצוב ובשיווק.<sup><a href="#s3">[3]</a></sup><sup><a href="#s4">[4]</a></sup></li></ul>
+</div></section>
+<section class="step"><div class="big" aria-hidden="true">2</div><div>
+<h2>עם מי ומה תרצו לעשות?</h2>
+<p>שאלו את עצמכם שאלה אחת: ממה אני יוצא עם חיוך? אוהבים אנשים מבוגרים? חיות? ילדים? מטבח? שקט ומחשב? יש מקום לכולם.</p><p>כדאי לדעת: הפעילות שאליה הופנו הכי הרבה מתנדבים של "רוח טובה" ב-2026 הייתה עם כלבים וחתולים, באגודת צער בעלי חיים ברמת גן והסביבה.<sup><a href="#s2">[2]</a></sup></p>
+</div></section>
+<section class="step"><div class="big" aria-hidden="true">3</div><div>
+<h2>איפה מחפשים?</h2>
+<ul class="where"><li><b>באתר <a href="https://www.ruachtova.org.il/" target="_blank" rel="noopener">רוח טובה</a></b> אפשר לחפש לפי אזור ולפי תחום, ולהירשם באתר.<sup><a href="#s4">[4]</a></sup></li><li><b>ברשות המקומית</b> בהרבה ערים ומועצות יש מי שאחראי על התנדבות. חפשו באתר העירייה "התנדבות", או התקשרו למוקד ושאלו.</li><li><b>ממש לידכם</b> 43% מהמתנדבים בישראל עושים את זה באופן פרטי, בלי ארגון.<sup><a href="#s1">[1]</a></sup> שכנה מבוגרת שצריכה עזרה בקניות היא התחלה מצוינת.</li></ul>
+</div></section>
+<section class="step"><div class="big" aria-hidden="true">4</div><div>
+<h2>מה לשאול לפני שמתחילים?</h2>
+<div class="ask"><ul><li>מה בדיוק אעשה, ומי ילווה אותי בפעם הראשונה?</li><li>כמה זמן מצפים שאתחייב?</li><li>האם צריך הדרכה, אישור מסוים או גיל מינימלי?</li><li>האם אתם גוף שמוסמך להפנות מתנדבים, כדי שאהיה מבוטח?</li></ul><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%A0%D7%93%D7%91%20%D7%90%D7%A6%D7%9C%D7%9B%D7%9D.%20%D7%9B%D7%9E%D7%94%20%D7%A9%D7%90%D7%9C%D7%95%D7%AA%20%D7%9C%D7%A4%D7%A0%D7%99%20%D7%A9%D7%9E%D7%AA%D7%97%D7%99%D7%9C%D7%99%D7%9D%3A%0A%E2%80%A2%20%D7%9E%D7%94%20%D7%91%D7%93%D7%99%D7%95%D7%A7%20%D7%90%D7%A2%D7%A9%D7%94%2C%20%D7%95%D7%9E%D7%99%20%D7%99%D7%9C%D7%95%D7%95%D7%94%20%D7%90%D7%95%D7%AA%D7%99%20%D7%91%D7%A4%D7%A2%D7%9D%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94%3F%0A%E2%80%A2%20%D7%9B%D7%9E%D7%94%20%D7%96%D7%9E%D7%9F%20%D7%9E%D7%A6%D7%A4%D7%99%D7%9D%20%D7%A9%D7%90%D7%AA%D7%97%D7%99%D7%99%D7%91%3F%0A%E2%80%A2%20%D7%94%D7%90%D7%9D%20%D7%A6%D7%A8%D7%99%D7%9A%20%D7%94%D7%93%D7%A8%D7%9B%D7%94%2C%20%D7%90%D7%99%D7%A9%D7%95%D7%A8%20%D7%9E%D7%A1%D7%95%D7%99%D7%9D%20%D7%90%D7%95%20%D7%92%D7%99%D7%9C%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%9C%D7%99%3F%0A%E2%80%A2%20%D7%94%D7%90%D7%9D%20%D7%90%D7%AA%D7%9D%20%D7%92%D7%95%D7%A3%20%D7%A9%D7%9E%D7%95%D7%A1%D7%9E%D7%9A%20%D7%9C%D7%94%D7%A4%D7%A0%D7%95%D7%AA%20%D7%9E%D7%AA%D7%A0%D7%93%D7%91%D7%99%D7%9D%2C%20%D7%9B%D7%93%D7%99%20%D7%A9%D7%90%D7%94%D7%99%D7%94%20%D7%9E%D7%91%D7%95%D7%98%D7%97%3F">שליחת השאלות בוואטסאפ</a></div><p>השאלה האחרונה חשובה. הביטוח הלאומי יכול לפצות מתנדבים שנפגעו בזמן ההתנדבות או בדרך אליה וממנה, לפי כללים דומים לאלה של פגיעה בעבודה. זה תלוי בתנאים, ובין השאר בכך שהופניתם על ידי גוף שמוסמך לכך.<sup><a href="#s5">[5]</a></sup> אפשר לברר בביטוח הלאומי, בטלפון <a href="tel:*6050"><bdi dir="ltr">*6050</bdi></a>.</p>
+</div></section>
+</div>
+<div class="slot" id="slot"></div></div>
+<section class="row"><h2>וזה עושה טוב גם לכם?</h2><div>
+<p><b>מרוצים מאוד מהחיים, בישראל:</b></p>
+<div class="bars"><div>מתנדבים<span style="--w:52%;--c:#1273c4;--t:#fff">52%</span></div><div>לא מתנדבים<span style="--w:37%;--c:#d5dde5;--t:#0b2c4a">37%</span></div></div>
+<p>ההבדל הזה לא מוכיח שההתנדבות היא הסיבה.<sup><a href="#s1">[1]</a></sup> אולי אנשים מרוצים פשוט מתנדבים יותר.</p>
 <p>כנראה שכן, במידה מסוימת. חוקרים בבריטניה בדקו 28 סקירות של מחקרים על התנדבות, ומצאו יתרונות חברתיים, נפשיים וגופניים למתנדבים. הם גם מזהירים: איכות רוב הסקירות הייתה נמוכה, והמשתתפים היו בעיקר מבוגרים בארצות הברית.<sup><a href="#s6">[6]</a></sup></p>
-<p>גם בישראל, 52% מהמתנדבים אמרו שהם מרוצים מאוד מחייהם, לעומת 37% ממי שלא מתנדבים.<sup><a href="#s1">[1]</a></sup> זה לא מוכיח שההתנדבות היא הסיבה. אולי אנשים מרוצים פשוט מתנדבים יותר.</p>
-<h2>הצעד הקטן שלכם להיום</h2>
-<p>אל תחכו להתנדבות המושלמת. בחרו דבר אחד, קבעו תאריך אחד ביומן, והביאו איתכם חבר או חברה. אם לא התחברתם, מותר לנסות משהו אחר. רק תגידו תודה ותעדכנו בזמן, כדי שלא יחכו לכם.</p>
-<p>כבר מתנדבים ויש לכם סיפור טוב? <a href="info.html#contact">ספרו לנו</a>, ואולי נכתוב עליו.</p>
+</div></section>
+<section class="full last"><h2>הצעד הקטן שלכם להיום</h2><div><p>אל תחכו להתנדבות המושלמת. בחרו דבר אחד, קבעו תאריך אחד ביומן, והביאו איתכם חבר או חברה. אם לא התחברתם, מותר לנסות משהו אחר. רק תגידו תודה ותעדכנו בזמן, כדי שלא יחכו לכם.</p><p>כבר מתנדבים ויש לכם סיפור טוב? <a href="info.html#contact">ספרו לנו</a>, ואולי נכתוב עליו.</p></div></section>
 <div class="end">
 <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%A8%D7%95%D7%A6%D7%99%D7%9D%20%D7%9C%D7%94%D7%AA%D7%A0%D7%93%D7%91%20%D7%91-2027%3F%20%D7%9B%D7%9A%20%D7%9E%D7%AA%D7%97%D7%99%D7%9C%D7%99%D7%9D%2C%20%D7%92%D7%9D%20%D7%90%D7%9D%20%D7%99%D7%A9%20%D7%9C%D7%9B%D7%9D%20%D7%A8%D7%A7%20%D7%A9%D7%A2%D7%94%0Ahttps%3A%2F%2Fhappynewsil.com%2Fvolunteering.html">שיתוף בוואטסאפ</a>
 <a class="home" href="./">לדף הבית</a>
@@ -134,6 +101,8 @@ ul,ol{padding-inline-start:26px;margin-block:0 18px}li{margin-block:6px}
 </article>
 </main>
 <script src="stats.js"></script>
+<script src="show.js"></script>
+<script>{ const ad = showBox(), slot = document.getElementById("slot"); if (ad) { ad.classList.add("tall"); slot.append(ad); } else slot.remove(); }</script>
 <script>stat("/כתבות/התנדבות", "איך מתחילים להתנדב");</script>
 </body>
 </html>
