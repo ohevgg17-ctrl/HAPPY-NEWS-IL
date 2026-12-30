@@ -13,6 +13,7 @@ FILE = Path(__file__).with_name("news.json")
 MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
 MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
 MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
+LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
 IL = ZoneInfo("Asia/Jerusalem")
 
 M = "https://www.maariv.co.il/rss/"
@@ -36,6 +37,9 @@ FEEDS = [
     ("הידען", "https://www.hayadan.org.il/feed", "מדע", True),
     ("ynet", Y + "2142.xml", "מדע", True),
     ("ynet", Y + "3262.xml", "קהילה", False),
+    ("וואלה מקומי", W + "13109", "קהילה", False),    # חינוך ורווחה
+    ("וואלה מקומי", W + "13112", "קהילה", False),    # קהילה ותרבות
+    ("וואלה מקומי", W + "13110", "סביבה", False),
     ("ynet", Y + "544.xml", "טכנולוגיה", False),
     ("מעריב", M + "rssfeedstechnologeya", "טכנולוגיה", False),
     ("גיקטיים", "https://www.geektime.co.il/feed/", "טכנולוגיה", False),
@@ -90,7 +94,7 @@ SPORT_OK = """הפסד* מההפסד קרב סערה משבר חשש פצוע* �
 CAT_GOOD = {
     "ספורט": """ניצח* ניצחון ניצחונות גברה גברו הביס* חגג* אלוף אלופת אלופי זכה זכתה זכו זכייה העפיל* לגמר שיא שיאים שיאי
 שלושער צמד כבש* דרמטי* מהפך נהדר* מצטיין מצטיינת להצטיין מדהימ* היסטורי* נבחר* מדליה מדליית מדליות הצגה כישרון חזר־לאימונים מוביל* צועדת""",
-    "בריאות": "אושר אושרה תרופה־חדשה טיפול־חדש בדיקה־חדשה תקווה מהפכה מצילים אופק החדש",
+    "בריאות": "אושר אושרה תרופה־חדשה טיפול־חדש בדיקה־חדשה תקווה מהפכה מצילים אופק החדש פיתחו חדשה פותח שיפר* מצאו",
     "תרבות": "זוכה פרס לפרס המועמדים ספר־חדש ספרו־החדש ספרה־החדש סרטי־השנה",
     "טכנולוגיה": "גייסה גייס מגייסת גיוס ישראלית הישראלית הישראלי חדש חדשה",
 }
@@ -124,6 +128,8 @@ def matcher(words):
 
 GOOD_RE, BAD_RE, BAD_TITLE_RE = matcher(GOOD), matcher(BAD), matcher(BAD_TITLE)
 SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*".split())
+HEALTH_RE = matcher("תרופה תרופות טיפול חיסון סרטן מחלה מחלת חולים רפואי* רפואה אלצהיימר".split())
+NATURE_RE = matcher("אקלים מיחזור למיחזור פלסטיק סביבה טבע דגים דג אוניות חיות־בר בעלי־חיים ציפורים צמחים שורש יערות אלמוגים הדישון".split())
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
@@ -201,7 +207,7 @@ def page_image(link):
 
 def read_feed(source, url, fixed, trusted):
     out = []
-    oldest = datetime.now(IL) - timedelta(days=MAX_AGE_DAYS)
+    oldest = datetime.now(IL) - timedelta(days=LONG_AGE_DAYS.get(source, MAX_AGE_DAYS))
     for item in ET.fromstring(get(url)).iter("item"):
         title = clean(item.findtext("title"))
         if title.startswith('"') and title.endswith('"') and title.count('"') == 2:
@@ -210,6 +216,9 @@ def read_feed(source, url, fixed, trusted):
         raw = item.findtext("description") or ""
         body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         summary = clean(raw)
+        if source == "הידען":       # אתר מדע שכותב גם על בריאות ועל סביבה
+            fixed = "בריאות" if HEALTH_RE.search(title) else "סביבה" if NATURE_RE.search(title) else "מדע"
+            trusted = fixed != "בריאות"
         if not title or not link.startswith("http") or not is_good(title, summary, fixed, trusted):
             continue
         try:
