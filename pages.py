@@ -20,7 +20,7 @@ PAGES = {
     "animals": ("בעלי חיים", "סיפורים על בעלי חיים ואימוץ כלבים", "סיפורים וחדשות טובות על בעלי חיים, ומקומות לאימוץ כלבים בכל הארץ."),
 }
 
-ARTICLES = ["olympic-2026", "movement-brain", "anemones"]      # כתבות מקוריות שלנו: שם הקובץ בלי .html
+ARTICLES = ["olympic-2026", "movement-brain", "anemones", "volunteering"]      # כתבות מקוריות שלנו: שם הקובץ בלי .html
 
 for name in ("index.html", "info.html", "privacy.html", *(f"{a}.html" for a in ARTICLES)):
     page = Path(name)
