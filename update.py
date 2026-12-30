@@ -130,6 +130,10 @@ GOOD_RE, BAD_RE, BAD_TITLE_RE = matcher(GOOD), matcher(BAD), matcher(BAD_TITLE)
 SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*".split())
 HEALTH_RE = matcher("תרופה תרופות טיפול חיסון סרטן מחלה מחלת חולים רפואי* רפואה אלצהיימר".split())
 NATURE_RE = matcher("אקלים מיחזור למיחזור פלסטיק סביבה טבע דגים דג אוניות חיות־בר בעלי־חיים ציפורים צמחים שורש יערות אלמוגים הדישון".split())
+# כתבה שבכותרת שלה יש גם כלב וגם אימוץ עוברת למדור אימוץ כלבים
+DOG_RE = re.compile(r"כלב(?!ת)")
+ADOPT_RE = re.compile(r"אימוץ|לאמץ|אומצ|מאמצ|בית חם|בית לכל החיים")
+
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
@@ -219,7 +223,8 @@ def read_feed(source, url, fixed, trusted):
         if source == "הידען":       # אתר מדע שכותב גם על בריאות ועל סביבה
             fixed = "בריאות" if HEALTH_RE.search(title) else "סביבה" if NATURE_RE.search(title) else "מדע"
             trusted = fixed != "בריאות"
-        if not title or not link.startswith("http") or not is_good(title, summary, fixed, trusted):
+        adopt = bool(DOG_RE.search(title) and ADOPT_RE.search(title))
+        if not title or not link.startswith("http") or not is_good(title, summary, fixed, trusted or adopt):
             continue
         try:
             when = parsedate_to_datetime(item.findtext("pubDate"))
@@ -234,6 +239,8 @@ def read_feed(source, url, fixed, trusted):
             cat = "מוזיקה"
         elif source == "זווית" and SCIENCE_RE.search(title + " " + summary):
             cat = "מדע"
+        if adopt:
+            cat = "אימוץ כלבים"
         out.append((when, {
             "date": when.astimezone(IL).date().isoformat(),
             "category": cat,
