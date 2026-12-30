@@ -13,10 +13,10 @@ FILE = Path(__file__).with_name("news.json")
 MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
 MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
 MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
-LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240, "סיפורי גבורה": 180}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
+LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240, "גיבורים בינינו": 180}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
 IL = ZoneInfo("Asia/Jerusalem")
 ANIMALS = "בעלי חיים"
-HEROES = "סיפורי גבורה"
+HEROES = "גיבורים בינינו"
 
 M = "https://www.maariv.co.il/rss/"
 Y = "https://www.ynet.co.il/Integration/StoryRss"
@@ -57,7 +57,7 @@ FEEDS = [
     ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
     ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
-    # סיפורי גבורה: אנשים שהצילו אנשים. הבחירה נעשית ב-is_hero ולא בסינון הרגיל
+    # גיבורים בינינו: אנשים שהצילו אנשים. הבחירה נעשית ב-is_hero ולא בסינון הרגיל
     ("JDN", J + quote("הציל"), HEROES, True),
     ("JDN", J + quote("הצילו"), HEROES, True),
     ("JDN", J + quote("חובש הציל"), HEROES, True),

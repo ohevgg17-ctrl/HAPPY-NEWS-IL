@@ -32,7 +32,7 @@
 [data-c]{--c:var(--sea)}
 [data-c="קהילה"]{--c:#c2410c} [data-c="מוזיקה"]{--c:#a3195b} [data-c="תרבות"]{--c:#7a3aa8}
 [data-c="מדע"]{--c:#1a5fb4} [data-c="בריאות"]{--c:#0f766e} [data-c="סביבה"]{--c:#2f7a2a}
-[data-c="בעלי חיים"]{--c:#8a5a2b} [data-c="סיפורי גבורה"]{--c:#8c1c2f}
+[data-c="בעלי חיים"]{--c:#8a5a2b} [data-c="גיבורים בינינו"]{--c:#8c1c2f}
 [data-c="טכנולוגיה"]{--c:#3f4fc4} [data-c="ספורט"]{--c:#b42318}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -259,7 +259,7 @@ nav a{padding-block:8px}
 .mini button:not(.rm){border-color:var(--line)}
 .dark .mini button:not(.on){border-color:#ffffff66}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
-/* מדורים עם עמוד מעוצב: בעלי חיים וסיפורי גבורה */
+/* מדורים עם עמוד מעוצב: בעלי חיים וגיבורים בינינו */
 #list.feature .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
 #list.feature .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
 .bar p{margin:10px 0 0;font-size:1.15rem;color:var(--muted)}
@@ -380,7 +380,7 @@ nav a{padding-block:8px}
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
-  <div><h2>מדורים</h2><ul class="two"><li><a href="#סיפורי גבורה">סיפורי גבורה</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="#גיבורים בינינו">גיבורים בינינו</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
     <li><a href="info.html#contact">דיווח על כתבה</a></li>
@@ -396,8 +396,8 @@ nav a{padding-block:8px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script>
-const CATEGORIES = ["סיפורי גבורה","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
-const HEROES = "סיפורי גבורה", ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
+const CATEGORIES = ["גיבורים בינינו","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
+const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
 const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -569,7 +569,7 @@ function render(){
       (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && nice(state.day)].filter(Boolean).join(" · ");
-    // בעלי חיים וסיפורי גבורה: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
+    // בעלי חיים וגיבורים בינינו: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
     const full = !state.day && !state.q, zoo = full && state.cat === ANIMALS, brave = full && state.cat === HEROES;
     const special = zoo || brave;
     const top = special && items.length >= 5 ? 5 : 0;
@@ -582,7 +582,7 @@ function render(){
     for (const id of ["dogs", "adopt"]) $(id).hidden = !zoo;
     $("heroes").hidden = !brave; $("sub").hidden = !special;
     $("sub").textContent = zoo ? "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב." : "אנשים שראו מישהו בסכנה ולא היססו.";
-    $("rest").textContent = zoo ? "עוד על בעלי חיים" : "עוד סיפורי גבורה";
+    $("rest").textContent = zoo ? "עוד על בעלי חיים" : "עוד סיפורים";
     $("lead").hidden = !top; $("rest").hidden = !special || items.length <= top;
     $("lead").replaceChildren(...items.slice(0, top).map((n, i) => card(n, "card", i === 0)));
     $("grid").replaceChildren(...items.slice(top, shown + (top && 1)).map(n => card(n)));
@@ -601,7 +601,7 @@ function render(){
 function route(){
   const c = decodeURIComponent(location.hash.slice(1));
   if (c === "main") return;
-  state.cat = c === ADOPT ? ANIMALS : CATEGORIES.includes(c) ? c : "";
+  state.cat = c === ADOPT ? ANIMALS : c === "סיפורי גבורה" ? HEROES : CATEGORIES.includes(c) ? c : "";
   state.mine = c === "שמורות";
   state.day = state.q = $("day").value = $("q").value = "";
   shown = PAGE;
