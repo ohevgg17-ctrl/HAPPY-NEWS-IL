@@ -255,6 +255,7 @@ def clean(text):
 
 
 def shorten(text, n=600):
+    text = re.sub(r"\s*הפוסט .{3,250} הופיע לראשונה ב.*$", "", text)   # חתימה אוטומטית של JDN
     text = re.sub(r"\s*(\[(…|\.\.\.)\]|Read More).*", "…", text)   # זנב אוטומטי של חלק מהאתרים
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
