@@ -25,9 +25,6 @@
 :root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Assistant,Arial,sans-serif}
-header{background:linear-gradient(#fff3c4,#fff);padding:14px 20px}
-header a{display:flex;align-items:center;gap:12px;max-width:1000px;margin:auto;color:var(--navy);font:700 1.5rem/1.2 var(--serif);text-decoration:none}
-header img{width:56px;height:56px}
 main{max-width:1000px;margin:auto;padding:0 20px 56px}
 article>*{max-width:680px;margin-inline:auto}
 h1,h2{font-family:var(--serif);color:var(--navy);line-height:1.18;text-wrap:balance}
@@ -50,12 +47,31 @@ figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaptio
 .note{color:var(--muted)}
 .end{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .end a{padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--sun);color:var(--navy)}
+.end .home{background:var(--navy);color:#fff}
 .end .wa{background:#25d366}
 :focus-visible{outline:3px solid var(--sea);outline-offset:3px}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon.svg" alt="">חדשות טובTO</a></header>
+<!--ראש העמוד: נוצר ב-pages.py-->
+<style>
+.mast{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cpath d='M0 10q15-8 30 0t30 0 30 0 30 0V20H0z' fill='%231273c4'/%3E%3C/svg%3E") 0 100%/120px 20px repeat-x,linear-gradient(#fff3c4,#fff 82%);padding:8px 0 24px}
+.mast a{display:flex;align-items:center;gap:12px;width:fit-content;max-width:1240px;color:var(--navy);text-decoration:none;font:900 clamp(1.7rem,3.4vw,2.5rem)/1.15 var(--serif)}
+.wide{max-width:1240px;margin:auto;padding-inline:20px}
+.mast img{width:80px;height:80px}
+.mast span{display:grid}.mast small{font:600 1rem Assistant,Arial,sans-serif;color:var(--muted)}
+.menu{background:var(--sea);position:sticky;top:0;z-index:5}
+.menu .wide{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.menu a{color:#fff;padding:8px 15px 12px;font:700 1.0625rem/1.55 Assistant,Arial,sans-serif;white-space:nowrap;text-decoration:none}
+.menu a:hover{background:#0d5da0}
+.menu a:first-child{background:var(--sun);color:var(--navy)}
+.menu a:focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(max-width:600px){.mast img{width:60px;height:60px}.mast small{font-size:.85rem}}
+:target{scroll-margin-top:70px}
+</style>
+<header class="mast"><div class="wide"><a href="./"><img src="icon.svg" alt=""><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
+<nav class="menu" aria-label="מדורים"><div class="wide"><a href="./">דף הבית</a><a href="heroes.html">גיבורים בינינו</a><a href="community.html">קהילה</a><a href="music.html">מוזיקה</a><a href="culture.html">תרבות</a><a href="science.html">מדע</a><a href="health.html">בריאות</a><a href="environment.html">סביבה</a><a href="technology.html">טכנולוגיה</a><a href="sport.html">ספורט</a><a href="olympic.html">ספורט אולימפי</a><a href="animals.html">בעלי חיים</a></div></nav>
+<!--/ראש העמוד-->
 <main>
 <article>
 <h1>הספורטאים שהביאו לישראל מדליות ב-2026, ואולי לא שמעתם עליהם</h1>
@@ -107,6 +123,7 @@ figcaption{margin-top:8px;font-size:1rem;line-height:1.5;color:#33414e}figcaptio
 
 <div class="end">
 <a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=%D7%94%D7%A1%D7%A4%D7%95%D7%A8%D7%98%D7%90%D7%99%D7%9D%20%D7%A9%D7%94%D7%91%D7%99%D7%90%D7%95%20%D7%9C%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%93%D7%9C%D7%99%D7%95%D7%AA%20%D7%91-2026%0Ahttps%3A%2F%2Fhappynewsil.com%2Folympic-2026.html">שיתוף בוואטסאפ</a>
+<a class="home" href="./">לדף הבית</a>
 <a href="olympic.html">לעוד סיפורי ספורט</a>
 </div>
 
