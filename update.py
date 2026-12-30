@@ -17,7 +17,6 @@ LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75}  # מקורות 
 IL = ZoneInfo("Asia/Jerusalem")
 
 M = "https://www.maariv.co.il/rss/"
-Y = "https://www.ynet.co.il/Integration/StoryRss"
 W = "https://rss.walla.co.il/feed/"
 # (שם המקור, כתובת, מדור קבוע או None, האם כל כתבה מתאימה גם בלי מילה חיובית)
 FEEDS = [
@@ -26,21 +25,16 @@ FEEDS = [
     ("יוסמיוסיק", "https://yosmusic.com/feed/?paged=2", "מוזיקה", True),
     ("JDN", "https://www.jdn.co.il/music/feed/", "מוזיקה", True),
     ("מעריב", M + "rssfeedsomanotvebama", "תרבות", True),
-    ("ynet", "https://www.ynet.co.il/Integration/StoryRss538.xml", "תרבות", False),
     ("מעריב", M + "rssfeedskolnoa", "תרבות", True),
     ("מעריב", M + "rssfeedssafrot", "תרבות", False),
     ("מעריב", M + "rssfeedschadashotbaarez", None, False),
     ("מעריב", M + "rsshamekomon", None, False),
     ("מעריב", M + "rsseducation", None, False),
     ("מעריב", M + "rssfeedsbriotveyeoz", "בריאות", False),
-    ("ynet", Y + "1208.xml", "בריאות", False),
     ("הידען", "https://www.hayadan.org.il/feed", "מדע", True),
-    ("ynet", Y + "2142.xml", "מדע", True),
-    ("ynet", Y + "3262.xml", "קהילה", False),
     ("וואלה מקומי", W + "13109", "קהילה", False),    # חינוך ורווחה
     ("וואלה מקומי", W + "13112", "קהילה", False),    # קהילה ותרבות
     ("וואלה מקומי", W + "13110", "סביבה", False),
-    ("ynet", Y + "544.xml", "טכנולוגיה", False),
     ("מעריב", M + "rssfeedstechnologeya", "טכנולוגיה", False),
     ("גיקטיים", "https://www.geektime.co.il/feed/", "טכנולוגיה", False),
     ("גיקטיים", "https://www.geektime.co.il/feed/?paged=2", "טכנולוגיה", False),
@@ -50,10 +44,8 @@ FEEDS = [
     ("וואלה ספורט", W + "325", "ספורט", False),     # ענפים נוספים
     ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
     ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
-    ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
     ("מעריב", M + "rssfeedsenvironment", "סביבה", False),
     ("זווית", "https://www.zavit.org.il/feed/", "סביבה", True),
-    ("ynet", "https://www.ynet.co.il/Integration/StoryRss2.xml", None, False),
     ("וואלה", "https://www.walla.co.il/rss/feed/news/israel", None, False),
     ("ישראל היום", "https://www.israelhayom.co.il/rss.xml", None, False),
     ("סרוגים", "https://www.srugim.co.il/feed", None, False),
