@@ -168,7 +168,14 @@ dialog[open]{animation:up .3s ease-out}
 .rels h3{font-size:1.1rem}.rels .body{display:none}
 
 footer{background:var(--navy);color:#fff}
-footer .wrap{padding-block:32px;display:grid;gap:8px}
+footer .wrap{padding-block:40px;display:grid;grid-template-columns:2fr 1.2fr 1.2fr 1fr;gap:32px 48px}
+footer h2{margin:0 0 10px;font:700 1.1rem var(--sans);color:var(--sun)}
+footer ul{list-style:none;margin:0;padding:0}
+footer .two{columns:2}
+footer li a{display:inline-block;padding:4px 0;color:#d5e0ea}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .about{display:grid;gap:8px;align-content:start}
+@media(max-width:900px){footer .wrap{grid-template-columns:1fr 1fr}footer .about{grid-column:1/-1}}
 footer b{font:700 1.5rem var(--serif)}
 footer p{margin:0;max-width:75ch;color:#d5e0ea}
 
@@ -275,9 +282,20 @@ nav a{padding-block:8px}
 </main>
 
 <footer><div class="wrap">
-  <b>חדשות טובות</b>
-  <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p>
-  <p><a href="privacy.html">פרטיות</a></p>
+  <div class="about"><b>חדשות טובTO</b>
+    <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
+    <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li></ul></div>
+  <div><h2>שירות ויצירת קשר</h2><ul>
+    <li><a href="info.html#contact">יצירת קשר</a></li>
+    <li><a href="info.html#contact">דיווח על כתבה</a></li>
+    <li><a href="info.html#contact">הצעה לחדשות טובות</a></li>
+    <li><a href="info.html#contact">בעלי זכויות</a></li></ul></div>
+  <div><h2>האתר</h2><ul>
+    <li><a href="info.html#about">אודות</a></li>
+    <li><a href="info.html#faq">שאלות נפוצות</a></li>
+    <li><a href="privacy.html">פרטיות</a></li>
+    <li><a href="#main" id="up">חזרה למעלה</a></li></ul></div>
 </div></footer>
 
 <dialog id="read" aria-label="כתבה"></dialog>
@@ -524,6 +542,7 @@ load().then(data => {
   $("grid").append(el("p", "empty", "רעננו את הדף. אם זה נמשך, בדקו שהקובץ news.json נמצא ב-GitHub ליד index.html."));
 });
 </script>
+<script>document.getElementById("up").onclick = e => { e.preventDefault(); scrollTo({top: 0, behavior: calm ? "instant" : "smooth"}); };</script>
 <script type="module" src="auth.js"></script>
 </body>
 </html>
