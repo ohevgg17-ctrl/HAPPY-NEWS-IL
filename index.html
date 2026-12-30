@@ -260,7 +260,7 @@ nav a{padding-block:8px}
 .story.on .pic img{filter:none}
 .story.lead{grid-template-columns:1.35fr 1fr;border:0;padding-top:0}
 .story.lead h2{font-size:clamp(2rem,3.6vw,3rem)}
-.daily>.story.mid:nth-child(3)>a:first-child,.daily>.story.mid:nth-child(6)>a:first-child{order:2}
+.daily>.story.mid:nth-of-type(2)>a:first-child,.daily>.story.mid:nth-of-type(4)>a:first-child{order:2}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-block:36px;border-top:1px solid var(--line)}
 .trio .story{grid-template-columns:1fr;padding:0;border:0;align-content:start}
 .trio .story h2{font-size:1.45rem}.trio .story .sum{display:none}
@@ -616,8 +616,7 @@ function home(){
   });
   $("home").replaceChildren(
     el("div", "wrap daily", el("header", "", el("h1", "", "הטוב של " + day), el("p", "", NUM[list.length] + " שבחרנו להיום. קוראים, מחייכים, וזהו.")),
-      ...all.slice(0, 3), trio, ...all.slice(6)),
-    el("div", "wrap", showBox()),
+      ...all.slice(0, 3), showBox(), trio, ...all.slice(6)),
     el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
       el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
     el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
