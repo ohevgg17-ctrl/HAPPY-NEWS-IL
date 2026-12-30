@@ -58,6 +58,7 @@ FEEDS = [
     ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
     ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
+    ("ONE", "https://www.one.co.il/rss", OLYMPIC, True),   # כל הספורט. נכנסים רק הישגים אולימפיים
     # גיבורים בינינו: אנשים שהצילו אנשים. הבחירה נעשית ב-is_hero ולא בסינון הרגיל
     ("JDN", J + quote("הציל"), HEROES, True),
     ("JDN", J + quote("הצילו"), HEROES, True),
@@ -181,10 +182,10 @@ def is_hero(title, summary):
 
 
 # הישג של ספורטאי ישראלי בענף אולימפי או פראלימפי
-SPORTS_RE = re.compile(r"אולימפ|פראלימפ|ג'ודו|שחיי|שחיין|התעמל|מתעמל|שייט|גליש|טאקוונדו|אתלט|קופץ לגובה|אצן|אצנ|מרתון|חתיר|סיוף|טריאתלון|כדורשער|קשתות|סקי מים|היאבק|אופניי|בריכות|השליחים|דולגופיאט|גורבנקו|שטיינברג|יסעור|קרקע")
-WIN_RE = re.compile(r"מדלי|זהב|(?<!\w)[וב]?כסף ל|(?<!\w)[וב]?ארד|אלופ|אלוף|שיא(?:ים)? ישראלי|הישג|היסטוריה|זכה|זכתה|זכו|ספורטאי השנה|קפטנית|היהלום|תקווה")
+SPORTS_RE = re.compile(r"אולימפ|פראלימפ|ג'ודו|שחיי|שחיין|התעמל|מתעמל|שייט|גליש|טאקוונדו|אתלט|קופץ לגובה|אצן|אצנ|מרתון|חתיר|סיוף|טריאתלון|כדורשער|קשתות|סקי מים|היאבק|אופניי|בריכות|השליחים|משחה|ג'ודאי|קיאק|מתאגרף|דולגופיאט|גורבנקו|שטיינברג|יסעור|קרקע")
+WIN_RE = re.compile(r"מדלי|זהב|(?<!\w)[וב]?כסף ל|(?<!\w)[וב]?ארד|אלופ|אלוף|שיא(?:ים)? ישראלי|שבר[הו]? (?:את ה)?שיא|הישג|היסטוריה|זכה|זכתה|זכו|ספורטאי השנה|קפטנית|היהלום|תקווה")
 ISRAEL_RE = re.compile(r"ישראל|דולגופיאט|גורבנקו|שטיינברג|יסעור|מילאד|קנטור|ראובני|פרימו|הרשקו|לניר|ששון|בראל|כפיר נוב|מילפלדר|פלג|שמחייב|ברקוביץ|וקסלר|גושן|שמש זכתה")
-OLY_BAD_RE = re.compile(r"נהרג|נרצח|רצח|(?<!\w)מתה?(?!\w)|הלך לעולמו|לעולמו|פורש|פרישה|סמים|הורחק|הושע|אכזב|הפסד|פספס|ללא מדליה|תוכן גולשים|נגד |חשד|תקיפה|נאצי|היטלר|פוקר|הפלה|משבר|כדורגל|פתטי|נפצע|קשר השתיקה|חתם ב|שגריר")
+OLY_BAD_RE = re.compile(r"נהרג|נרצח|רצח|(?<!\w)מתה?(?!\w)|הלך לעולמו|לעולמו|פורש|פרישה|סמים|הורחק|הושע|אכזב|הפסד|פספס|ללא מדליה|תוכן גולשים|נגד |חשד|תקיפה|נאצי|היטלר|פוקר|הפלה|משבר|כדורגל|פתטי|נפצע|קשר השתיקה|חתם ב|שגריר|רודפים|השתגעה|הודח")
 
 
 def is_olympic(title, summary):
@@ -288,9 +289,11 @@ def read_feed(source, url, fixed, trusted):
         if base == ANIMALS and source == "הידען" and not animal:
             continue        # תוצאות החיפוש כוללות גם כתבות שרק מזכירות חיות
         hero = base in (None, "קהילה", "בריאות", HEROES) and is_hero(title, summary)
-        olympic = base == "ספורט" and is_olympic(title, summary)
+        olympic = base in ("ספורט", OLYMPIC) and is_olympic(title, summary)
         topic = ANIMALS if animal else fixed
         if not title or not link.startswith("http"):
+            continue
+        if base == OLYMPIC and not olympic:
             continue
         if not hero and (base == HEROES or not is_good(title, "" if moment else summary, topic, trusted or adopt or olympic)):
             continue
@@ -322,6 +325,17 @@ def read_feed(source, url, fixed, trusted):
     return out
 
 
+def same_story(n, others):
+    """אותו הישג מאתר אחר: רוב המילים בכותרת זהות, והתאריכים קרובים."""
+    words = lambda t: set(re.findall(r"\w{3,}", t))
+    mine, day = words(n["title"]), datetime.fromisoformat(n["date"])
+    for o in others:
+        his = words(o["title"])
+        if mine and his and abs((day - datetime.fromisoformat(o["date"])).days) <= 3 and len(mine & his) >= .6 * min(len(mine), len(his)):
+            return True
+    return False
+
+
 def read_topic(topic):
     """קורא עמוד נושא של ynet ומחזיר הישגים ישראליים."""
     page = get("https://www.ynet.co.il/topics/" + quote(topic)).decode("utf-8", "ignore")
@@ -345,6 +359,28 @@ def read_topic(topic):
     return out
 
 
+def read_sport1():
+    """ספורט1, ענפים נוספים: בעמוד יש כותרות, ואת התאריך והתמונה לוקחים מהכתבה עצמה."""
+    page = get("https://sport1.maariv.co.il/other-industries/").decode("utf-8", "ignore")
+    oldest = datetime.now(IL) - timedelta(days=LONG_AGE_DAYS[OLYMPIC])
+    out, links = [], list(dict.fromkeys(re.findall(r'href="(https://sport1\.maariv\.co\.il/other-industries/article/\d+/)"', page)))
+    if not links:
+        raise ValueError("מבנה העמוד השתנה")
+    for link in links[:25]:
+        art = get(link).decode("utf-8", "ignore")
+        def meta(name):
+            m = re.search(r'<meta[^>]+property="' + name + r'"[^>]+content="([^"]*)"', art)
+            return clean(m.group(1)) if m else ""
+        title, summary, when = meta("og:title").split(" | ספורט")[0], meta("og:description"), meta("article:published_time")
+        if not when or not is_olympic(title, summary):
+            continue
+        when = datetime.fromisoformat(when.replace("Z", "+00:00"))
+        if when >= oldest:
+            out.append((when, {"date": when.astimezone(IL).date().isoformat(), "category": OLYMPIC, "title": title,
+                               "summary": shorten(summary), "source": "ספורט1", "link": link, "image": big(meta("og:image"))}))
+    return out
+
+
 def main():
     data = json.loads(FILE.read_text("utf-8")) if FILE.exists() else {"items": []}
     known = {n["link"] for n in data["items"]} | {n["title"] for n in data["items"]}
@@ -364,12 +400,20 @@ def main():
             found += got
         except Exception as e:
             print(f"ynet {topic}: לא נקרא ({e})")
+    try:
+        got = read_sport1()
+        print(f"ספורט1: {len(got)} כתבות מתאימות")
+        found += got
+    except Exception as e:
+        print(f"ספורט1: לא נקרא ({e})")
     if not working:
         raise SystemExit("אף מקור לא נקרא, news.json לא השתנה")
 
     fresh, per_cat = [], Counter()
     for _, n in sorted(found, key=lambda x: x[0], reverse=True):
         if n["link"] in known or n["title"] in known or per_cat[n["category"]] >= MAX_PER_CATEGORY:
+            continue
+        if n["category"] == OLYMPIC and same_story(n, [o for o in data["items"] + fresh if o["category"] == OLYMPIC]):
             continue
         per_cat[n["category"]] += 1
         known |= {n["link"], n["title"]}

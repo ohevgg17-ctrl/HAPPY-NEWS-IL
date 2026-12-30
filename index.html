@@ -231,9 +231,6 @@ nav a{padding-block:8px}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
 /* דף הבית: הטוב של היום */
 .is-home .tick{display:none}
-#sun{position:absolute;inset-inline:0;bottom:-4px;height:4px;background:var(--soft)}
-#sun::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0)*100%);background:var(--sun)}
-#sun::after{content:"";position:absolute;top:-8px;inset-inline-start:calc(var(--p,0)*(100% - 20px));width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px #fff}
 .daily header{padding-block:26px 34px}
 .daily h1{font:900 clamp(2.6rem,6vw,4.6rem)/1.05 var(--serif);color:var(--navy);margin:0}
 .daily header p{font-size:1.3rem;color:var(--muted);margin:12px 0 0}
@@ -243,6 +240,8 @@ nav a{padding-block:8px}
 .story a:hover h2{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:6px}
 .story .where{margin:0;font-weight:700;color:var(--c)}
 .story .sum{margin:0;font-size:1.12rem;max-width:58ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.story .pic img{filter:grayscale(1) contrast(.92);transition:filter 1.4s ease-out .15s}
+.story.on .pic img{filter:none}
 .story.lead{grid-template-columns:1.35fr 1fr;border:0;padding-top:0}
 .story.lead h2{font-size:clamp(2rem,3.6vw,3rem)}
 .daily>.story.mid:nth-child(3)>a:first-child,.daily>.story.mid:nth-child(6)>a:first-child{order:2}
@@ -340,7 +339,7 @@ nav a{padding-block:8px}
   <div class="sea" aria-hidden="true"><i></i><i></i></div>
 </header>
 
-<nav aria-label="מדורים"><div class="wrap" id="nav"></div><i id="sun" aria-hidden="true" hidden></i></nav>
+<nav aria-label="מדורים"><div class="wrap" id="nav"></div></nav>
 
 <div class="tick" id="tick" hidden>
   <b>עכשיו באתר</b><div><ul></ul></div>
@@ -577,23 +576,22 @@ function home(){
     el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
       el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
     el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
-  progress();
+  colorIn();
 }
-// השמש בתחתית התפריט מתקדמת עם הקריאה
-function progress(){
-  const s = document.querySelectorAll("#home .story"), on = !$("home").hidden && s.length;
-  $("sun").hidden = !on;
-  if (!on) return;
-  const a = s[0].getBoundingClientRect().top, b = s[s.length - 1].getBoundingClientRect().bottom, mid = innerHeight * .75;
-  $("sun").style.setProperty("--p", Math.min(1, Math.max(0, (mid - a) / (b - a))));
+// התמונות בדף הבית מתחילות באפור ומקבלות צבע, פעם אחת, כשמגיעים אליהן
+function colorIn(){
+  const all = document.querySelectorAll("#home .story");
+  if (calm || !("IntersectionObserver" in window)) return all.forEach(x => x.classList.add("on"));
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); }
+  }), {threshold: .4});
+  all.forEach(x => seen.observe(x));
 }
-addEventListener("scroll", progress, {passive: true});
-addEventListener("resize", progress);
 
 function render(){
   const isHome = !state.cat && !state.day && !state.q && !state.mine;
   $("home").hidden = !isHome; $("list").hidden = isHome;
-  document.body.classList.toggle("is-home", isHome); progress();
+  document.body.classList.toggle("is-home", isHome);
   if (isHome) home();
   else {
     const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
