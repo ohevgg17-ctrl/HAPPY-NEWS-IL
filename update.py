@@ -13,10 +13,11 @@ FILE = Path(__file__).with_name("news.json")
 MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
 MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
 MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
-LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240, "גיבורים בינינו": 180}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
+LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240, "גיבורים בינינו": 180, "ספורט אולימפי": 180}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
 IL = ZoneInfo("Asia/Jerusalem")
 ANIMALS = "בעלי חיים"
 HEROES = "גיבורים בינינו"
+OLYMPIC = "ספורט אולימפי"
 
 M = "https://www.maariv.co.il/rss/"
 Y = "https://www.ynet.co.il/Integration/StoryRss"
@@ -78,6 +79,10 @@ FEEDS = [
     ("ישראל היום", "https://www.israelhayom.co.il/rss.xml", None, False),
     ("סרוגים", "https://www.srugim.co.il/feed", None, False),
 ]
+
+# ספורט אולימפי: עמודי הנושא של ynet. הבחירה נעשית ב-is_olympic
+TOPICS = """ג'ודו שחייה התעמלות התעמלות_אמנותית שייט גלישת_רוח טאקוונדו אתלטיקה ספורט_נכים המשחקים_הפראלימפיים הוועד_האולימפי
+אופניים סיוף טריאתלון מרתון חתירה שחייה_אמנותית היאבקות כדורעף_חופים סקי אליפות_אירופה אולימפיאדה ארטיום_דולגופיאט אנסטסיה_גורבנקו""".split()
 
 # כתבה נכנסת אם יש בה מילה חיובית. הסימן * אומר: כל סיומת
 GOOD = """נכנסת־לעולם הגיע־לישראל הגיעה־לישראל פריצת־דרך פורץ־דרך פורצת־דרך מתנדב* התנדב* מרגש* הציל הצילה הצילו ניצל ניצלה ניצלו
@@ -173,6 +178,18 @@ def is_hero(title, summary):
     text = title + " " + summary
     return bool(RESCUE_RE.search(title) and LIFE_RE.search(text) and not HERO_BAD_RE.search(text)
                 and ("מצב קשה" not in text or MEET_RE.search(title)))
+
+
+# הישג של ספורטאי ישראלי בענף אולימפי או פראלימפי
+SPORTS_RE = re.compile(r"אולימפ|פראלימפ|ג'ודו|שחיי|שחיין|התעמל|מתעמל|שייט|גליש|טאקוונדו|אתלט|קופץ לגובה|אצן|אצנ|מרתון|חתיר|סיוף|טריאתלון|כדורשער|קשתות|סקי מים|היאבק|אופניי|בריכות|השליחים|דולגופיאט|גורבנקו|שטיינברג|יסעור|קרקע")
+WIN_RE = re.compile(r"מדלי|זהב|(?<!\w)[וב]?כסף ל|(?<!\w)[וב]?ארד|אלופ|אלוף|שיא(?:ים)? ישראלי|הישג|היסטוריה|זכה|זכתה|זכו|ספורטאי השנה|קפטנית|היהלום|תקווה")
+ISRAEL_RE = re.compile(r"ישראל|דולגופיאט|גורבנקו|שטיינברג|יסעור|מילאד|קנטור|ראובני|פרימו|הרשקו|לניר|ששון|בראל|כפיר נוב|מילפלדר|פלג|שמחייב|ברקוביץ|וקסלר|גושן|שמש זכתה")
+OLY_BAD_RE = re.compile(r"נהרג|נרצח|רצח|(?<!\w)מתה?(?!\w)|הלך לעולמו|לעולמו|פורש|פרישה|סמים|הורחק|הושע|אכזב|הפסד|פספס|ללא מדליה|תוכן גולשים|נגד |חשד|תקיפה|נאצי|היטלר|פוקר|הפלה|משבר|כדורגל|פתטי|נפצע|קשר השתיקה|חתם ב|שגריר")
+
+
+def is_olympic(title, summary):
+    text = title + " " + summary
+    return bool(WIN_RE.search(title) and SPORTS_RE.search(text) and ISRAEL_RE.search(text) and not OLY_BAD_RE.search(title))
 
 
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
@@ -271,10 +288,11 @@ def read_feed(source, url, fixed, trusted):
         if base == ANIMALS and source == "הידען" and not animal:
             continue        # תוצאות החיפוש כוללות גם כתבות שרק מזכירות חיות
         hero = base in (None, "קהילה", "בריאות", HEROES) and is_hero(title, summary)
+        olympic = base == "ספורט" and is_olympic(title, summary)
         topic = ANIMALS if animal else fixed
         if not title or not link.startswith("http"):
             continue
-        if not hero and (base == HEROES or not is_good(title, "" if moment else summary, topic, trusted or adopt)):
+        if not hero and (base == HEROES or not is_good(title, "" if moment else summary, topic, trusted or adopt or olympic)):
             continue
         try:
             when = parsedate_to_datetime(item.findtext("pubDate"))
@@ -293,12 +311,37 @@ def read_feed(source, url, fixed, trusted):
             cat = HEROES
         elif animal or base == ANIMALS:
             cat = ANIMALS
+        elif olympic:
+            cat = OLYMPIC
         out.append((when, {
             "date": when.astimezone(IL).date().isoformat(),
             "category": cat,
             "title": title, "summary": shorten(summary), "source": source, "link": link,
             "image": big(feed_image(item, raw + body)),
         }))
+    return out
+
+
+def read_topic(topic):
+    """קורא עמוד נושא של ynet ומחזיר הישגים ישראליים."""
+    page = get("https://www.ynet.co.il/topics/" + quote(topic)).decode("utf-8", "ignore")
+    oldest = datetime.now(IL) - timedelta(days=LONG_AGE_DAYS[OLYMPIC])
+    out, slots = [], page.split('class="slotView"')[1:]
+    if not slots:
+        raise ValueError("מבנה העמוד השתנה")
+    for s in slots:
+        def part(rx):
+            m = re.search(rx, s, re.S)
+            return clean(m.group(1)) if m else ""
+        title, summary = part(r'class="slotTitle"[^>]*>(.*?)</div>'), part(r'class="slotSubTitle"[^>]*>(.*?)</div>')
+        link, image = part(r'href="(https://www\.ynet\.co\.il/[^"#]+)'), part(r'<img src="([^"]+)"')
+        try:
+            when = datetime.strptime(part(r'class="dateView">(.*?)<'), "%d.%m.%y").replace(tzinfo=IL, hour=12)
+        except ValueError:
+            continue
+        if title and link and when >= oldest and is_olympic(title, summary):
+            out.append((when, {"date": when.date().isoformat(), "category": OLYMPIC, "title": title,
+                               "summary": shorten(summary), "source": "ynet ספורט", "link": link, "image": big(image)}))
     return out
 
 
@@ -314,6 +357,13 @@ def main():
             found += got
         except Exception as e:      # מקור אחד שנפל לא עוצר את השאר
             print(f"{feed[0]}: לא נקרא ({e})")
+    for topic in TOPICS:
+        try:
+            got = read_topic(topic)
+            print(f"ynet {topic}: {len(got)} כתבות מתאימות")
+            found += got
+        except Exception as e:
+            print(f"ynet {topic}: לא נקרא ({e})")
     if not working:
         raise SystemExit("אף מקור לא נקרא, news.json לא השתנה")
 

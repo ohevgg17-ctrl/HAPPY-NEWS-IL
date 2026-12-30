@@ -34,6 +34,7 @@
 [data-c="מדע"]{--c:#1a5fb4} [data-c="בריאות"]{--c:#0f766e} [data-c="סביבה"]{--c:#2f7a2a}
 [data-c="בעלי חיים"]{--c:#8a5a2b} [data-c="גיבורים בינינו"]{--c:#8c1c2f}
 [data-c="טכנולוגיה"]{--c:#3f4fc4} [data-c="ספורט"]{--c:#b42318}
+[data-c="ספורט אולימפי"]{--c:#0b4f9e}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -303,6 +304,19 @@ nav a{padding-block:8px}
 #heroes li b{font:900 1.7rem/1 var(--serif)}
 #heroes li a:hover b{text-decoration:underline}
 @media(max-width:820px){#heroes{grid-template-columns:1fr}}
+#team{margin:52px 0;padding:clamp(24px,4vw,44px);border-radius:16px;background:var(--navy);color:#fff}
+#team header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
+#team h2{font-size:2.2rem;font-weight:900;color:#fff}
+#days{margin:0;display:flex;align-items:baseline;gap:12px;font-weight:600}
+#days b{font:900 2.6rem/1 var(--serif);color:var(--sun)}
+#people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px}
+#people a{display:block;height:100%;padding:16px 0 20px;border-top:3px solid var(--sun)}
+#people span,#people i{display:block;font-style:normal}
+#people span{color:#c5d6e6}
+#people b{display:block;font:900 1.4rem/1.2 var(--serif);margin:2px 0 4px}
+#people a:hover b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){#people{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#people{gap:0 18px}#people b{font-size:1.2rem}#team h2{font-size:1.9rem}}
 @media(max-width:820px){#dogs{grid-template-columns:1fr}}
 @media(max-width:600px){#dogs ul{grid-template-columns:1fr 1fr}#dogs li a{padding:14px}.adopt{width:100%}}
 </style>
@@ -357,6 +371,10 @@ nav a{padding-block:8px}
       </ul>
       <p class="hint">ימי האימוץ, העלויות ותנאי ההתאמה שונים בין המקומות. כדאי לבדוק באתר שלהם לפני שמגיעים.</p>
     </section>
+    <section id="team" aria-labelledby="team-h" hidden>
+      <header><h2 id="team-h">השמות שכדאי להכיר</h2><p id="days"></p></header>
+      <ul id="people"></ul>
+    </section>
     <section id="heroes" aria-labelledby="heroes-h" hidden>
       <div>
         <h2 id="heroes-h">מכירים גיבור או גיבורה?</h2>
@@ -388,7 +406,7 @@ nav a{padding-block:8px}
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
-  <div><h2>מדורים</h2><ul class="two"><li><a href="#גיבורים בינינו">גיבורים בינינו</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="#גיבורים בינינו">גיבורים בינינו</a></li><li><a href="#ספורט אולימפי">ספורט אולימפי</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
     <li><a href="info.html#contact">דיווח על כתבה</a></li>
@@ -404,8 +422,8 @@ nav a{padding-block:8px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script>
-const CATEGORIES = ["גיבורים בינינו","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
-const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
+const CATEGORIES = ["גיבורים בינינו","ספורט אולימפי","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
+const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", OLYMPIC = "ספורט אולימפי", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
 const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -521,7 +539,7 @@ $("read").onclick = e => { if (e.target === $("read")) $("read").close(); };
 // ===== דף הבית: שמונה סיפורים נבחרים, ואחריהם כל המדורים =====
 const WARM = /מרגש|הציל|חילצ|חילץ|ניצלו|מתנדב|התנדב|תרמ[הו]?(?!\S)|החלימ|כלב|גורי|לראשונה|זכ(ה|תה|ו)(?!\S)|פריצת דרך|מדליה|בחינם/;
 const COLD = /סער|סוער|הרכב|מאבק|מחיר|סרטן|נפגע|מחלה|חולה|מענקי|הורדת|מכחיש|ביקורת|בתחתית|על הכוונת|מוות|לזכר/;
-const RANK = {"גיבורים בינינו":6,"קהילה":4,"בעלי חיים":4,"בריאות":4,"מדע":3,"סביבה":3,"מוזיקה":2,"תרבות":2,"טכנולוגיה":2,"ספורט":1};
+const RANK = {"גיבורים בינינו":6,"ספורט אולימפי":5,"קהילה":4,"בעלי חיים":4,"בריאות":4,"מדע":3,"סביבה":3,"מוזיקה":2,"תרבות":2,"טכנולוגיה":2,"ספורט":1};
 const ageOf = n => Math.max(0, Math.round((new Date(new Date().toLocaleDateString("en-CA")) - new Date(n.date)) / 864e5));
 // הסיפור הטוב ביותר מכל מדור, ומתוכם שמונה. חדש, חם ועם תמונה מקבל יותר נקודות
 function edition(){
@@ -584,8 +602,8 @@ function render(){
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && fullDate(state.day)].filter(Boolean).join(" · ");
     // בעלי חיים וגיבורים בינינו: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
-    const full = !state.day && !state.q, zoo = full && state.cat === ANIMALS, brave = full && state.cat === HEROES;
-    const special = zoo || brave;
+    const full = !state.day && !state.q, zoo = full && state.cat === ANIMALS, brave = full && state.cat === HEROES, games = full && state.cat === OLYMPIC;
+    const special = zoo || brave || games;
     const top = special && items.length >= 5 ? 5 : 0;
     // בראש המדור: סיפור על כלב מהחודש האחרון, ואם אין, הכתבה החדשה ביותר עם תמונה
     const month = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -594,9 +612,10 @@ function render(){
     $("list").classList.toggle("feature", special);
     $("list").dataset.c = state.cat;
     for (const id of ["dogs", "adopt"]) $(id).hidden = !zoo;
+    $("team").hidden = !games; if (games) team();
     $("heroes").hidden = !brave; $("sub").hidden = !special;
-    $("sub").textContent = zoo ? "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב." : "אנשים שראו מישהו בסכנה ולא היססו.";
-    $("rest").textContent = zoo ? "עוד על בעלי חיים" : "עוד סיפורים";
+    $("sub").textContent = zoo ? "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב." : games ? "הספורטאים שמייצגים את ישראל בעולם, ומגיע להם שנכיר אותם." : "אנשים שראו מישהו בסכנה ולא היססו.";
+    $("rest").textContent = zoo ? "עוד על בעלי חיים" : games ? "עוד הישגים" : "עוד סיפורים";
     $("lead").hidden = !top; $("rest").hidden = !special || items.length <= top;
     $("lead").replaceChildren(...items.slice(0, top).map((n, i) => card(n, "card", i === 0)));
     $("grid").replaceChildren(...items.slice(top, shown + (top && 1)).map(n => card(n)));
@@ -610,6 +629,25 @@ function render(){
     if (c === state.cat && !state.mine) a.setAttribute("aria-current", "page");
     return a;
   }));
+}
+
+// הספורטאים שכדאי להכיר: שם, ענף, הישג, והכתבה שממנה הוא לקוח
+const TEAM = [
+  ["תמר שטיינברג", "גלישת רוח", "אלופת העולם ואלופת אירופה", "skch6cztzg"],
+  ["ארטיום דולגופיאט", "התעמלות מכשירים", "אלוף אירופה בפעם השלישית", "rkxn2eldzg"],
+  ["אנסטסיה גורבנקו", "שחייה", "ארד באליפות העולם ושיא ישראלי", "ryrzcyyl7g"],
+  ["אסף יסעור", "טאקוונדו פראלימפי", "זהב בגרנד פרי פריז", "hkyfldhifl"],
+  ["זיו שטוב וליה שפלר", "שייט", "אלופי העולם לנוער", "ryzw00jqzqe"],
+  ["יהונתן וקסלר", "ג'ודו", "אלוף אירופה עד גיל 23", "sjiljbmpmx"],
+  ["נבחרות הכדורשער", "ספורט פראלימפי", "הגברים והנשים אלופי העולם", "s1kpzlglmg"],
+  ["ג'יי. ג'יי הראל", "קפיצה לגובה", "קפץ 1.96 מ' כבר בגיל 13", "sypibzrvgl"]];
+function team(){
+  const days = Math.ceil((new Date("2028-07-14T12:00") - Date.now()) / 864e5);
+  $("days").replaceChildren(...(days > 0 ? [el("b", "", days.toLocaleString("he-IL")), "ימים לפתיחת אולימפיאדת לוס אנג'לס 2028"] : []));
+  $("people").replaceChildren(...TEAM.map(([name, sport, win, id]) => {
+    const n = news.find(n => n.link.endsWith("/" + id));
+    return n && el("li", "", link(n, el("span", "", sport), el("b", "", name), el("i", "", win)));
+  }).filter(Boolean));
 }
 
 function route(){
