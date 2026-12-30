@@ -334,9 +334,10 @@ function share(n, text){
 }
 function paint(b){
   const on = mine.ids.has(b.dataset.save);
-  b.classList.toggle("on", on);
-  b.setAttribute("aria-pressed", on);
-  b.textContent = on ? "נשמרה" : "שמירה";
+  const remove = on && state.mine; // ב"הכתבות שלי" הכפתור אומר במפורש שהוא מסיר
+  b.classList.toggle("on", on && !remove);
+  if (remove) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", on);
+  b.textContent = remove ? "הסרה מהשמורות" : on ? "נשמרה" : "שמירה";
 }
 function save(n){
   const b = btn("", () => mine.toggle(idOf(n)));
