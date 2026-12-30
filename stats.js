@@ -1,6 +1,6 @@
 // מדידת מבקרים ב-GoatCounter, בלי עוגיות ובלי פרטים מזהים.
 // כאן כותבים את הקוד שבחרתם בהרשמה (החלק שלפני .goatcounter.com). כשהוא ריק, שום דבר לא נמדד
-const STATS = "";
+const STATS = "happynewsil";
 window.goatcounter = {no_onload: true, no_events: true, endpoint: "https://" + STATS + ".goatcounter.com/count"};
 const waiting = [];
 // path: מה נספר. event: פעולה (קריאה, שיתוף, שמירה) ולא כניסה לעמוד
