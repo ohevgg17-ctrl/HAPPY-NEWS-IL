@@ -94,7 +94,7 @@ GOOD = """נכנסת־לעולם הגיע־לישראל הגיעה־לישראל
 אקזיט חנוכת נחנך נחנכה הנגשה מחווה גאווה־ישראלית ראשון־מסוגו ראשונה־מסוגה חסד
 שדרוג מיזם משיק משיקה משיקים השיק השיקה השיקו בחינם זוכים זוכות זכייה פורחים מציל מצילה הצלת־חיים התרגשות נרגש* מאושר*
 חוזר־לבמה חוזרת־לבמה חגגו חוגג חוגגת חוגגים להישאר מתרשם ניצחון ניצחה ניצחו זכתה־באליפות מקום־ראשון פסטיבל תערוכה
-הצלחה חדשנות לראשונה חגיגה חגיגות הושק הושקה נפתח נפתחה נפתחו זכה זכתה זכו התנדבות קהילתי קהילתית מלגה מלגות""".split()
+הצלחה חדשנות לראשונה חגיגה חגיגות הושק הושקה נפתח נפתחה נפתחו זכה זכתה זכו התנדבות קהילתי קהילתית מלגה מלגות יוזמה יוזמות""".split()
 
 # מילה אחת מכאן מספיקה כדי לפסול את הכתבה
 BAD = """השבתה מושבת נהרג* הרוג* נרצח* רצח רוצח* נפצע* פצוע* פצועים מת מתה מתו מוות מותו מותה נפטר* נספה נספתה נספו
@@ -154,6 +154,10 @@ def matcher(words):
     return re.compile(r"(?<!\w)(?<!\w[\"״])(?:[והבלכמש]{0,3})(?:" + "|".join(parts) + r")(?![\w])")
 
 
+# מילים שמעידות על חדשה טובה רק כשהן בכותרת. בתקציר הן מופיעות כמעט בכל כתבה
+WEAK = """לראשונה נפתח נפתחה נפתחו משיק משיקה משיקים השיק השיקה השיקו הושק הושקה הצלחה חדשנות מיזם שדרוג זכה זכתה זכו הישג הישגים בחינם
+ראשון־מסוגו ראשונה־מסוגה פיתח פיתחה פיתחו מאושר* פריחה פריחת אליפות אלוף""".split()
+STRONG_RE = matcher([w for w in GOOD if w not in WEAK])
 GOOD_RE, BAD_RE, BAD_TITLE_RE = matcher(GOOD), matcher(BAD), matcher(BAD_TITLE)
 SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*".split())
 HEALTH_RE = matcher("תרופה תרופות טיפול חיסון סרטן מחלה מחלת חולים רפואי* רפואה אלצהיימר".split())
@@ -194,6 +198,24 @@ def is_olympic(title, summary):
     return bool(WIN_RE.search(title) and SPORTS_RE.search(text) and ISRAEL_RE.search(text) and not OLY_BAD_RE.search(title))
 
 
+# כתבה "אפורה": אין בה משהו רע, אבל היא גם לא חדשה טובה. נבדק רק בכותרת
+GREY_RE = re.compile(r"משרות|(?<!\w)במבחן(?!\w)|המלצות|טרייד|נפגעות|מחלוקת|(?<!\w)כשל(?!\w)|ולא בזבל|סוף עידן|בלי טקס|גילח|קריב|על הכוונת|שהשאירה לנו טעם")
+CAT_GREY_RE = {
+    # הרכבים, תיקו, חוזים וחילופי דברים. ניצחונות, שיאים והישגים נשארים
+    "ספורט": re.compile(r"הרכב|תיקו|ללא ניצחון|0:0|בתחתית|הקו האדום|חוזה|פיצוי|השינויים של|תגובה ראשונה|ערב \S+ רע|מענקי|לקראת|לפני המשחק|בסימן שאלה|יחמיץ|כשיר"),
+    # הופעות וקליפים ישנים שעולים שוב
+    "מוזיקה": re.compile(r"(?<!\d)(?:19\d\d|20[01]\d|202[0-5])(?!\d)|הדרישה|מחפשים שיר"),
+}
+TECH_RE = re.compile(r"ישראל|כחול.לבן|בחינם|לבעלי מוגבלו|נגישות|מציל|להציל|הציל")   # בטכנולוגיה: קשר לישראל או תועלת לאנשים, ולא פרסום של מוצר
+GADGET_RE = re.compile(r"הגיע(?:ה)? לישראל|ישיר בישראל|סמארטפון|מסך |טסלה|מטא |מיוז")
+
+
+def is_grey(title, summary, cat):
+    if GREY_RE.search(title) or (cat in CAT_GREY_RE and CAT_GREY_RE[cat].search(title)):
+        return True
+    return cat == "טכנולוגיה" and (not TECH_RE.search(title + " " + summary) or bool(GADGET_RE.search(title)))
+
+
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
@@ -214,7 +236,7 @@ def is_good(title, summary="", cat=None, trusted=False):
     if trusted or (cat in CAT_GOOD_RE and CAT_GOOD_RE[cat].search(title)):
         return True
     # בספורט המילה הטובה צריכה להיות בכותרת, אחרת נכנסות גם ידיעות אפורות
-    return bool(GOOD_RE.search(title if cat == "ספורט" else title + " " + summary))
+    return bool(GOOD_RE.search(title) or (cat != "ספורט" and STRONG_RE.search(summary)))
 
 
 def category(text):
@@ -311,6 +333,8 @@ def read_feed(source, url, fixed, trusted):
             cat = "מוזיקה"
         elif source == "זווית" and SCIENCE_RE.search(title + " " + summary):
             cat = "מדע"
+        if not (hero or animal or olympic) and is_grey(title, summary, cat):
+            continue
         if hero:
             cat = HEROES
         elif animal or base == ANIMALS:
