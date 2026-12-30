@@ -32,7 +32,7 @@
 [data-c]{--c:var(--sea)}
 [data-c="קהילה"]{--c:#c2410c} [data-c="מוזיקה"]{--c:#a3195b} [data-c="תרבות"]{--c:#7a3aa8}
 [data-c="מדע"]{--c:#1a5fb4} [data-c="בריאות"]{--c:#0f766e} [data-c="סביבה"]{--c:#2f7a2a}
-[data-c="אימוץ כלבים"]{--c:#8a5a2b}
+[data-c="בעלי חיים"]{--c:#8a5a2b}
 [data-c="טכנולוגיה"]{--c:#3f4fc4} [data-c="ספורט"]{--c:#b42318}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -259,14 +259,33 @@ nav a{padding-block:8px}
 .mini button:not(.rm){border-color:var(--line)}
 .dark .mini button:not(.on){border-color:#ffffff66}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
-#dogs{margin:0 0 24px;padding:14px 18px;border-radius:8px;background:var(--soft);font-size:1.1rem}
-#dogs a{color:var(--sea);font-weight:700;text-decoration:underline}
-#dogs p{margin:0}
-#dogs h3{margin:14px 0 8px}
-#dogs ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-#dogs li a{display:grid;height:100%;box-sizing:border-box;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;text-decoration:none}
-#dogs li a:hover{border-color:var(--sea)}
-#dogs li span,#dogs .hint{color:var(--muted);font-weight:400;font-size:.95rem}
+/* מדור בעלי חיים */
+#list.animals .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
+#list.animals .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
+.bar p{margin:10px 0 0;font-size:1.15rem;color:var(--muted)}
+.adopt{border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:700;padding:12px 22px}
+.adopt:hover{background:var(--navy)}
+#dogs{scroll-margin-top:16px;margin:52px 0;padding:clamp(24px,4vw,44px);border-radius:16px;background:#f8f0e4;outline:0;display:grid;grid-template-columns:minmax(230px,1fr) 2.4fr;gap:26px 44px}
+#dogs h2{font-size:2.2rem;font-weight:900;color:#5f3c18}
+#dogs p{margin:12px 0 18px}
+#dogs h3{font-size:1.1rem;color:#5f3c18;margin-top:24px}
+#dogs .all{display:block;width:fit-content;padding:6px 0;font-weight:700;color:#5f3c18;text-decoration:underline;text-underline-offset:4px}
+#dogs ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+#dogs li a{display:flex;flex-direction:column;height:100%;padding:16px 18px;background:#fff;border-radius:10px;transition:box-shadow .2s,transform .2s}
+#dogs li a:hover{box-shadow:0 8px 22px #5f3c1826;transform:translateY(-2px)}
+#dogs li span{color:var(--muted);font-size:.95rem}
+#dogs li b{font:700 1.2rem/1.25 var(--serif);margin:2px 0 14px}
+#dogs li i{margin-top:auto;font-style:normal;font-weight:700;color:var(--c)}
+#dogs .hint{grid-column:1/-1;margin:0;font-size:.95rem;color:#5c5145}
+#list.animals .cat{display:none}
+#rest{font-size:1.7rem;font-weight:900;color:var(--c);margin-bottom:20px}
+.animals .grid .card{display:flex;flex-direction:column}
+.animals .grid .card .pic{aspect-ratio:16/10}
+.animals .grid .card h3,.animals .grid .card .body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.animals .grid .card .mini{margin-top:auto;padding-top:10px}
+.sec header .go2{margin-inline-start:auto;padding:7px 16px;border-radius:8px;background:var(--c);color:#fff}
+@media(max-width:820px){#dogs{grid-template-columns:1fr}}
+@media(max-width:600px){#dogs ul{grid-template-columns:1fr 1fr}#dogs li a{padding:14px}.adopt{width:100%}}
 </style>
 </head>
 <body>
@@ -298,10 +317,28 @@ nav a{padding-block:8px}
 <main id="main">
   <div id="home"></div>
   <div id="list" class="wrap">
-    <div class="bar"><h2 id="heading" aria-live="polite">טוען כתבות…</h2></div>
-    <div id="dogs" hidden><p>רוצים לאמץ? <a href="https://www.ynet.co.il/environment-science/article/sk00zxmt117e" target="_blank" rel="noopener">מדור האימוץ השבועי של ynet</a> מציג כלבים (וגם חתולים) מעמותות ברחבי הארץ.</p>
-      <h3>איפה מאמצים</h3><ul><li><a href="https://www.sospets.co.il/dogs-adopting" target="_blank" rel="noopener"><b>SOS חיות</b><span>אזור הרצליה</span></a></li><li><a href="https://www.letlive.org.il/" target="_blank" rel="noopener"><b>תנו לחיות לחיות</b><span>כפר רות</span></a></li><li><a href="https://herzelialovesanimals.org/" target="_blank" rel="noopener"><b>הרצליה ונתניה אוהבות חיות</b><span>השרון</span></a></li><li><a href="https://www.petprotect.org.il/adopt-dog" target="_blank" rel="noopener"><b>צער בעלי חיים חיפה</b><span>חיפה</span></a></li><li><a href="https://www.klavlove.co.il/ourdogs" target="_blank" rel="noopener"><b>כלבלאב</b><span>צפון</span></a></li><li><a href="https://www.tel-aviv.gov.il/Residents/Environment/Pages/DogsAdoption.aspx" target="_blank" rel="noopener"><b>הכלבייה העירונית תל אביב-יפו</b><span>תל אביב</span></a></li><li><a href="https://yad4.co.il/" target="_blank" rel="noopener"><b>לוח אימוץ יד4</b><span>כל הארץ</span></a></li></ul>
-      <p class="hint">ימי האימוץ, העלויות ותנאי ההתאמה שונים בין המקומות. כדאי לבדוק באתר שלהם לפני שמגיעים.</p></div>
+    <div class="bar"><div><h2 id="heading" aria-live="polite">טוען כתבות…</h2><p id="sub" hidden>סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב.</p></div>
+      <button class="adopt" id="adopt" type="button" hidden>לאימוץ כלב</button></div>
+    <div class="row big" id="lead" hidden></div>
+    <section id="dogs" aria-labelledby="dogs-h" tabindex="-1" hidden>
+      <div class="intro">
+        <h2 id="dogs-h">מחפשים חבר לחיים?</h2>
+        <p>כלבים רבים מחכים לבית בעמותות ובכלביות בכל הארץ. בוחרים מקום קרוב, מתאמים ביקור ומכירים.</p>
+        <h3>כלבים מכל הארץ במקום אחד</h3>
+        <a class="all" href="https://yad4.co.il/" target="_blank" rel="noopener">לוח האימוץ יד4</a>
+        <a class="all" href="https://www.ynet.co.il/environment-science/article/sk00zxmt117e" target="_blank" rel="noopener">מדור האימוץ השבועי של ynet</a>
+      </div>
+      <ul>
+        <li><a href="https://www.sospets.co.il/dogs-adopting" target="_blank" rel="noopener"><span>אזור הרצליה</span><b>SOS חיות</b><i>לאתר</i></a></li>
+        <li><a href="https://www.letlive.org.il/" target="_blank" rel="noopener"><span>כפר רות</span><b>תנו לחיות לחיות</b><i>לאתר</i></a></li>
+        <li><a href="https://herzelialovesanimals.org/" target="_blank" rel="noopener"><span>השרון</span><b>הרצליה ונתניה אוהבות חיות</b><i>לאתר</i></a></li>
+        <li><a href="https://www.petprotect.org.il/adopt-dog" target="_blank" rel="noopener"><span>חיפה</span><b>צער בעלי חיים חיפה</b><i>לאתר</i></a></li>
+        <li><a href="https://www.klavlove.co.il/ourdogs" target="_blank" rel="noopener"><span>צפון</span><b>כלבלאב</b><i>לאתר</i></a></li>
+        <li><a href="https://www.tel-aviv.gov.il/Residents/Environment/Pages/DogsAdoption.aspx" target="_blank" rel="noopener"><span>תל אביב-יפו</span><b>הכלבייה העירונית</b><i>לאתר</i></a></li>
+      </ul>
+      <p class="hint">ימי האימוץ, העלויות ותנאי ההתאמה שונים בין המקומות. כדאי לבדוק באתר שלהם לפני שמגיעים.</p>
+    </section>
+    <h2 id="rest" hidden>עוד על בעלי חיים</h2>
     <section class="grid" id="grid"></section>
     <button class="more" id="more" type="button" hidden>עוד כתבות</button>
   </div>
@@ -316,7 +353,7 @@ nav a{padding-block:8px}
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
-  <div><h2>מדורים</h2><ul class="two"><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
     <li><a href="info.html#contact">דיווח על כתבה</a></li>
@@ -332,7 +369,8 @@ nav a{padding-block:8px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script>
-const CATEGORIES = ["קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","אימוץ כלבים"];
+const CATEGORIES = ["קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
+const ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
 const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -483,8 +521,9 @@ function home(){
     const big = items.length >= 5;
     if (big) { const i = items.findIndex(n => n.image); if (i > 0) items.unshift(...items.splice(i, 1)); }
     const all_ = el("a", "", "לכל הכתבות"); all_.href = "#" + c;
+    const adopt = c === ANIMALS && el("a", "go2", "לאימוץ כלב"); if (adopt) adopt.href = "#" + ADOPT;
     const sec = el("section", c === "מוזיקה" ? "sec dark" : "sec", el("div", "wrap",
-      el("header", "", el("h2", "", c), all_),
+      el("header", "", el("h2", "", c), adopt, all_),
       el("div", big ? "row big" : "row", ...items.slice(0, big ? 5 : 4).map(n => card(n)))));
     sec.dataset.c = c;
     out.push(sec);
@@ -496,7 +535,6 @@ function render(){
   const isHome = !state.cat && !state.day && !state.q && !state.mine;
   clearInterval(timer); timer = 0;
   $("home").hidden = !isHome; $("list").hidden = isHome;
-  $("dogs").hidden = state.cat !== "אימוץ כלבים";
   if (isHome) home();
   else {
     const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
@@ -504,10 +542,22 @@ function render(){
       (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && nice(state.day)].filter(Boolean).join(" · ");
-    $("grid").replaceChildren(...items.slice(0, shown).map(n => card(n)));
-    if (!items.length && state.cat !== "אימוץ כלבים") $("grid").append(el("p", "empty", !state.mine ? "אין כאן כתבות עדיין. אפשר לבחור מדור או יום אחר." :
+    // מדור בעלי חיים: כתבה גדולה וארבע קטנות, אחר כך אימוץ, ואז שאר הכתבות
+    const zoo = state.cat === ANIMALS && !state.day && !state.q;
+    const top = zoo && items.length >= 5 ? 5 : 0;
+    // בראש המדור: סיפור על כלב מהחודש האחרון, ואם אין, הכתבה החדשה ביותר עם תמונה
+    const month = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const dog = n => n.image && n.date >= month && /(^|[\s"])ה?כלב(ים|ה)?(?=[\s,:?]|$)/.test(n.title) && !/אימוץ|בית חם/.test(n.title);
+    if (top) { const d = items.findIndex(dog), i = d < 0 ? items.findIndex(n => n.image) : d; if (i > 0) items.unshift(...items.splice(i, 1)); }
+    $("list").classList.toggle("animals", zoo);
+    $("list").dataset.c = state.cat;
+    for (const id of ["dogs", "sub", "adopt"]) $(id).hidden = !zoo;
+    $("lead").hidden = !top; $("rest").hidden = !zoo || items.length <= top;
+    $("lead").replaceChildren(...items.slice(0, top).map((n, i) => card(n, "card", i === 0)));
+    $("grid").replaceChildren(...items.slice(top, shown + (top && 1)).map(n => card(n)));
+    if (!items.length) $("grid").append(el("p", "empty", !state.mine ? "אין כאן כתבות עדיין. אפשר לבחור מדור או יום אחר." :
       mine.user ? "עוד לא שמרתם כתבות. לחצו על \"שמירה\" מתחת לכתבה שאהבתם." : "כדי לראות את הכתבות ששמרתם, התחברו למעלה."));
-    $("more").hidden = items.length <= shown;
+    $("more").hidden = items.length <= shown + (top && 1);
   }
   $("nav").replaceChildren(...["", ...CATEGORIES].map(c => {
     const a = el("a", "", c || "ראשי");
@@ -520,13 +570,16 @@ function render(){
 function route(){
   const c = decodeURIComponent(location.hash.slice(1));
   if (c === "main") return;
-  state.cat = CATEGORIES.includes(c) ? c : "";
+  state.cat = c === ADOPT ? ANIMALS : CATEGORIES.includes(c) ? c : "";
   state.mine = c === "שמורות";
   state.day = state.q = $("day").value = $("q").value = "";
   shown = PAGE;
   render();
   scrollTo({top: 0, behavior: "instant"});
+  if (c === ADOPT) toAdopt("instant");
 }
+function toAdopt(behavior){ $("dogs").scrollIntoView({behavior}); $("dogs").focus({preventScroll: true}); }
+$("adopt").onclick = () => toAdopt(calm ? "instant" : "smooth");
 
 // הפס הרץ: הרשימה מופיעה פעמיים כדי שהתנועה תהיה רציפה
 function ticker(){

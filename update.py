@@ -6,19 +6,22 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from zoneinfo import ZoneInfo
 
 FILE = Path(__file__).with_name("news.json")
 MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
 MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
 MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
-LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
+LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
 IL = ZoneInfo("Asia/Jerusalem")
+ANIMALS = "בעלי חיים"
 
 M = "https://www.maariv.co.il/rss/"
 Y = "https://www.ynet.co.il/Integration/StoryRss"
 W = "https://rss.walla.co.il/feed/"
+Z = "https://www.zavit.org.il/"
+H = "https://www.hayadan.org.il/"
 # (שם המקור, כתובת, מדור קבוע או None, האם כל כתבה מתאימה גם בלי מילה חיובית)
 FEEDS = [
     ("מעריב", M + "rssfeedsmozika", "מוזיקה", True),
@@ -51,6 +54,12 @@ FEEDS = [
     ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
     ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
+    # בעלי חיים: סדרת "חיות את הרגע", תגיות של זווית, וחיפוש בהידען
+    ("זווית", Z + "?s=" + quote("חיות את הרגע") + "&feed=rss2", ANIMALS, True),
+    ("זווית", Z + "tag/" + quote("בעלי-חיים") + "/feed/", ANIMALS, True),
+    ("זווית", Z + "tag/" + quote("חיות-בר") + "/feed/", ANIMALS, True),
+    ("הידען", H + "?s=" + quote("כלבים") + "&feed=rss2", ANIMALS, True),
+    ("הידען", H + "?s=" + quote("בעלי חיים") + "&feed=rss2", ANIMALS, True),
     ("מעריב", M + "rssfeedsenvironment", "סביבה", False),
     ("זווית", "https://www.zavit.org.il/feed/", "סביבה", True),
     ("ynet", "https://www.ynet.co.il/Integration/StoryRss2.xml", None, False),
@@ -102,6 +111,7 @@ CAT_GOOD = {
 CAT_BAD = {
     "ספורט": "נפרד* עזב לעזוב קנס* קנסה פוטר עונש הורחק* השפלה הושפל* נמלטו נשרף דורש קרע סקנדל לפרוש פרש יפרוש ייפרדו גרוע* זועף לעג* מלגלג* בעיות",
     "מדע": "מחלה מחלת מחלות דלקת נגיפים נכשלות נוטש* מומצא* מקפיא* מטלטל* שרפו הכחיד השמנה בזקנה קבורה קברו סרטן אלצהיימר לתקוף נשרפה חשיפה־לנגיפים",
+    "בעלי חיים": "ביתור ביתרו מתפרק* החליפין נכחד* להיכחד הכחיד נסחר* ניסוי* כאב צייד לצוד קבורה מתאבל* לגבר* נשרף",
     "תרבות": "כאב נקמה פרקינסון מטרידה",
     "טכנולוגיה": "פרנואיד* נאלצ* לעצור אפשרות־לסרב להדאיג פיטורי גניב* מגניבות",
 }
@@ -130,7 +140,13 @@ GOOD_RE, BAD_RE, BAD_TITLE_RE = matcher(GOOD), matcher(BAD), matcher(BAD_TITLE)
 SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*".split())
 HEALTH_RE = matcher("תרופה תרופות טיפול חיסון סרטן מחלה מחלת חולים רפואי* רפואה אלצהיימר".split())
 NATURE_RE = matcher("אקלים מיחזור למיחזור פלסטיק סביבה טבע דגים דג אוניות חיות־בר בעלי־חיים ציפורים צמחים שורש יערות אלמוגים הדישון".split())
-# כתבה שבכותרת שלה יש גם כלב וגם אימוץ עוברת למדור אימוץ כלבים
+# כתבה שבכותרת שלה יש בעל חיים עוברת למדור בעלי חיים, אם היא באה ממדור כללי, מסביבה או ממדע
+ANIMAL_RE = matcher("""כלב כלבה כלבים כלבות כלבי כלבלב* חתול חתולה חתולים חתולי גורים גורי בעלי־חיים חיות־בר חיית־בר חיית־מחמד חיות־מחמד
+ציפור ציפורים צב־ים צבי־ים דולפין דולפינים דולפינן פיל פילים פילה ג׳ירפה ג'ירפה ג'ירפות נמר נמרים נמרה קוף קופים קופה־יפני סוס סוסים סוסה סוסון
+ינשוף ינשופים נשר נשרים לווייתן לוויתן לווייתנים לוויתנים יעל יעלים זאב־ערבות זאבים שועל שועלים קיפוד קיפודים דורבן דורבנים עטלף עטלפים
+איילים איילה סנאי סנאים גורילה גורילות שימפנז* חמור חמורים פלמינגו חולד חולדים דבורים פרפרים כריש כרישים לוטרה זיקית זיקיות ספארי גן־החיות""".split())
+MOMENT = "חיות את הרגע:"   # סדרה קבועה של זווית, כל כתבה מציגה חיה אחת. בה בודקים רק את הכותרת
+# כתבה שבכותרת שלה יש גם כלב וגם אימוץ נכנסת תמיד למדור בעלי חיים
 DOG_RE = re.compile(r"כלב(?!ת)")
 ADOPT_RE = re.compile(r"אימוץ|לאמץ|אומצ|מאמצ|בית חם|בית לכל החיים")
 
@@ -211,7 +227,7 @@ def page_image(link):
 
 def read_feed(source, url, fixed, trusted):
     out = []
-    oldest = datetime.now(IL) - timedelta(days=LONG_AGE_DAYS.get(source, MAX_AGE_DAYS))
+    oldest = datetime.now(IL) - timedelta(days=LONG_AGE_DAYS.get(fixed, LONG_AGE_DAYS.get(source, MAX_AGE_DAYS)))
     for item in ET.fromstring(get(url)).iter("item"):
         title = clean(item.findtext("title"))
         if title.startswith('"') and title.endswith('"') and title.count('"') == 2:
@@ -220,11 +236,17 @@ def read_feed(source, url, fixed, trusted):
         raw = item.findtext("description") or ""
         body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         summary = clean(raw)
-        if source == "הידען":       # אתר מדע שכותב גם על בריאות ועל סביבה
+        base = fixed
+        if source == "הידען" and fixed != ANIMALS:       # אתר מדע שכותב גם על בריאות ועל סביבה
             fixed = "בריאות" if HEALTH_RE.search(title) else "סביבה" if NATURE_RE.search(title) else "מדע"
             trusted = fixed != "בריאות"
         adopt = bool(DOG_RE.search(title) and ADOPT_RE.search(title))
-        if not title or not link.startswith("http") or not is_good(title, summary, fixed, trusted or adopt):
+        moment = title.startswith(MOMENT)
+        animal = adopt or moment or bool(ANIMAL_RE.search(title)) and base in (None, "סביבה", "מדע", "קהילה", ANIMALS)
+        if base == ANIMALS and source == "הידען" and not animal:
+            continue        # תוצאות החיפוש כוללות גם כתבות שרק מזכירות חיות
+        topic = ANIMALS if animal else fixed
+        if not title or not link.startswith("http") or not is_good(title, "" if moment else summary, topic, trusted or adopt):
             continue
         try:
             when = parsedate_to_datetime(item.findtext("pubDate"))
@@ -239,8 +261,8 @@ def read_feed(source, url, fixed, trusted):
             cat = "מוזיקה"
         elif source == "זווית" and SCIENCE_RE.search(title + " " + summary):
             cat = "מדע"
-        if adopt:
-            cat = "אימוץ כלבים"
+        if animal or base == ANIMALS:
+            cat = ANIMALS
         out.append((when, {
             "date": when.astimezone(IL).date().isoformat(),
             "category": cat,
