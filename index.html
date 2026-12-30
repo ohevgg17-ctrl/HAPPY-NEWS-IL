@@ -226,6 +226,11 @@ nav a{padding-block:8px}
 .mini .on,.acts .on{background:var(--sun);border-color:var(--sun);color:var(--navy)}
 .dark .mini a,.dark .mini button:not(.on){color:#fff}
 .dark .mini a:hover,.dark .mini button:not(.on):hover{color:var(--navy)}
+/* וואטסאפ בירוק, הסרה מהשמורות באדום */
+.mini a.wa,.acts a.wa,.dark .mini a.wa{background:#25d366;border-color:#25d366;color:var(--navy)}
+.mini a.wa:hover,.acts a.wa:hover,.dark .mini a.wa:hover{background:#1ebe5b;border-color:#1ebe5b;color:var(--navy)}
+.mini button.rm,.acts button.rm{background:#c62828;border-color:#c62828;color:#fff}
+.mini button.rm:hover,.acts button.rm:hover{background:#a31f1f;border-color:#a31f1f;color:#fff}
 .side .mini,.rels .mini,.slide .mini{display:none}
 </style>
 </head>
@@ -326,7 +331,7 @@ function idOf(n){
 }
 // הקישור בוואטסאפ מוביל לכתבה באתר שלנו, ומשם לאתר המקור
 function share(n, text){
-  const a = el("a", "", text);
+  const a = el("a", "wa", text);
   a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + location.origin + location.pathname + "?a=" + idOf(n));
   a.target = "_blank"; a.rel = "noopener";
   a.setAttribute("aria-label", "שיתוף בוואטסאפ: " + n.title);
@@ -336,6 +341,7 @@ function paint(b){
   const on = mine.ids.has(b.dataset.save);
   const remove = on && state.mine; // ב"הכתבות שלי" הכפתור אומר במפורש שהוא מסיר
   b.classList.toggle("on", on && !remove);
+  b.classList.toggle("rm", remove);
   if (remove) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", on);
   b.textContent = remove ? "הסרה מהשמורות" : on ? "נשמרה" : "שמירה";
 }
