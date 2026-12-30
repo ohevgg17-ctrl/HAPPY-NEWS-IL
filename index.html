@@ -420,6 +420,7 @@ nav a{padding-block:8px}
 
 <dialog id="read" aria-label="כתבה"></dialog>
 
+<script src="stats.js"></script>
 <script>
 const CATEGORIES = ["גיבורים בינינו","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","ספורט אולימפי","בעלי חיים"];
 const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", OLYMPIC = "ספורט אולימפי", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
@@ -475,6 +476,7 @@ function share(n, text){
   a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + location.origin + location.pathname + "?a=" + idOf(n));
   a.target = "_blank"; a.rel = "noopener";
   a.title = "שיתוף בוואטסאפ";
+  a.addEventListener("click", () => stat("שיתוף/" + idOf(n), "שיתוף: " + n.title, true));
   a.setAttribute("aria-label", "שיתוף בוואטסאפ: " + n.title);
   return a;
 }
@@ -488,7 +490,10 @@ function paint(b){
   b.textContent = remove ? "הסרה מהשמורות" : on ? "נשמרה" : "שמירה";
 }
 function save(n){
-  const b = btn("", () => mine.toggle(idOf(n)));
+  const b = btn("", () => {
+    if (mine.user && !mine.ids.has(idOf(n))) stat("שמירה/" + idOf(n), "שמירה: " + n.title, true);
+    mine.toggle(idOf(n));
+  });
   b.dataset.save = idOf(n);
   paint(b);
   return b;
@@ -528,6 +533,7 @@ function read(n){
   x.setAttribute("aria-label", "סגירה");
   box.dataset.c = n.category;
   box.replaceChildren(x, picture(n, true), txt);
+  stat("כתבה/" + idOf(n), n.title, true);
   if (!box.open) box.showModal();
   box.scrollTop = 0;
   document.body.classList.add("lock");
@@ -655,6 +661,8 @@ function route(){
   state.mine = c === "שמורות";
   state.day = state.q = $("day").value = $("q").value = "";
   shown = PAGE;
+  const page = state.mine ? "הכתבות שלי" : state.cat || "ראשי";
+  stat("/" + page, page);
   render();
   scrollTo({top: 0, behavior: "instant"});
   if (c === ADOPT) toAdopt("instant");
