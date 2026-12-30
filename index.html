@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>חדשות טובTO</title>
-<meta name="description" content="כל הדברים הטובים שקורים בישראל, במקום אחד, בכל יום.">
+<title>חדשות טובTO | חדשות טובות מישראל, בכל יום</title>
+<meta name="description" content="חדשות טובות מישראל: סיפורים על אנשים, קהילה, מדע, מוזיקה, ספורט ובעלי חיים. מתעדכן לאורך היום.">
+<link rel="canonical" href="https://ohevgg17-ctrl.github.io/HAPPY-NEWS-IL/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"חדשות טובTO","alternateName":["חדשות טובות","Happy News Israel"],"url":"https://ohevgg17-ctrl.github.io/HAPPY-NEWS-IL/","inLanguage":"he"}</script>
 <meta property="og:title" content="חדשות טובTO">
 <meta property="og:description" content="כל הדברים הטובים שקורים בישראל, במקום אחד, בכל יום.">
 <meta property="og:locale" content="he_IL">
@@ -47,7 +49,7 @@ button{cursor:pointer}
 .wrap{max-width:1240px;margin:auto;padding-inline:20px}
 .skip{position:absolute;inset-inline-start:-999px}
 .skip:focus{inset-inline-start:8px;top:8px;background:#fff;padding:8px 12px;z-index:20}
-h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
+#heading,h2,h3{font-family:var(--serif);line-height:1.18;margin:0;text-wrap:balance}
 
 /* ===== ראש האתר ===== */
 .util{background:var(--navy);color:#fff;font-size:.92rem}
@@ -115,7 +117,7 @@ a:hover>.pic img{transform:scale(1.05)}
 .sec.dark .meta{color:#c3d2df}
 
 .bar{padding-block:8px 20px}
-.bar h2{font-size:2rem;font-weight:900;color:var(--navy)}
+.bar h1{font-size:2rem;font-weight:900;color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:32px 22px}
 .more{display:block;margin:36px auto 0;padding:12px 32px;border:0;border-radius:6px;background:var(--navy);color:#fff;font-weight:700}
 .more:hover{background:var(--sea)}
@@ -283,7 +285,7 @@ nav a{padding-block:8px}
   .daily header{padding-block:10px 24px}}
 /* מדורים עם עמוד מעוצב: בעלי חיים וגיבורים בינינו */
 #list.feature .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
-#list.feature .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
+#list.feature .bar h1{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
 .bar p{margin:10px 0 0;font-size:1.15rem;color:var(--muted)}
 .adopt{border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:700;padding:12px 22px}
 .adopt:hover{background:var(--navy)}
@@ -341,7 +343,7 @@ nav a{padding-block:8px}
 
 <header class="mast">
   <div class="wrap">
-    <a class="logo" href="#">
+    <a class="logo" href="./" data-go="">
       <img src="icon.svg" alt="" width="96" height="96">
       <span><b>חדשות טוב<bdi>TO</bdi></b><small>הדברים הטובים שקורים בישראל</small></span>
     </a>
@@ -364,7 +366,7 @@ nav a{padding-block:8px}
 <section id="fresh" class="wrap" aria-live="polite" hidden></section>
   <div id="home"></div>
   <div id="list" class="wrap">
-    <div class="bar"><div><h2 id="heading" aria-live="polite">טוען כתבות…</h2><p id="sub" hidden></p></div>
+    <div class="bar"><div><h1 id="heading" aria-live="polite">טוען כתבות…</h1><p id="sub" hidden></p></div>
       <button class="adopt" id="adopt" type="button" hidden>לאימוץ כלב</button></div>
     <div class="row big" id="lead" hidden></div>
     <section id="dogs" aria-labelledby="dogs-h" tabindex="-1" hidden>
@@ -420,7 +422,7 @@ nav a{padding-block:8px}
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
-  <div><h2>מדורים</h2><ul class="two"><li><a href="#גיבורים בינינו">גיבורים בינינו</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#ספורט אולימפי">ספורט אולימפי</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="heroes.html" data-go="גיבורים בינינו">גיבורים בינינו</a></li><li><a href="community.html" data-go="קהילה">קהילה</a></li><li><a href="music.html" data-go="מוזיקה">מוזיקה</a></li><li><a href="culture.html" data-go="תרבות">תרבות</a></li><li><a href="science.html" data-go="מדע">מדע</a></li><li><a href="health.html" data-go="בריאות">בריאות</a></li><li><a href="environment.html" data-go="סביבה">סביבה</a></li><li><a href="technology.html" data-go="טכנולוגיה">טכנולוגיה</a></li><li><a href="sport.html" data-go="ספורט">ספורט</a></li><li><a href="olympic.html" data-go="ספורט אולימפי">ספורט אולימפי</a></li><li><a href="animals.html" data-go="בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
     <li><a href="info.html#contact">דיווח על כתבה</a></li>
@@ -443,6 +445,22 @@ const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let news = [], shown = PAGE;
+// לכל מדור יש עמוד משלו, כדי שגוגל ימצא אותו. את העמודים יוצר pages.py מתוך index.html
+const FILES = {"גיבורים בינינו": "heroes", "קהילה": "community", "מוזיקה": "music", "תרבות": "culture", "מדע": "science", "בריאות": "health", "סביבה": "environment", "טכנולוגיה": "technology", "ספורט": "sport", "ספורט אולימפי": "olympic", "בעלי חיים": "animals"};
+const HERE = document.documentElement.dataset.cat || "", ROOT = new URL("./", location.href).href;
+// בעמוד הראשי עוברים בין מדורים בלי לטעון את הדף מחדש
+function goTo(a, c){
+  a.href = c ? FILES[c] + ".html" : "./";
+  a.dataset.go = c;
+  return a;
+}
+addEventListener("click", e => {
+  const a = e.target.closest("a[data-go]");
+  if (!a || HERE || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault();
+  if (decodeURIComponent(location.hash.slice(1)) === a.dataset.go) return scrollTo({top: 0});
+  location.hash = a.dataset.go;
+});
 const state = {cat:"", day:"", q:"", mine:false};
 // הכתבות ששמרתם. auth.js ממלא את הרשימה אחרי ההתחברות
 const mine = {ids: new Set(), user: false, toggle: () => alert("השמירה עדיין נטענת. נסו שוב בעוד רגע.")};
@@ -488,7 +506,7 @@ function idOf(n){
 // הקישור בוואטסאפ מוביל לכתבה באתר שלנו, ומשם לאתר המקור
 function share(n, text){
   const a = el("a", "wa", text);
-  a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + location.origin + location.pathname + "?a=" + idOf(n));
+  a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + ROOT + "?a=" + idOf(n));
   a.target = "_blank"; a.rel = "noopener";
   a.title = "שיתוף בוואטסאפ";
   a.addEventListener("click", () => stat("שיתוף/" + idOf(n), "שיתוף: " + n.title, true));
@@ -582,11 +600,11 @@ function home(){
   const all = list.map((n, i) => story(n, i, i === 0 ? "lead" : i > 2 && i < 6 ? "small" : "mid"));
   const trio = el("div", "trio", ...all.slice(3, 6));
   const send = el("a", "", "לשלוח את האתר בוואטסאפ");
-  send.href = "https://wa.me/?text=" + encodeURIComponent("הטוב של היום, במקום אחד:\n" + location.origin + location.pathname);
+  send.href = "https://wa.me/?text=" + encodeURIComponent("הטוב של היום, במקום אחד:\n" + ROOT);
   send.target = "_blank"; send.rel = "noopener";
   const topics = CATEGORIES.map(c => {
     const items = news.filter(n => n.category === c && !list.includes(n)).slice(0, 3);
-    const a = el("a", "", c); a.href = "#" + c;
+    const a = goTo(el("a", "", c), c);
     const box = el("section", "", el("h3", "", a), el("ul", "", ...items.map(n => el("li", "", link(n, n.title)))));
     box.dataset.c = c;
     return box;
@@ -643,8 +661,7 @@ function render(){
     $("more").hidden = items.length <= shown + (top && 1);
   }
   $("nav").replaceChildren(...["", ...CATEGORIES].map(c => {
-    const a = el("a", "", c || "ראשי");
-    a.href = "#" + c;
+    const a = goTo(el("a", "", c || "ראשי"), c);
     if (c === state.cat && !state.mine) a.setAttribute("aria-current", "page");
     return a;
   }));
@@ -672,7 +689,7 @@ function team(){
 function route(){
   const c = decodeURIComponent(location.hash.slice(1));
   if (c === "main") return;
-  state.cat = c === ADOPT ? ANIMALS : c === "סיפורי גבורה" ? HEROES : CATEGORIES.includes(c) ? c : "";
+  state.cat = c === ADOPT ? ANIMALS : c === "סיפורי גבורה" ? HEROES : CATEGORIES.includes(c) ? c : c === "שמורות" ? "" : HERE;
   state.mine = c === "שמורות";
   state.day = state.q = $("day").value = $("q").value = "";
   shown = PAGE;

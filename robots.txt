@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ohevgg17-ctrl.github.io/HAPPY-NEWS-IL/sitemap.xml
