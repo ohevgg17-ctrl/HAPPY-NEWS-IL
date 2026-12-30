@@ -585,13 +585,13 @@ const COLD = /סער|סוער|הרכב|מאבק|מחיר|סרטן|נפגע|מח�
 const RANK = {"גיבורים בינינו":6,"ספורט אולימפי":5,"קהילה":4,"בעלי חיים":4,"בריאות":4,"מדע":3,"סביבה":3,"מוזיקה":2,"תרבות":2,"טכנולוגיה":2,"ספורט":1};
 const ageOf = n => Math.max(0, Math.round((new Date(new Date().toLocaleDateString("en-CA")) - new Date(n.date)) / 864e5));
 // סיפור אחד מכל מדור, ומתוכם שמונה. חדש וחם מקבל יותר נקודות, מה שכבר הופיע אצל הקורא יורד,
-// והמדור שפותח את העמוד מתחלף. הבחירה נשארת חצי שעה, או עד טעינה מחדש, כדי שחזרה מכתבה לא תזיז את העמוד
-let another = performance.getEntriesByType("navigation")[0]?.type === "reload", issue = {};
+// והמדור שפותח את העמוד מתחלף. הבחירה מתחלפת פעם בשעתיים, בשעות הזוגיות
+let issue = {};
 try { issue = JSON.parse(localStorage.getItem("home")) || {}; } catch {}
 function edition(){
   const kept = (issue.now || []).map(l => news.find(n => n.link === l)).filter(Boolean);
-  if (!another && kept.length === 8 && Date.now() - issue.at < 18e5) return kept;
-  another = false;
+  const now = new Date(), slot = now.toLocaleDateString("en-CA") + "/" + (now.getHours() >> 1);
+  if (kept.length === 8 && issue.slot === slot) return kept;
   const seen = issue.seen || [], leads = issue.leads || [];
   let pool = news.filter(n => n.image && ageOf(n) <= 10);
   if (new Set(pool.map(n => n.category)).size < 8) pool = news.filter(n => n.image);
@@ -603,7 +603,7 @@ function edition(){
   const lead = list.findIndex(n => !leads.includes(n.category));
   if (lead > 0) list.unshift(...list.splice(lead, 1));
   const links = list.map(n => n.link);
-  issue = {at: Date.now(), now: links, seen: [...new Set([...links, ...seen])].slice(0, 60), leads: list.slice(0, 1).map(n => n.category).concat(leads).slice(0, 4)};
+  issue = {slot, now: links, seen: [...new Set([...links, ...seen])].slice(0, 60), leads: list.slice(0, 1).map(n => n.category).concat(leads).slice(0, 4)};
   try { localStorage.setItem("home", JSON.stringify(issue)); } catch {}
   return list;
 }
@@ -781,10 +781,8 @@ $("refresh").onclick = async () => {
   try {
     const had = new Set(news.map(n => n.link)), data = await load();
     const added = data.items.filter(n => !n.hidden && /^https?:\/\//.test(n.link) && !had.has(n.link));
-    if (added.length) use(data);
-    another = true;
-    if (added.length || !$("home").hidden) render();
-    tell(!added.length ? "אין כרגע כתבות חדשות." + ($("home").hidden ? "" : " החלפנו לכם את הסיפורים בעמוד.") : added.length === 1 ? "נוספה כתבה חדשה" : `נוספו ${added.length} כתבות חדשות`, added);
+    if (added.length) { use(data); render(); }
+    tell(!added.length ? "אתם מעודכנים. אין כרגע כתבות חדשות." : added.length === 1 ? "נוספה כתבה חדשה" : `נוספו ${added.length} כתבות חדשות`, added);
   } catch { tell("הרענון לא הצליח. בדקו את החיבור לאינטרנט ונסו שוב."); }
   $("refresh").disabled = false;
 };
