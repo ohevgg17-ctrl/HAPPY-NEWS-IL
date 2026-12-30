@@ -197,6 +197,20 @@ nav a{padding-block:8px}
 #login{padding:4px 14px;border:0;border-radius:6px;background:var(--sun);color:var(--navy);font-weight:700;white-space:nowrap}
 #mine{font-weight:700;text-decoration:underline;white-space:nowrap}
 @media(max-width:600px){#updated,#who{display:none}}
+#refresh{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,.45);border-radius:99px;color:#fff;font:inherit;padding:3px 12px;cursor:pointer}
+#refresh:hover{background:rgba(255,255,255,.14)}
+#refresh:disabled{opacity:.7;cursor:default}
+#refresh svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#refresh:disabled svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fresh:not([hidden]){display:block;margin-block:20px 0}
+#fresh>div{position:relative;background:#fff6d6;border-radius:12px;padding:14px 20px 14px 56px;color:var(--navy)}
+#fresh b{font-size:1.1rem}
+#fresh ul{list-style:none;margin:8px 0 0;padding:0}
+#fresh li{padding:7px 0;border-top:1px solid rgba(11,42,74,.14)}
+#fresh li a{color:inherit;font-weight:600}
+#fresh li small{margin-inline-start:8px;font-weight:400}
+#fresh .x{position:absolute;left:8px;top:6px;width:40px;height:40px;border:0;background:none;color:inherit;font-size:1.5rem;cursor:pointer}
 /* שיתוף ושמירה מתחת לכל כתבה */
 .mini{display:flex;gap:8px;margin-top:10px}
 .mini a,.mini button{padding:5px 12px;border:1px solid currentColor;border-radius:6px;background:none;color:var(--navy);font-size:.92rem;font-weight:600;line-height:1.5}
@@ -323,7 +337,7 @@ nav a{padding-block:8px}
 <body>
 <a class="skip" href="#main">דילוג לתוכן</a>
 
-<div class="util"><div class="wrap"><span id="today"></span><span class="acct"><span id="updated"></span><span id="who"></span><a id="mine" href="#שמורות" hidden>הכתבות שלי</a><button type="button" id="login" hidden>כניסה / הרשמה</button></span></div></div>
+<div class="util"><div class="wrap"><span id="today"></span><span class="acct"><span id="updated"></span><button type="button" id="refresh" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></svg><span>רענון</span></button><span id="who"></span><a id="mine" href="#שמורות" hidden>הכתבות שלי</a><button type="button" id="login" hidden>כניסה / הרשמה</button></span></div></div>
 
 <header class="mast">
   <div class="wrap">
@@ -347,6 +361,7 @@ nav a{padding-block:8px}
 </div>
 
 <main id="main">
+<section id="fresh" class="wrap" aria-live="polite" hidden></section>
   <div id="home"></div>
   <div id="list" class="wrap">
     <div class="bar"><div><h2 id="heading" aria-live="polite">טוען כתבות…</h2><p id="sub" hidden></p></div>
@@ -701,12 +716,42 @@ $("more").onclick = () => { shown += PAGE; render(); };
 $("lucky").onclick = () => news.length && read(news[Math.floor(Math.random() * news.length)]);
 addEventListener("hashchange", route);
 
-load().then(data => {
+// מכניס לדף את רשימת הכתבות, בטעינה הראשונה ובכל רענון
+function use(data){
   news = data.items.filter(n => !n.hidden && /^https?:\/\//.test(n.link))
     .sort((a, b) => b.date.localeCompare(a.date));
   $("updated").textContent = "עודכן: " + new Date(data.updated).toLocaleString("he-IL", {day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
+  $("day").length = 1;
   for (const d of new Set(news.map(n => n.date))) $("day").add(new Option(fullDate(d), d));
+  $("day").value = state.day;
   ticker();
+}
+
+// הודעה בראש הדף, ומתחתיה הכתבות שנוספו
+function tell(text, items = []){
+  const x = btn("×", () => $("fresh").hidden = true, "x");
+  x.setAttribute("aria-label", "סגירה");
+  const list = items.slice(0, 5).map(n => el("li", "", link(n, n.title), el("small", "", n.category)));
+  $("fresh").replaceChildren(el("div", "", el("b", "", text), ...(list.length ? [el("ul", "", ...list)] : []), x));
+  $("fresh").hidden = false;
+  scrollTo({top: 0, behavior: calm ? "instant" : "smooth"});
+}
+
+// כפתור רענון: מביא את מה שנאסף בעדכון האחרון, בלי לטעון את הדף מחדש
+$("refresh").onclick = async () => {
+  $("refresh").disabled = true;
+  try {
+    const had = new Set(news.map(n => n.link)), data = await load();
+    const added = data.items.filter(n => !n.hidden && /^https?:\/\//.test(n.link) && !had.has(n.link));
+    if (added.length) { use(data); render(); }
+    tell(!added.length ? "אתם מעודכנים. אין כרגע כתבות חדשות." : added.length === 1 ? "נוספה כתבה חדשה" : `נוספו ${added.length} כתבות חדשות`, added);
+  } catch { tell("הרענון לא הצליח. בדקו את החיבור לאינטרנט ונסו שוב."); }
+  $("refresh").disabled = false;
+};
+
+load().then(data => {
+  use(data);
+  $("refresh").hidden = false;
   route();
   // הגיעו מקישור ששותף: פותחים את הכתבה
   const shared = new URLSearchParams(location.search).get("a");

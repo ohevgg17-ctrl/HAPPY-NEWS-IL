@@ -2,7 +2,7 @@ name: עדכון חדשות
 
 on:
   schedule:
-    - cron: "17 4,14 * * *"   # פעמיים ביום, לפי שעון UTC
+    - cron: "17 * * * *"   # כל שעה
   workflow_dispatch:           # מוסיף כפתור להפעלה ידנית
 
 permissions:

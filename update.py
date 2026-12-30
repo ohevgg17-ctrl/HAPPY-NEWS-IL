@@ -3,6 +3,7 @@ GitHub מריץ את הקובץ הזה לבד. כתבות מימים קודמי�
 import html, json, re, urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -384,28 +385,17 @@ def read_sport1():
 def main():
     data = json.loads(FILE.read_text("utf-8")) if FILE.exists() else {"items": []}
     known = {n["link"] for n in data["items"]} | {n["title"] for n in data["items"]}
+    jobs = [(f[0], read_feed, f) for f in FEEDS] + [(f"ynet {t}", read_topic, (t,)) for t in TOPICS] + [("ספורט1", read_sport1, ())]
     found, working = [], 0
-    for feed in FEEDS:
-        try:
-            got = read_feed(*feed)
-            working += 1
-            print(f"{feed[0]}: {len(got)} כתבות מתאימות")
-            found += got
-        except Exception as e:      # מקור אחד שנפל לא עוצר את השאר
-            print(f"{feed[0]}: לא נקרא ({e})")
-    for topic in TOPICS:
-        try:
-            got = read_topic(topic)
-            print(f"ynet {topic}: {len(got)} כתבות מתאימות")
-            found += got
-        except Exception as e:
-            print(f"ynet {topic}: לא נקרא ({e})")
-    try:
-        got = read_sport1()
-        print(f"ספורט1: {len(got)} כתבות מתאימות")
-        found += got
-    except Exception as e:
-        print(f"ספורט1: לא נקרא ({e})")
+    with ThreadPoolExecutor(4) as pool:     # ארבעה מקורות במקביל
+        for name, task in [(name, pool.submit(f, *args)) for name, f, args in jobs]:
+            try:
+                got = task.result()
+                working += 1
+                print(f"{name}: {len(got)} כתבות מתאימות")
+                found += got
+            except Exception as e:      # מקור אחד שנפל לא עוצר את השאר
+                print(f"{name}: לא נקרא ({e})")
     if not working:
         raise SystemExit("אף מקור לא נקרא, news.json לא השתנה")
 
@@ -421,6 +411,10 @@ def main():
         fresh.append(n)
         if len(fresh) == MAX_NEW:
             break
+
+    if not fresh:      # אין חדש: לא משנים את הקובץ, וכך האתר לא נבנה מחדש לחינם
+        print("לא נמצאו כתבות חדשות")
+        return
 
     data["items"] = sorted(fresh + data["items"], key=lambda n: n["date"], reverse=True)
     data["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
