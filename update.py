@@ -13,15 +13,18 @@ FILE = Path(__file__).with_name("news.json")
 MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
 MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
 MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
-LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
+LONG_AGE_DAYS = {"זווית": 75, "וואלה מקומי": 75, "בעלי חיים": 240, "סיפורי גבורה": 180}  # מקורות שמפרסמים מעט, והכתבות בהם לא מתיישנות מהר
 IL = ZoneInfo("Asia/Jerusalem")
 ANIMALS = "בעלי חיים"
+HEROES = "סיפורי גבורה"
 
 M = "https://www.maariv.co.il/rss/"
 Y = "https://www.ynet.co.il/Integration/StoryRss"
 W = "https://rss.walla.co.il/feed/"
 Z = "https://www.zavit.org.il/"
 H = "https://www.hayadan.org.il/"
+J = "https://www.jdn.co.il/?feed=rss2&s="
+K = "https://rcs.mako.co.il/rss/"
 # (שם המקור, כתובת, מדור קבוע או None, האם כל כתבה מתאימה גם בלי מילה חיובית)
 FEEDS = [
     ("מעריב", M + "rssfeedsmozika", "מוזיקה", True),
@@ -54,6 +57,14 @@ FEEDS = [
     ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
     ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
+    # סיפורי גבורה: אנשים שהצילו אנשים. הבחירה נעשית ב-is_hero ולא בסינון הרגיל
+    ("JDN", J + quote("הציל"), HEROES, True),
+    ("JDN", J + quote("הצילו"), HEROES, True),
+    ("JDN", J + quote("חובש הציל"), HEROES, True),
+    ("JDN", J + quote("חילצו"), HEROES, True),
+    ("JDN", J + quote("החייאה"), HEROES, True),
+    ("mako", K + "news-israel.xml", HEROES, True),
+    ("mako", K + "news-world.xml", HEROES, True),
     # בעלי חיים: סדרת "חיות את הרגע", תגיות של זווית, וחיפוש בהידען
     ("זווית", Z + "?s=" + quote("חיות את הרגע") + "&feed=rss2", ANIMALS, True),
     ("זווית", Z + "tag/" + quote("בעלי-חיים") + "/feed/", ANIMALS, True),
@@ -150,6 +161,20 @@ MOMENT = "חיות את הרגע:"   # סדרה קבועה של זווית, כל
 DOG_RE = re.compile(r"כלב(?!ת)")
 ADOPT_RE = re.compile(r"אימוץ|לאמץ|אומצ|מאמצ|בית חם|בית לכל החיים")
 
+# סיפור גבורה: בכותרת יש הצלה, ובשום מקום אין מוות, פיגוע, פשע או פוליטיקה.
+# מילים כמו "תאונה" ו"שריפה" מותרות כאן, כי מהן מצילים
+RESCUE_RE = re.compile(r"מפגש המרגש|הציל(?:ה|ו)?(?!\w)|(?<!\w)(?:מ|ה)ציל(?:ו(?!\w)|יו|יה|יהם|ים את)|חילצ(?:ה|ו)(?!\w)|חילץ|ניצלו חי|חיי\w* ניצלו|חזר\w* לחיים|החזיר\w* לחיים|וחזר להכרה|ושבה להכרה|וניצלה? (?:בזכות|על ידי|בנס)|תרמ?ה? כליה")
+LIFE_RE = re.compile(r"חיי[וה]|חיים|חייה|החייאה|חובש|לוחמי האש|כבא|שריפה|בוער|טבע|טביעה|נחנק|לכוד|נתקע|תאונ|קפוא|שוקע|הצפ|כליה")
+HERO_BAD_RE = re.compile(r"נהרג|נהרגה|הרוג|נספ|ללא רוח חיים|נקבע מות|מותו|מותה|נפטר|(?<!\w)מת[הו]?(?!\w)|טרגדיה|אסון|פיגוע|(?<!\w)[הוב]?ירי(?!\w)|מחבל|טבח|רצח|נרצח|דקיר|מלחמ|ז\"ל|ע\"ה|כנסת|השרה?(?!\w)|נתניהו|בחירות|חשוד|נעצר|מעצר|קמפיין|תרומות|פוליטי|נגמר|ליגה|שער|משחק|אלבום|שיר|זמר|אנוש(?!י)|קורסת|מי יציל")
+MEET_RE = re.compile(r"פגש|מפגש|סגירת מעגל")   # אם נפגשו עם המצילים, הסיפור נגמר טוב
+
+
+def is_hero(title, summary):
+    text = title + " " + summary
+    return bool(RESCUE_RE.search(title) and LIFE_RE.search(text) and not HERO_BAD_RE.search(text)
+                and ("מצב קשה" not in text or MEET_RE.search(title)))
+
+
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
@@ -245,8 +270,11 @@ def read_feed(source, url, fixed, trusted):
         animal = adopt or moment or bool(ANIMAL_RE.search(title)) and base in (None, "סביבה", "מדע", "קהילה", ANIMALS)
         if base == ANIMALS and source == "הידען" and not animal:
             continue        # תוצאות החיפוש כוללות גם כתבות שרק מזכירות חיות
+        hero = base in (None, "קהילה", "בריאות", HEROES) and is_hero(title, summary)
         topic = ANIMALS if animal else fixed
-        if not title or not link.startswith("http") or not is_good(title, "" if moment else summary, topic, trusted or adopt):
+        if not title or not link.startswith("http"):
+            continue
+        if not hero and (base == HEROES or not is_good(title, "" if moment else summary, topic, trusted or adopt)):
             continue
         try:
             when = parsedate_to_datetime(item.findtext("pubDate"))
@@ -261,7 +289,9 @@ def read_feed(source, url, fixed, trusted):
             cat = "מוזיקה"
         elif source == "זווית" and SCIENCE_RE.search(title + " " + summary):
             cat = "מדע"
-        if animal or base == ANIMALS:
+        if hero:
+            cat = HEROES
+        elif animal or base == ANIMALS:
             cat = ANIMALS
         out.append((when, {
             "date": when.astimezone(IL).date().isoformat(),

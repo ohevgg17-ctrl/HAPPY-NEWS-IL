@@ -32,7 +32,7 @@
 [data-c]{--c:var(--sea)}
 [data-c="קהילה"]{--c:#c2410c} [data-c="מוזיקה"]{--c:#a3195b} [data-c="תרבות"]{--c:#7a3aa8}
 [data-c="מדע"]{--c:#1a5fb4} [data-c="בריאות"]{--c:#0f766e} [data-c="סביבה"]{--c:#2f7a2a}
-[data-c="בעלי חיים"]{--c:#8a5a2b}
+[data-c="בעלי חיים"]{--c:#8a5a2b} [data-c="סיפורי גבורה"]{--c:#8c1c2f}
 [data-c="טכנולוגיה"]{--c:#3f4fc4} [data-c="ספורט"]{--c:#b42318}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -259,9 +259,9 @@ nav a{padding-block:8px}
 .mini button:not(.rm){border-color:var(--line)}
 .dark .mini button:not(.on){border-color:#ffffff66}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
-/* מדור בעלי חיים */
-#list.animals .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
-#list.animals .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
+/* מדורים עם עמוד מעוצב: בעלי חיים וסיפורי גבורה */
+#list.feature .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
+#list.feature .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
 .bar p{margin:10px 0 0;font-size:1.15rem;color:var(--muted)}
 .adopt{border:0;border-radius:8px;background:var(--c);color:#fff;font-weight:700;padding:12px 22px}
 .adopt:hover{background:var(--navy)}
@@ -277,13 +277,24 @@ nav a{padding-block:8px}
 #dogs li b{font:700 1.2rem/1.25 var(--serif);margin:2px 0 14px}
 #dogs li i{margin-top:auto;font-style:normal;font-weight:700;color:var(--c)}
 #dogs .hint{grid-column:1/-1;margin:0;font-size:.95rem;color:#5c5145}
-#list.animals .cat{display:none}
+#list.feature .cat{display:none}
 #rest{font-size:1.7rem;font-weight:900;color:var(--c);margin-bottom:20px}
-.animals .grid .card{display:flex;flex-direction:column}
-.animals .grid .card .pic{aspect-ratio:16/10}
-.animals .grid .card h3,.animals .grid .card .body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.animals .grid .card .mini{margin-top:auto;padding-top:10px}
+.feature .grid .card{display:flex;flex-direction:column}
+.feature .grid .card .pic{aspect-ratio:16/10}
+.feature .grid .card h3,.feature .grid .card .body{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feature .grid .card .mini{margin-top:auto;padding-top:10px}
 .sec header .go2{margin-inline-start:auto;padding:7px 16px;border-radius:8px;background:var(--c);color:#fff}
+#heroes{margin:52px 0;padding:clamp(24px,4vw,44px);border-radius:16px;background:var(--c);color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:28px 56px;align-items:center}
+#heroes h2{font-size:2.2rem;font-weight:900}
+#heroes p{margin:12px 0 20px;font-size:1.1rem}
+#heroes .tell{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;padding:12px 22px;border-radius:8px}
+#heroes .tell:hover{background:#fff}
+#heroes h3{font-size:1.25rem;margin-bottom:12px}
+#heroes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+#heroes li a{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid #ffffff55}
+#heroes li b{font:900 1.7rem/1 var(--serif)}
+#heroes li a:hover b{text-decoration:underline}
+@media(max-width:820px){#heroes{grid-template-columns:1fr}}
 @media(max-width:820px){#dogs{grid-template-columns:1fr}}
 @media(max-width:600px){#dogs ul{grid-template-columns:1fr 1fr}#dogs li a{padding:14px}.adopt{width:100%}}
 </style>
@@ -317,7 +328,7 @@ nav a{padding-block:8px}
 <main id="main">
   <div id="home"></div>
   <div id="list" class="wrap">
-    <div class="bar"><div><h2 id="heading" aria-live="polite">טוען כתבות…</h2><p id="sub" hidden>סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב.</p></div>
+    <div class="bar"><div><h2 id="heading" aria-live="polite">טוען כתבות…</h2><p id="sub" hidden></p></div>
       <button class="adopt" id="adopt" type="button" hidden>לאימוץ כלב</button></div>
     <div class="row big" id="lead" hidden></div>
     <section id="dogs" aria-labelledby="dogs-h" tabindex="-1" hidden>
@@ -338,7 +349,23 @@ nav a{padding-block:8px}
       </ul>
       <p class="hint">ימי האימוץ, העלויות ותנאי ההתאמה שונים בין המקומות. כדאי לבדוק באתר שלהם לפני שמגיעים.</p>
     </section>
-    <h2 id="rest" hidden>עוד על בעלי חיים</h2>
+    <section id="heroes" aria-labelledby="heroes-h" hidden>
+      <div>
+        <h2 id="heroes-h">מכירים גיבור או גיבורה?</h2>
+        <p>שמעתם על מישהו שהציל חיים או עזר ברגע הנכון? ספרו לנו, ואולי הסיפור יופיע כאן.</p>
+        <a class="tell" href="info.html#contact">לספר לנו</a>
+      </div>
+      <div>
+        <h3>גם אתם יכולים להציל. מתקשרים מיד:</h3>
+        <ul>
+          <li><a href="tel:101"><b>101</b>מד"א</a></li>
+          <li><a href="tel:102"><b>102</b>כיבוי והצלה</a></li>
+          <li><a href="tel:100"><b>100</b>משטרה</a></li>
+          <li><a href="tel:1221"><b>1221</b>איחוד הצלה</a></li>
+        </ul>
+      </div>
+    </section>
+    <h2 id="rest" hidden></h2>
     <section class="grid" id="grid"></section>
     <button class="more" id="more" type="button" hidden>עוד כתבות</button>
   </div>
@@ -353,7 +380,7 @@ nav a{padding-block:8px}
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
-  <div><h2>מדורים</h2><ul class="two"><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
+  <div><h2>מדורים</h2><ul class="two"><li><a href="#סיפורי גבורה">סיפורי גבורה</a></li><li><a href="#קהילה">קהילה</a></li><li><a href="#מוזיקה">מוזיקה</a></li><li><a href="#תרבות">תרבות</a></li><li><a href="#מדע">מדע</a></li><li><a href="#בריאות">בריאות</a></li><li><a href="#סביבה">סביבה</a></li><li><a href="#טכנולוגיה">טכנולוגיה</a></li><li><a href="#ספורט">ספורט</a></li><li><a href="#בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
     <li><a href="info.html#contact">דיווח על כתבה</a></li>
@@ -369,8 +396,8 @@ nav a{padding-block:8px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script>
-const CATEGORIES = ["קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
-const ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
+const CATEGORIES = ["סיפורי גבורה","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","בעלי חיים"];
+const HEROES = "סיפורי גבורה", ANIMALS = "בעלי חיים", ADOPT = "אימוץ כלבים"; // #אימוץ כלבים פותח את המדור ויורד לרשימת האימוץ
 const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -542,17 +569,21 @@ function render(){
       (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && nice(state.day)].filter(Boolean).join(" · ");
-    // מדור בעלי חיים: כתבה גדולה וארבע קטנות, אחר כך אימוץ, ואז שאר הכתבות
-    const zoo = state.cat === ANIMALS && !state.day && !state.q;
-    const top = zoo && items.length >= 5 ? 5 : 0;
+    // בעלי חיים וסיפורי גבורה: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
+    const full = !state.day && !state.q, zoo = full && state.cat === ANIMALS, brave = full && state.cat === HEROES;
+    const special = zoo || brave;
+    const top = special && items.length >= 5 ? 5 : 0;
     // בראש המדור: סיפור על כלב מהחודש האחרון, ואם אין, הכתבה החדשה ביותר עם תמונה
     const month = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
     const dog = n => n.image && n.date >= month && /(^|[\s"])ה?כלב(ים|ה)?(?=[\s,:?]|$)/.test(n.title) && !/אימוץ|בית חם/.test(n.title);
-    if (top) { const d = items.findIndex(dog), i = d < 0 ? items.findIndex(n => n.image) : d; if (i > 0) items.unshift(...items.splice(i, 1)); }
-    $("list").classList.toggle("animals", zoo);
+    if (top) { const d = zoo ? items.findIndex(dog) : -1, i = d < 0 ? items.findIndex(n => n.image) : d; if (i > 0) items.unshift(...items.splice(i, 1)); }
+    $("list").classList.toggle("feature", special);
     $("list").dataset.c = state.cat;
-    for (const id of ["dogs", "sub", "adopt"]) $(id).hidden = !zoo;
-    $("lead").hidden = !top; $("rest").hidden = !zoo || items.length <= top;
+    for (const id of ["dogs", "adopt"]) $(id).hidden = !zoo;
+    $("heroes").hidden = !brave; $("sub").hidden = !special;
+    $("sub").textContent = zoo ? "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב." : "אנשים שראו מישהו בסכנה ולא היססו.";
+    $("rest").textContent = zoo ? "עוד על בעלי חיים" : "עוד סיפורי גבורה";
+    $("lead").hidden = !top; $("rest").hidden = !special || items.length <= top;
     $("lead").replaceChildren(...items.slice(0, top).map((n, i) => card(n, "card", i === 0)));
     $("grid").replaceChildren(...items.slice(top, shown + (top && 1)).map(n => card(n)));
     if (!items.length) $("grid").append(el("p", "empty", !state.mine ? "אין כאן כתבות עדיין. אפשר לבחור מדור או יום אחר." :
