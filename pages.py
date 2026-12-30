@@ -20,7 +20,9 @@ PAGES = {
     "animals": ("בעלי חיים", "סיפורים על בעלי חיים ואימוץ כלבים", "סיפורים וחדשות טובות על בעלי חיים, ומקומות לאימוץ כלבים בכל הארץ."),
 }
 
-for name in ("index.html", "info.html", "privacy.html"):
+ARTICLES = ["olympic-2026"]      # כתבות מקוריות שלנו: שם הקובץ בלי .html
+
+for name in ("index.html", "info.html", "privacy.html", *(f"{a}.html" for a in ARTICLES)):
     page = Path(name)
     text = page.read_text("utf-8")
     old = re.search(r'<link rel="canonical" href="(https://[^"]+/)', text)[1]
@@ -44,7 +46,7 @@ for file, (cat, title, about) in PAGES.items():
         assert n == 1, (file, pattern)
     Path(f"{file}.html").write_text(page, "utf-8")
 
-urls = [SITE] + [f"{SITE}{f}.html" for f in [*PAGES, "info"]]
+urls = [SITE] + [f"{SITE}{f}.html" for f in [*PAGES, *ARTICLES, "info"]]
 Path("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 Path("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8")

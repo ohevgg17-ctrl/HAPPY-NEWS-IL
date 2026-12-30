@@ -506,7 +506,7 @@ function idOf(n){
 // הקישור בוואטסאפ מוביל לכתבה באתר שלנו, ומשם לאתר המקור
 function share(n, text){
   const a = el("a", "wa", text);
-  a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + ROOT + "?a=" + idOf(n));
+  a.href = "https://wa.me/?text=" + encodeURIComponent(n.title + "\n" + (ours(n) ? n.link : ROOT + "?a=" + idOf(n)));
   a.target = "_blank"; a.rel = "noopener";
   a.title = "שיתוף בוואטסאפ";
   a.addEventListener("click", () => stat("שיתוף/" + idOf(n), "שיתוף: " + n.title, true));
@@ -539,9 +539,13 @@ function refreshMine(){
 }
 
 // לחיצה רגילה פותחת את חלון הקריאה. Ctrl+לחיצה פותחת את אתר המקור
+// כתבה מקורית שלנו: נפתחת ישר בעמוד שלה
+const ours = n => n.link.startsWith("https://happynewsil.com/");
 function link(n, ...kids){
   const a = el("a", "", ...kids);
-  a.href = n.link; a.target = "_blank"; a.rel = "noopener";
+  a.href = n.link;
+  if (ours(n)) return a;
+  a.target = "_blank"; a.rel = "noopener";
   a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); read(n); };
   return a;
 }
@@ -675,7 +679,7 @@ const TEAM = [
   ["אסף יסעור", "טאקוונדו פראלימפי", "זהב בגרנד פרי פריז", "hkyfldhifl"],
   ["זיו שטוב וליה שפלר", "שייט", "אלופי העולם לנוער", "ryzw00jqzqe"],
   ["יהונתן וקסלר", "ג'ודו", "אלוף אירופה עד גיל 23", "sjiljbmpmx"],
-  ["נבחרות הכדורשער", "ספורט פראלימפי", "הגברים והנשים אלופי העולם", "s1kpzlglmg"],
+  ["נבחרות הכדורשער", "ספורט פראלימפי", "אלופי העולם לנבחרות צעירות", "s1kpzlglmg"],
   ["ג'יי. ג'יי הראל", "קפיצה לגובה", "קפץ 1.96 מ' כבר בגיל 13", "sypibzrvgl"]];
 function team(){
   const days = Math.ceil((new Date("2028-07-14T12:00") - Date.now()) / 864e5);
