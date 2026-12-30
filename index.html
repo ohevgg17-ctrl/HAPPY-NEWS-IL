@@ -82,7 +82,7 @@ nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
 .tick ul{display:flex;gap:56px;width:max-content;margin:0;padding:9px 28px;list-style:none;animation:tick var(--t,60s) linear infinite}
 .tick:hover ul,.tick:focus-within ul,.tick.stop ul{animation-play-state:paused}
 .tick a:hover{text-decoration:underline}
-.tick button,.dots button{border:0;background:none}
+.tick button{border:0;background:none}
 .tick button{padding:0 16px;font-weight:700;color:var(--navy)}
 @keyframes tick{to{transform:translateX(50%)}}
 
@@ -98,32 +98,6 @@ a:hover>.pic img{transform:scale(1.05)}
 .card h3{font-size:1.35rem;margin-top:2px}
 .card a:hover h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px;text-decoration-thickness:2px}
 .card .body{margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-
-/* ===== הכתבות המתחלפות ===== */
-.top{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:28px}
-.hero{position:relative;border-radius:8px;overflow:hidden;background:var(--navy);min-height:520px}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
-.slide.on{opacity:1;visibility:visible}
-.slide .pic{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
-.slide.on .pic img{animation:drift 9s ease-out both}
-@keyframes drift{from{transform:scale(1.09)}to{transform:scale(1)}}
-.slide .txt{position:absolute;inset:auto 0 0;padding:120px 30px 58px;color:#fff;background:linear-gradient(transparent,rgba(5,20,36,.72) 42%,rgba(5,20,36,.94))}
-.slide .cat{display:inline-block;background:var(--c);color:#fff;padding:2px 12px;border-radius:4px}
-.slide h3{font-size:clamp(1.7rem,3.6vw,2.8rem);font-weight:900;margin-top:10px}
-.slide .body{margin:8px 0 0;max-width:62ch;font-size:1.1rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.slide .meta{color:#d5e0ea}
-.dots{position:absolute;inset:auto 24px 14px;display:flex;align-items:center;gap:4px;color:#fff;z-index:2}
-.dots button{padding:8px 4px}
-.dots button i{display:block;width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
-.dots button[aria-current] i{background:var(--sun)}
-.dots .play{margin-inline-start:auto;padding:4px 10px;font-weight:700}
-.side{display:grid;align-content:space-between;gap:16px}
-.side a{display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:start}
-.side .pic{aspect-ratio:4/3}
-.side .pic.none{font-size:1.05rem}
-.side .txt{padding:0}
-.side h3{font-size:1.2rem}
-.side .body{display:none}
 
 /* ===== מדורים ===== */
 .sec{padding-block:44px 0}
@@ -181,15 +155,12 @@ footer b{font:700 1.5rem var(--serif)}
 footer p{margin:0;max-width:75ch;color:#d5e0ea}
 
 @media(max-width:900px){
-  .top{grid-template-columns:minmax(0,1fr)}
   .row{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
   .mast .wrap{flex-wrap:wrap;gap:14px;padding-block:14px}
   .logo img{width:112px;height:112px}
   .tools{width:100%;grid-template-columns:minmax(0,1fr) auto}
-  .hero{min-height:470px}
-  .slide .txt{padding:110px 20px 58px}
   .row .card h3,.rels h3{font-size:1.1rem}
   .row.big .card:first-child h3{font-size:1.6rem}
   .rels{grid-template-columns:minmax(0,1fr)}
@@ -201,8 +172,6 @@ footer p{margin:0;max-width:75ch;color:#d5e0ea}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.tick>div{overflow-x:auto}}
 
 /* ראש אתר קומפקטי */
-.hero{min-height:380px}
-@media(max-width:600px){.hero{min-height:400px}.slide .txt{padding-top:80px}}
 .mast{padding-bottom:12px}
 .mast .wrap{padding-block:8px;gap:14px}
 .logo{gap:12px}
@@ -239,8 +208,8 @@ nav a{padding-block:8px}
 .mini a.wa:hover,.acts a.wa:hover,.dark .mini a.wa:hover{background:#1ebe5b;border-color:#1ebe5b;color:var(--navy)}
 .mini button.rm,.acts button.rm{background:#c62828;border-color:#c62828;color:#fff}
 .mini button.rm:hover,.acts button.rm:hover{background:#a31f1f;border-color:#a31f1f;color:#fff}
-.side .mini,.rels .mini,.slide .mini{display:none}
-/* תצוגה לדוגמה: ראש אתר, כרטיסים וכפתורים */
+.rels .mini{display:none}
+/* ראש אתר, כרטיסים וכפתורים */
 .logo img{width:96px;height:96px}
 .logo span{display:grid;max-width:none;line-height:1.15}
 .logo b{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:900}
@@ -259,6 +228,46 @@ nav a{padding-block:8px}
 .mini button:not(.rm){border-color:var(--line)}
 .dark .mini button:not(.on){border-color:#ffffff66}
 @media(max-width:600px){.logo img{width:64px;height:64px}.logo small{font-size:.85rem}}
+/* דף הבית: הטוב של היום */
+.is-home .tick{display:none}
+#sun{position:absolute;inset-inline:0;bottom:-4px;height:4px;background:var(--soft)}
+#sun::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:calc(var(--p,0)*100%);background:var(--sun)}
+#sun::after{content:"";position:absolute;top:-8px;inset-inline-start:calc(var(--p,0)*(100% - 20px));width:20px;height:20px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px #fff}
+.daily header{padding-block:26px 34px}
+.daily h1{font:900 clamp(2.6rem,6vw,4.6rem)/1.05 var(--serif);color:var(--navy);margin:0}
+.daily header p{font-size:1.3rem;color:var(--muted);margin:12px 0 0}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:18px 44px;align-items:center;padding-block:36px;border-top:1px solid var(--line)}
+.story .pic{aspect-ratio:3/2;border-radius:10px}
+.story h2{font-weight:900;font-size:clamp(1.6rem,2.7vw,2.2rem);color:var(--navy);margin:4px 0 10px}
+.story a:hover h2{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:6px}
+.story .where{display:flex;align-items:center;gap:10px;margin:0;font-weight:700;color:var(--c)}
+.story .where b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--navy);font:900 1.1rem var(--serif)}
+.story .sum{margin:0;font-size:1.12rem;max-width:58ch;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.story.lead{grid-template-columns:1.35fr 1fr;border:0;padding-top:0}
+.story.lead h2{font-size:clamp(2rem,3.6vw,3rem)}
+.daily>.story.mid:nth-child(3)>a:first-child,.daily>.story.mid:nth-child(6)>a:first-child{order:2}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-block:36px;border-top:1px solid var(--line)}
+.trio .story{grid-template-columns:1fr;padding:0;border:0;align-content:start}
+.trio .story h2{font-size:1.45rem}.trio .story .sum{display:none}
+.done{margin-top:36px;padding:64px 20px 0;text-align:center;background:linear-gradient(#fff,#fff3c4)}
+.done h2{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:900;color:var(--navy)}
+.done p{font-size:1.25rem;margin:10px 0 22px}
+.done div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.done a,.done button{padding:12px 24px;border-radius:8px;border:2px solid var(--navy);font-weight:700;background:#fff;color:var(--navy)}
+.done a{background:var(--navy);color:#fff}.done a:hover,.done button:hover{background:var(--sea);border-color:var(--sea);color:#fff}
+.done i{display:block;width:240px;height:120px;margin:44px auto 0;border-radius:240px 240px 0 0;background:var(--sun)}
+.more-topics{background:var(--soft);border-top:18px solid var(--sea);padding-block:46px 54px}
+.more-topics h2{font-size:2rem;font-weight:900;color:var(--navy);margin-bottom:26px}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:34px 40px}
+.topics h3{font-size:1.45rem;font-weight:900;color:var(--c);padding-bottom:6px;border-bottom:3px solid var(--c)}
+.topics ul{list-style:none;margin:0;padding:0}
+.topics li{border-bottom:1px solid var(--line)}
+.topics li a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-block:10px;font-weight:600;line-height:1.4}
+.topics a:hover{text-decoration:underline}
+.is-home .arch{margin-top:0;background:#fff}
+@media(max-width:800px){.story,.story.lead{grid-template-columns:1fr;padding-block:26px}.daily .story.mid>a:first-child{order:0!important}
+  .trio{grid-template-columns:1fr;gap:22px;padding-block:26px}.trio .story{grid-template-columns:118px 1fr;gap:16px;align-items:start}.trio .story .pic{aspect-ratio:1}.trio .story h2{font-size:1.2rem;margin-bottom:4px}
+  .trio .where b{width:26px;height:26px;font-size:.95rem}.daily header{padding-block:10px 24px}}
 /* מדורים עם עמוד מעוצב: בעלי חיים וגיבורים בינינו */
 #list.feature .bar{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:16px 32px;padding:22px 0;margin-bottom:28px;border-bottom:3px solid var(--c)}
 #list.feature .bar h2{font-size:clamp(2.4rem,5vw,3.5rem);line-height:1;color:var(--c)}
@@ -318,7 +327,7 @@ nav a{padding-block:8px}
   <div class="sea" aria-hidden="true"><i></i><i></i></div>
 </header>
 
-<nav aria-label="מדורים"><div class="wrap" id="nav"></div></nav>
+<nav aria-label="מדורים"><div class="wrap" id="nav"></div><i id="sun" aria-hidden="true" hidden></i></nav>
 
 <div class="tick" id="tick" hidden>
   <b>עכשיו באתר</b><div><ul></ul></div>
@@ -401,12 +410,13 @@ const HEROES = "גיבורים בינינו", ANIMALS = "בעלי חיים", ADO
 const PAGE = 16;
 const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-let news = [], shown = PAGE, timer;
+let news = [], shown = PAGE;
 const state = {cat:"", day:"", q:"", mine:false};
 // הכתבות ששמרתם. auth.js ממלא את הרשימה אחרי ההתחברות
 const mine = {ids: new Set(), user: false, toggle: () => alert("השמירה עדיין נטענת. נסו שוב בעוד רגע.")};
 
-const nice = d => new Date(d + "T12:00:00").toLocaleDateString("he-IL", {day:"numeric",month:"long",year:"numeric"});
+const nice = d => { const k = ageOf({date: d}); return k === 0 ? "היום" : k === 1 ? "אתמול" : k === 2 ? "שלשום" : fullDate(d); };
+const fullDate = d => new Date(d + "T12:00:00").toLocaleDateString("he-IL", {day:"numeric",month:"long",year:"numeric"});
 
 function el(tag, cls, ...kids){
   const e = document.createElement(tag);
@@ -509,66 +519,71 @@ function read(n){
 $("read").onclose = () => document.body.classList.remove("lock");
 $("read").onclick = e => { if (e.target === $("read")) $("read").close(); };
 
-// ===== הכתבות המתחלפות =====
-function hero(items){
-  const slides = items.map((n, i) => card(n, "slide", i === 0));
-  const dots = items.map((n, i) => { const b = btn(el("i"), () => { show(i); stop(); }); b.setAttribute("aria-label", "כתבה " + (i + 1)); return b; });
-  const play = btn("", () => timer ? stop() : start(), "play");
-  let at = 0;
-  const show = i => {
-    at = i;
-    slides.forEach((s, k) => s.classList.toggle("on", k === i));
-    dots.forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current"));
-  };
-  const stop = () => { clearInterval(timer); timer = 0; play.textContent = "הפעלה"; };
-  const start = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden && !$("read").open && !box.matches(":hover,:focus-within")) show((at + 1) % slides.length); }, 6500); play.textContent = "עצירה"; };
-  const box = el("section", "hero", ...slides, items.length > 1 && el("div", "dots", ...dots, play));
-  box.setAttribute("aria-label", "כתבות נבחרות");
-  show(0);
-  calm || items.length < 2 ? stop() : start();
-  return box;
+// ===== דף הבית: שמונה סיפורים נבחרים, ואחריהם כל המדורים =====
+const WARM = /מרגש|הציל|חילצ|חילץ|ניצלו|מתנדב|התנדב|תרמ[הו]?(?!\S)|החלימ|כלב|גורי|לראשונה|זכ(ה|תה|ו)(?!\S)|פריצת דרך|מדליה|בחינם/;
+const COLD = /סער|סוער|הרכב|מאבק|מחיר|סרטן|נפגע|מחלה|חולה|מענקי|הורדת|מכחיש|ביקורת|בתחתית|על הכוונת|מוות|לזכר/;
+const RANK = {"גיבורים בינינו":6,"קהילה":4,"בעלי חיים":4,"בריאות":4,"מדע":3,"סביבה":3,"מוזיקה":2,"תרבות":2,"טכנולוגיה":2,"ספורט":1};
+const ageOf = n => Math.max(0, Math.round((new Date(new Date().toLocaleDateString("en-CA")) - new Date(n.date)) / 864e5));
+// הסיפור הטוב ביותר מכל מדור, ומתוכם שמונה. חדש, חם ועם תמונה מקבל יותר נקודות
+function edition(){
+  const score = n => (RANK[n.category] || 1) + (WARM.test(n.title) ? 3 : 0) - (COLD.test(n.title) ? 5 : 0) - ageOf(n) * .6;
+  const best = {};
+  for (const n of news) if (n.image && (!best[n.category] || score(n) > score(best[n.category]))) best[n.category] = n;
+  return Object.values(best).sort((a, b) => score(b) - score(a)).slice(0, 8);
 }
-
-// ===== דף הבית =====
+function story(n, i, cls){
+  const art = el("article", "story " + cls,
+    link(n, picture(n, i < 2)),
+    el("div", "", el("p", "where", el("b", "", String(i + 1)), n.category), link(n, el("h2", "", n.title)),
+      n.summary && el("p", "sum", n.summary), meta(n), el("div", "mini", share(n, "וואטסאפ"), save(n))));
+  art.dataset.c = n.category;
+  return art;
+}
 function home(){
-  // כתבות נבחרות: החדשות ביותר עם תמונה, אחת מכל מדור
-  const seen = new Set(), picks = [];
-  for (const n of news) if (n.image && !seen.has(n.category) && picks.length < 5) { seen.add(n.category); picks.push(n); }
-  const used = new Set(picks);
-  const side = news.filter(n => !used.has(n)).slice(0, 4);
-  side.forEach(n => used.add(n));
-
-  const out = [];
-  if (picks.length) out.push(el("div", "wrap top", hero(picks), el("div", "side", ...side.map(n => card(n)))));
-  for (const c of CATEGORIES){
-    const all = news.filter(n => n.category === c);
-    let items = all.filter(n => !used.has(n)).sort((a, b) => b.date.localeCompare(a.date) || !!b.image - !!a.image);
-    if (items.length < 4) items = all;      // מדור קטן: מציגים את כולו
-    if (!items.length) continue;
-    const big = items.length >= 5;
-    if (big) { const i = items.findIndex(n => n.image); if (i > 0) items.unshift(...items.splice(i, 1)); }
-    const all_ = el("a", "", "לכל הכתבות"); all_.href = "#" + c;
-    const adopt = c === ANIMALS && el("a", "go2", "לאימוץ כלב"); if (adopt) adopt.href = "#" + ADOPT;
-    const sec = el("section", c === "מוזיקה" ? "sec dark" : "sec", el("div", "wrap",
-      el("header", "", el("h2", "", c), adopt, all_),
-      el("div", big ? "row big" : "row", ...items.slice(0, big ? 5 : 4).map(n => card(n)))));
-    sec.dataset.c = c;
-    out.push(sec);
-  }
-  $("home").replaceChildren(...out);
+  const list = edition(), NUM = ["", "סיפור אחד", "שני סיפורים", "שלושה סיפורים", "ארבעה סיפורים", "חמישה סיפורים", "שישה סיפורים", "שבעה סיפורים", "שמונה סיפורים"];
+  const day = new Date().toLocaleDateString("he-IL", {weekday:"long"});
+  const all = list.map((n, i) => story(n, i, i === 0 ? "lead" : i > 2 && i < 6 ? "small" : "mid"));
+  const trio = el("div", "trio", ...all.slice(3, 6));
+  const send = el("a", "", "לשלוח את האתר בוואטסאפ");
+  send.href = "https://wa.me/?text=" + encodeURIComponent("הטוב של היום, במקום אחד:\n" + location.origin + location.pathname);
+  send.target = "_blank"; send.rel = "noopener";
+  const topics = CATEGORIES.map(c => {
+    const items = news.filter(n => n.category === c && !list.includes(n)).slice(0, 3);
+    const a = el("a", "", c); a.href = "#" + c;
+    const box = el("section", "", el("h3", "", a), el("ul", "", ...items.map(n => el("li", "", link(n, n.title)))));
+    box.dataset.c = c;
+    return box;
+  });
+  $("home").replaceChildren(
+    el("div", "wrap daily", el("header", "", el("h1", "", "הטוב של " + day), el("p", "", NUM[list.length] + " שבחרנו להיום. קוראים, מחייכים, וזהו.")),
+      ...all.slice(0, 3), trio, ...all.slice(6)),
+    el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
+      el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
+    el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
+  progress();
 }
+// השמש בתחתית התפריט מתקדמת עם הקריאה
+function progress(){
+  const s = document.querySelectorAll("#home .story"), on = !$("home").hidden && s.length;
+  $("sun").hidden = !on;
+  if (!on) return;
+  const a = s[0].getBoundingClientRect().top, b = s[s.length - 1].getBoundingClientRect().bottom, mid = innerHeight * .75;
+  $("sun").style.setProperty("--p", Math.min(1, Math.max(0, (mid - a) / (b - a))));
+}
+addEventListener("scroll", progress, {passive: true});
+addEventListener("resize", progress);
 
 function render(){
   const isHome = !state.cat && !state.day && !state.q && !state.mine;
-  clearInterval(timer); timer = 0;
   $("home").hidden = !isHome; $("list").hidden = isHome;
+  document.body.classList.toggle("is-home", isHome); progress();
   if (isHome) home();
   else {
     const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
       (!state.cat || n.category === state.cat) && (!state.day || n.date === state.day) &&
       (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
-      [state.cat, state.day && nice(state.day)].filter(Boolean).join(" · ");
+      [state.cat, state.day && fullDate(state.day)].filter(Boolean).join(" · ");
     // בעלי חיים וגיבורים בינינו: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
     const full = !state.day && !state.q, zoo = full && state.cat === ANIMALS, brave = full && state.cat === HEROES;
     const special = zoo || brave;
@@ -647,7 +662,7 @@ load().then(data => {
   news = data.items.filter(n => !n.hidden && /^https?:\/\//.test(n.link))
     .sort((a, b) => b.date.localeCompare(a.date));
   $("updated").textContent = "עודכן: " + new Date(data.updated).toLocaleString("he-IL", {day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});
-  for (const d of new Set(news.map(n => n.date))) $("day").add(new Option(nice(d), d));
+  for (const d of new Set(news.map(n => n.date))) $("day").add(new Option(fullDate(d), d));
   ticker();
   route();
   // הגיעו מקישור ששותף: פותחים את הכתבה
