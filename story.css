@@ -139,3 +139,25 @@ details{margin-top:14px;font-weight:600}summary{cursor:pointer;color:var(--red);
 .back .three img{width:100%;height:auto;object-fit:cover;border-radius:10px;margin-bottom:0}
 .back figure{grid-column:span 1;margin-bottom:18px}
 @media(max-width:900px){.oly .hero{padding-top:32px}.tally,.ath{grid-template-columns:1fr}.ath{margin-top:68px}.ath:nth-of-type(even)>figure,.ath:nth-of-type(even)>.sheet{order:0}.sheet{min-height:0}.back .three{grid-template-columns:1fr}}
+
+/* ---- תנועה ומוח ---- */
+.move .hero{background:#d3e8f8;padding-block:52px 0;margin-bottom:76px}
+.move .hero>div{display:grid;grid-template-columns:1fr 1.15fr;gap:52px;align-items:end}
+.move .hero .words{padding-bottom:52px}
+.move .hero h1{font-size:clamp(2.2rem,4.2vw,3.4rem)}
+.move .hero figure{margin-bottom:-44px}.move .hero img{border-radius:10px}
+.kind{display:grid;grid-template-columns:300px minmax(0,680px);gap:16px 56px;scroll-margin-top:80px}
+.kind+.kind{margin-top:76px}
+.kind .side{border-top:10px solid var(--c);padding-top:16px;align-self:start}
+.kind h2{font-size:clamp(2.4rem,4vw,3.2rem)}
+.kind h3{margin:4px 0 12px;font-size:1.75rem}
+.kind figure{margin-bottom:24px}.kind img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#eef5fb}
+.much{margin-top:14px;line-height:1.4;color:#33414e}
+.much b{display:block;font:900 2.6rem/1.05 var(--serif);font-variant-numeric:lining-nums;color:var(--navy)}
+.move .week{background:var(--sun);margin-top:92px;padding-block:60px}
+.move .week .row,.move .care{margin-top:0}.move .week a{color:var(--navy)}
+.dose{font-size:1.35rem;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:20px}
+.dose b{font:900 clamp(2.8rem,6vw,4.4rem)/1 var(--serif);font-variant-numeric:lining-nums}
+.move .care{margin-top:60px}
+.src .note{color:var(--muted);margin-top:14px}
+@media(max-width:900px){.move .hero{padding-top:32px;margin-bottom:84px}.move .hero>div{grid-template-columns:minmax(0,1fr);gap:0}.move .hero .words{padding-bottom:28px}.kind{grid-template-columns:minmax(0,1fr)}.kind+.kind{margin-top:60px}.much{display:flex;align-items:baseline;gap:10px;margin-top:8px}.much b{font-size:2rem}}
