@@ -10,25 +10,42 @@ from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 FILE = Path(__file__).with_name("news.json")
-MAX_NEW = 150         # כמה כתבות חדשות לכל היותר בכל עדכון
-MAX_PER_CATEGORY = 25 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
-MAX_AGE_DAYS = 14     # כתבות ישנות יותר לא נכנסות
+MAX_NEW = 300         # כמה כתבות חדשות לכל היותר בכל עדכון
+MAX_PER_CATEGORY = 45 # וכמה לכל היותר מכל מדור, כדי שמדור אחד לא ישתלט
+MAX_AGE_DAYS = 21     # כתבות ישנות יותר לא נכנסות
 IL = ZoneInfo("Asia/Jerusalem")
 
 M = "https://www.maariv.co.il/rss/"
+Y = "https://www.ynet.co.il/Integration/StoryRss"
+W = "https://rss.walla.co.il/feed/"
 # (שם המקור, כתובת, מדור קבוע או None, האם כל כתבה מתאימה גם בלי מילה חיובית)
 FEEDS = [
     ("מעריב", M + "rssfeedsmozika", "מוזיקה", True),
     ("יוסמיוסיק", "https://yosmusic.com/feed/", "מוזיקה", True),
+    ("יוסמיוסיק", "https://yosmusic.com/feed/?paged=2", "מוזיקה", True),
+    ("JDN", "https://www.jdn.co.il/music/feed/", "מוזיקה", True),
     ("מעריב", M + "rssfeedsomanotvebama", "תרבות", True),
     ("ynet", "https://www.ynet.co.il/Integration/StoryRss538.xml", "תרבות", False),
+    ("מעריב", M + "rssfeedskolnoa", "תרבות", True),
+    ("מעריב", M + "rssfeedssafrot", "תרבות", False),
     ("מעריב", M + "rssfeedschadashotbaarez", None, False),
     ("מעריב", M + "rsshamekomon", None, False),
     ("מעריב", M + "rsseducation", None, False),
     ("מעריב", M + "rssfeedsbriotveyeoz", "בריאות", False),
+    ("ynet", Y + "1208.xml", "בריאות", False),
+    ("הידען", "https://www.hayadan.org.il/feed", "מדע", True),
+    ("ynet", Y + "2142.xml", "מדע", True),
+    ("ynet", Y + "3262.xml", "קהילה", False),
+    ("ynet", Y + "544.xml", "טכנולוגיה", False),
     ("מעריב", M + "rssfeedstechnologeya", "טכנולוגיה", False),
     ("גיקטיים", "https://www.geektime.co.il/feed/", "טכנולוגיה", False),
-    ("מעריב", M + "rssfeedssport", "ספורט", False),
+    ("גיקטיים", "https://www.geektime.co.il/feed/?paged=2", "טכנולוגיה", False),
+    ("וואלה ספורט", W + "156", "ספורט", False),     # כדורגל ישראלי
+    ("וואלה ספורט", W + "151", "ספורט", False),     # כדורסל
+    ("וואלה ספורט", W + "13444", "ספורט", False),   # ישראלים ב-NBA
+    ("וואלה ספורט", W + "325", "ספורט", False),     # ענפים נוספים
+    ("וואלה ספורט", W + "152", "ספורט", False),     # טניס
+    ("וואלה ספורט", W + "316", "ספורט", False),     # כדורגל עולמי
     ("ynet ספורט", "https://www.ynet.co.il/Integration/StoryRss3.xml", "ספורט", False),
     ("מעריב", M + "rssfeedsenvironment", "סביבה", False),
     ("זווית", "https://www.zavit.org.il/feed/", "סביבה", True),
@@ -63,6 +80,28 @@ BAD = """השבתה מושבת נהרג* הרוג* נרצח* רצח רוצח* נ
 # מילים שפוסלות רק כשהן בכותרת (בתקציר הן מופיעות גם בכתבות טובות)
 BAD_TITLE = """נכנע* הפסיד* התפרק* ייעדר* בהנחיות רחפנים מאכזב* אכזבה ביקורת־חריפה תוכן־גולשים""".split()
 
+# מילים תמימות שנראות לחיפוש כמו מילה רעה (בכירי = ב+כ+ירי, שמינית = ש+מינית)
+INNOCENT = "בכירי מבכירי לבכירי שבכירי הבכירי שמיני השמיני שמינית השמינית בשמינית לשמינית להטיל".split()
+
+# בספורט אלה מילים רגילות, ולכן בתקציר הן לא פוסלות. בכותרת הן כן
+SPORT_OK = """הפסד* מההפסד קרב סערה משבר חשש פצוע* פצועים תקפה גולן נכשל כישלון שלילי סכנת הדיח הודח* אזהרה מזהיר* בחירות מדאיג*""".split()
+
+# מילים טובות נוספות לכל מדור. הן נבדקות רק בכותרת
+CAT_GOOD = {
+    "ספורט": """ניצח* ניצחון ניצחונות גברה גברו הביס* חגג* אלוף אלופת אלופי זכה זכתה זכו זכייה העפיל* לגמר שיא שיאים שיאי
+שלושער צמד כבש* דרמטי* מהפך נהדר* מצטיין מצטיינת להצטיין מדהימ* היסטורי* נבחר* מדליה מדליית מדליות הצגה כישרון חזר־לאימונים מוביל* צועדת""",
+    "בריאות": "אושר אושרה תרופה־חדשה טיפול־חדש בדיקה־חדשה תקווה מהפכה מצילים אופק החדש",
+    "תרבות": "זוכה פרס לפרס המועמדים ספר־חדש ספרו־החדש ספרה־החדש סרטי־השנה",
+    "טכנולוגיה": "גייסה גייס מגייסת גיוס ישראלית הישראלית הישראלי חדש חדשה",
+}
+# ומילים שפוסלות בכותרת רק במדור מסוים
+CAT_BAD = {
+    "ספורט": "נפרד* עזב לעזוב קנס* קנסה פוטר עונש הורחק* השפלה הושפל* נמלטו נשרף דורש קרע סקנדל לפרוש פרש יפרוש ייפרדו גרוע* זועף לעג* מלגלג* בעיות",
+    "מדע": "מחלה מחלת מחלות דלקת נגיפים נכשלות נוטש* מומצא* מקפיא* מטלטל* שרפו הכחיד השמנה בזקנה קבורה קברו סרטן אלצהיימר לתקוף נשרפה חשיפה־לנגיפים",
+    "תרבות": "כאב נקמה פרקינסון מטרידה",
+    "טכנולוגיה": "פרנואיד* נאלצ* לעצור אפשרות־לסרב להדאיג פיטורי גניב* מגניבות",
+}
+
 CATS = [
     ("מוזיקה", "מוזיקה מוזיקלי* זמר זמרת זמרים שיר שירים אלבום סינגל קונצרט תזמורת אירוויזיון לאירוויזיון ג׳אז להקה להקת"),
     ("ספורט", "מדליה מדליית מדליות אליפות אלוף אלופת נבחרת אולימפי* ספורטאי* כדורגל כדורסל שחיי* ג׳ודו התעמלות"),
@@ -88,8 +127,24 @@ SCIENCE_RE = matcher("חוקרים חוקרות מחקר מדענים מדעי*"
 CAT_RE = [(name, matcher(words.split())) for name, words in CATS]
 
 
-def is_good(text, trusted=False):
-    return not BAD_RE.search(text) and bool(trusted or GOOD_RE.search(text))
+INNOCENT_RE = re.compile(r"(?<!\w)(?:" + "|".join(INNOCENT) + r")(?!\w)")
+SPORT_OK_RE = matcher(SPORT_OK)
+CAT_GOOD_RE = {c: matcher(w.split()) for c, w in CAT_GOOD.items()}
+CAT_BAD_RE = {c: matcher(w.split()) for c, w in CAT_BAD.items()}
+
+
+def is_good(title, summary="", cat=None, trusted=False):
+    title, summary = INNOCENT_RE.sub(" ", title), INNOCENT_RE.sub(" ", summary)
+    if cat == "ספורט":
+        summary = SPORT_OK_RE.sub(" ", summary)
+    if BAD_RE.search(title) or BAD_RE.search(summary) or BAD_TITLE_RE.search(title):
+        return False
+    if cat in CAT_BAD_RE and CAT_BAD_RE[cat].search(title):
+        return False
+    if trusted or (cat in CAT_GOOD_RE and CAT_GOOD_RE[cat].search(title)):
+        return True
+    # בספורט המילה הטובה צריכה להיות בכותרת, אחרת נכנסות גם ידיעות אפורות
+    return bool(GOOD_RE.search(title if cat == "ספורט" else title + " " + summary))
 
 
 def category(text):
@@ -155,7 +210,7 @@ def read_feed(source, url, fixed, trusted):
         raw = item.findtext("description") or ""
         body = item.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or ""
         summary = clean(raw)
-        if not title or not link.startswith("http") or BAD_TITLE_RE.search(title) or not is_good(title + " " + summary, trusted):
+        if not title or not link.startswith("http") or not is_good(title, summary, fixed, trusted):
             continue
         try:
             when = parsedate_to_datetime(item.findtext("pubDate"))
