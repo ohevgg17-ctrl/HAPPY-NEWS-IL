@@ -23,12 +23,17 @@ function showBox(){
 .stage .stop:hover{color:#fff;text-decoration:underline}.stage .stop:focus-visible{outline:3px solid #fff}
 .stage.still::before,.stage.still .water i,.stage.away::before,.stage.away .water i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.stage::before,.stage .water i{animation:none}.stage .stop{display:none}}
+.stage h2{align-self:end}.stage .info{grid-column:2;grid-row:1/3}
+.stage .pics{align-self:start;display:flex;flex-wrap:wrap;gap:8px}
+.stage .pics img{display:block;flex:1.32 1 0;min-width:0;width:0;height:auto;aspect-ratio:460/348;object-fit:cover;border-radius:6px}
+.stage .pics img:nth-of-type(3){flex-grow:.725;aspect-ratio:252/348}
+.stage .pics small{flex:1 0 100%;font-size:.875rem;color:#cdb6a8}
 .stage p{margin:0 0 10px}.stage .who{color:#e4cfc0;font-size:1.0625rem}
 .stage ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;padding:0}
 .stage li{padding:8px 16px;border:1px solid #a8707c;border-radius:6px;line-height:1.35}.stage li b{display:block;font-size:1.2rem;color:#fff}
 .stage a{display:inline-block;margin-top:6px;padding:12px 24px;border-radius:8px;background:#ffd98a;color:#1c0f1a;font-weight:700;text-decoration:none}
 .stage a:hover{background:#fff}.stage a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:760px){.stage{grid-template-columns:1fr;padding:46px 22px 30px}}
+@media(max-width:760px){.stage{grid-template-columns:1fr;padding:46px 22px 30px}.stage .info{grid-column:1;grid-row:auto}}
 </style>`);
   const box = document.createElement("aside");
   box.className = "stage";
@@ -40,7 +45,8 @@ function showBox(){
   box.innerHTML = `<span class="tag">פרסומת</span>
 <button class="stop" type="button">עצירת התנועה</button>
 <h2>השתקפויות<span class="water" aria-hidden="true">${water}</span></h2>
-<div><p>זוג במשבר, במאי שמנסה לביים את החיים שלו, ותיאטרון בתוך תיאטרון. מחזה מצחיק ושנון על אהבה, על ישראל ועל מה שקורה בחדר החזרות.</p>
+<div class="pics"><img src="show-photos/1.jpg" width="460" height="348" alt="שחקן ושחקנית כורעים זה מול זה על הבמה"><img src="show-photos/2.jpg" width="460" height="348" alt="שחקנית בחליפה לבנה מרימה יד על הבמה"><img src="show-photos/3.jpg" width="252" height="348" alt="ארבעת השחקנים שוכבים על הרצפה, ראש אל ראש"><small>צילומים: דוד קפלן, שחר הילה מרוז</small></div>
+<div class="info"><p>זוג במשבר, במאי שמנסה לביים את החיים שלו, ותיאטרון בתוך תיאטרון. מחזה מצחיק ושנון על אהבה, על ישראל ועל מה שקורה בחדר החזרות.</p>
 <p class="who">מאת ובבימוי: דליה שימקו. עם אייל שכטר, תומר גלרון, יולי מובצ'ן ודליה שימקו.</p>
 <ul>${li}</ul>
 <p class="who">תיאטרון תמונע, שונצינו 8, תל אביב. 70&nbsp;דקות, 80&nbsp;₪.</p>
