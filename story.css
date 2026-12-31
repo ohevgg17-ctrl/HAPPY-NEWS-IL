@@ -67,12 +67,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media(max-width:900px){.vol .hero{padding-top:32px}.vol .hero>div{grid-template-columns:1fr;gap:0}.vol .hero .words{padding-bottom:28px}.vol .count{grid-template-columns:1fr}.pick{grid-template-columns:1fr;gap:24px}}
 @media(max-width:600px){.step{grid-template-columns:1fr}.step .big{margin-bottom:4px}.ask{padding:20px 16px}}
 /* הפרסומת, עומדת בצד */
-.stage.tall{grid-template-columns:1fr;gap:16px;margin:0;padding:48px 20px 24px;font-size:1rem;line-height:1.5}
-.stage.tall h2{font-size:3.1rem}.stage.tall .info{grid-column:1;grid-row:auto}
-.stage.tall .pics img:not(:first-child){display:none}
-.stage.tall .who{font-size:.95rem}.stage.tall ul{margin:12px 0;gap:8px}.stage.tall li{padding:6px 10px;font-size:.95rem;flex:1}.stage.tall li b{font-size:1.05rem}
-.stage.tall a{display:block;text-align:center;padding:11px 12px}
-.stage.tall .stop{font-size:.875rem;top:10px;inset-inline-end:8px}
 
 /* ---- כלניות ---- */
 .anem h2,.anem h3{color:var(--red)}

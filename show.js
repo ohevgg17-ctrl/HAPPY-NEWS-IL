@@ -34,6 +34,12 @@ function showBox(){
 .stage a{display:inline-block;margin-top:6px;padding:12px 24px;border-radius:8px;background:#ffd98a;color:#1c0f1a;font-weight:700;text-decoration:none}
 .stage a:hover{background:#fff}.stage a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:760px){.stage{grid-template-columns:1fr;padding:46px 22px 30px}.stage .info{grid-column:1;grid-row:auto}}
+.stage.tall{grid-template-columns:1fr;gap:16px;margin:0;padding:48px 20px 24px;font-size:1rem;line-height:1.5}
+.stage.tall h2{font-size:3.1rem}.stage.tall .info{grid-column:1;grid-row:auto}
+.stage.tall .pics img:not(:first-child){display:none}
+.stage.tall .who{font-size:.95rem}.stage.tall ul{margin:12px 0;gap:8px}.stage.tall li{padding:6px 10px;font-size:.95rem;flex:1}.stage.tall li b{font-size:1.05rem}
+.stage.tall a{display:block;text-align:center;padding:11px 12px}
+.stage.tall .stop{font-size:.875rem;top:10px;inset-inline-end:8px}
 </style>`);
   const box = document.createElement("aside");
   box.className = "stage";
@@ -58,7 +64,17 @@ function showBox(){
   new IntersectionObserver(([e]) => box.classList.toggle("away", !e.isIntersecting)).observe(box);
   return box;
 }
-// אותה פרסומת בגדול, כשנכנסים לדף הבית. פעם אחת ביום לכל מבקר, ונסגרת ב-X, ב-Esc או בלחיצה מחוץ לה
+// הפרסומת לאורך, קבועה בצד שמאל של דף הבית והמדורים. במסך צר אין לה מקום, ושם נשארת זו שבתוך העמוד
+function showSide(){
+  const box = showBox();
+  if (!box) return;
+  box.classList.add("tall");
+  const side = document.createElement("div");
+  side.className = "side"; side.append(box);
+  const main = document.getElementById("main");
+  main.classList.add("with-side"); main.append(side);
+}
+// אותה פרסומת בגדול, מיד כשנכנסים לדף הבית. פעם אחת ביום לכל מבקר, ונסגרת ב-X, ב-Esc או בלחיצה מחוץ לה
 function showPopup(){
   const today = new Date().toLocaleDateString("en-CA");
   try { if (localStorage.getItem("show-seen") === today) return; } catch { return; }
