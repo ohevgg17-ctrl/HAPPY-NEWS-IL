@@ -26,7 +26,14 @@
    "summary": "השחקנית אנה קרולינה דיאס קיבלה מכת חשמל בבית. אמה הרחיקה אותה מהחוט, והיא מספרת מה השתנה אצלה מאז.",
    "source": "mako",
    "link": "https://www.mako.co.il/news-world/2026_q4/Article-beb184507fac2a1033.htm",
-   "image": "art/f53b2cb506.webp"
+   "image": "photos/9bef425b0a.webp",
+   "credit": {
+    "by": "Peter Lebbing",
+    "page": "https://commons.wikimedia.org/wiki/File:Europlug_extension_cord.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "כבל חשמל"
+   }
   },
   {
    "date": "2026-12-31",
@@ -71,7 +78,14 @@
    "summary": "מיכל סממה יצרה מופע שבו שש פרפורמריות נזכרות בגיל ההתבגרות, ומשוות בין הערכים שקיבלו אז לבין החיים בישראל היום.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/theater-art/article-1404219",
-   "image": "art/54e3cec63c.webp"
+   "image": "photos/62b6a1c682.webp",
+   "credit": {
+    "by": "Joe Mabel",
+    "page": "https://commons.wikimedia.org/wiki/File:Columbia_City_Cinema_main_hall.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "what": "אולם מופעים"
+   }
   },
   {
    "date": "2026-12-31",
@@ -89,7 +103,14 @@
    "summary": "הסרט \"תהילה מאוחרת\" מעמיד זה מול זה שני דורות של אמנים, ושואל אם הם אוהבים את היצירה או את התדמית.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/movies/article-1403597",
-   "image": "art/9daef69b63.webp"
+   "image": "photos/833abe44ee.webp",
+   "credit": {
+    "by": "Harald Krichel",
+    "page": "https://commons.wikimedia.org/wiki/File:Willem_Dafoe-63667.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "וילם דפו, 2024"
+   }
   },
   {
    "date": "2026-12-31",
@@ -98,7 +119,14 @@
    "summary": "\"אבודים בבולטימור\" מספר על זוג עם 25 שנה ביניהם, ועל התחלות חדשות שמגיעות מאוחר.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/movies/article-1403591",
-   "image": "art/d042003523.webp"
+   "image": "photos/3c185c635d.webp",
+   "credit": {
+    "by": "Eden, Janine and Jim",
+    "page": "https://commons.wikimedia.org/wiki/File:Empty_Movie_Theater_Seats_(54279616742).jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "אולם קולנוע"
+   }
   },
   {
    "date": "2026-12-31",
@@ -134,7 +162,14 @@
    "summary": "נועם קלינשטיין עלתה בלי שאחותה משי ידעה, והן שרו ביחד.",
    "source": "סרוגים",
    "link": "https://www.srugim.co.il/101020571-נועם-קלינשטיין-הפתיעה-את-אחותה-על-הבמה",
-   "image": "art/02f1ba57b2.webp"
+   "image": "photos/ebeb06cebc.webp",
+   "credit": {
+    "by": "ALPR",
+    "page": "https://commons.wikimedia.org/wiki/File:WaitressIsrael_03.jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "משי קלינשטיין (במרכז) במחזמר \"מלצרית\", 2024"
+   }
   },
   {
    "date": "2026-12-31",
@@ -152,7 +187,14 @@
    "summary": "בן ה-37 מהקריות ניצח בגמר 5:2 את ירון בודור, בן 20 בלבד, וזו הזכייה הראשונה שלו.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/skes3d7zmx",
-   "image": "art/e63b560591.webp"
+   "image": "photos/f33e60360a.webp",
+   "credit": {
+    "by": "Snooker Spot",
+    "page": "https://commons.wikimedia.org/wiki/File:Snooker_middle_pocket_(51223529515).jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "שולחן סנוקר"
+   }
   },
   {
    "date": "2026-12-31",
@@ -242,7 +284,14 @@
    "summary": "ליברפול ניצחה את אסטון וילה 5:2, ארסנל גברה על פולהאם 2:1, ומנצ'סטר יונייטד ניצחה פעם שנייה ברצף.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3881003",
-   "image": "art/8aa63ad822.webp"
+   "image": "photos/1676f6a34f.webp",
+   "credit": {
+    "by": "Ryan Brookes",
+    "page": "https://commons.wikimedia.org/wiki/File:Chester_0-0_York_City_(53308603157).jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "כדור כדורגל"
+   }
   },
   {
    "date": "2026-12-31",
@@ -251,7 +300,14 @@
    "summary": "האיטלקי בן ה-24 ניצח אותו עד אז רק פעם אחת מתוך 11. הפעם הוא לקח את הגמר בריאד, ואיתו 6 מיליון דולר.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3881102",
-   "image": "art/9a8706294f.webp"
+   "image": "photos/741f8b11d7.webp",
+   "credit": {
+    "by": "Hameltion",
+    "page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Musetti_(2025_DC_Open)_01.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "לורנצו מוזטי בוושינגטון, 2025"
+   }
   },
   {
    "date": "2026-12-31",
@@ -260,7 +316,14 @@
    "summary": "לורנצו מוזטי הכריע את נובאק ג'וקוביץ' בשובר שוויון במערכה השלישית, וסיים את השנה עם הפרס הגדול.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hkrbe117fqg",
-   "image": "art/f96223e9af.webp"
+   "image": "photos/77a1e0cb73.webp",
+   "credit": {
+    "by": "Vbrunophotog",
+    "page": "https://commons.wikimedia.org/wiki/File:Lorenzo_Musetti_at_2025_Miami_Open.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "לורנצו מוזטי במיאמי, 2025"
+   }
   },
   {
    "date": "2026-12-31",
@@ -287,7 +350,14 @@
    "summary": "הוא קלע כמעט 30 נקודות נגד לה מאן, והפועל ירושלים הבטיחה את המקום הראשון בבית ביורוקאפ.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3881070",
-   "image": "art/9b305282c7.webp"
+   "image": "photos/6fb3ab3f44.webp",
+   "credit": {
+    "by": "U.S. Air Force photo by Justin R. Pacheco",
+    "page": "https://commons.wikimedia.org/wiki/File:David_Roddy_(7023702)_(cropped).jpg",
+    "lic": "נחלת הכלל",
+    "url": "",
+    "what": "דייויד רודי במשחק מכללות בארצות הברית, 2022"
+   }
   },
   {
    "date": "2026-12-30",
@@ -296,7 +366,14 @@
    "summary": "הצרפתים ניסו לחזור במחצית השנייה, אבל רודי ומילטון שמרו על היתרון של האדומים.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/one543175",
-   "image": "art/cfbcb58022.webp"
+   "image": "photos/b109189cae.webp",
+   "credit": {
+    "by": "Little Savage",
+    "page": "https://commons.wikimedia.org/wiki/File:Nokia_Arena_07.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "היכל מנורה מבטחים בתל אביב"
+   }
   },
   {
    "date": "2026-12-30",
@@ -332,7 +409,14 @@
    "summary": "האלופה עלתה ליתרון מוקדם, אבל יחזקאל הפך את המשחק ל-3:1 בבלומפילד.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3881056",
-   "image": "art/6d08c433f2.webp"
+   "image": "photos/41fecd93e0.webp",
+   "credit": {
+    "by": "ישראל פרקר",
+    "page": "https://commons.wikimedia.org/wiki/File:135417_tel_aviv-yafo_bloomfield_stadium_PikiWiki_Israel.jpg",
+    "lic": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5",
+    "what": "אצטדיון בלומפילד בתל אביב"
+   }
   },
   {
    "date": "2026-12-30",
@@ -341,7 +425,14 @@
    "summary": "אחרי ההדחה מהגביע באה תגובה: 3:1 על באר שבע. האלופה כבר רחוקה 11 נקודות מהפסגה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/israelisoccer/article/ryzuxdzmqx",
-   "image": "art/202e854b57.webp"
+   "image": "photos/6f41d18c7d.webp",
+   "credit": {
+    "by": "ישראל פרקר",
+    "page": "https://commons.wikimedia.org/wiki/File:135421_tel_aviv-yafo_bloomfield_stadium_PikiWiki_Israel.jpg",
+    "lic": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5",
+    "what": "אצטדיון בלומפילד בתל אביב"
+   }
   },
   {
    "date": "2026-12-30",
@@ -350,7 +441,14 @@
    "summary": "אבוחצירה הצעיר הבקיע בדקה ה-80 נגד הפועל חיפה, ומכבי נתניה עלתה בינתיים למקום השלישי.",
    "source": "ynet ספורט",
    "link": "https://livegame.ynet.co.il/games/543172",
-   "image": "art/887f5597f4.webp"
+   "image": "photos/671d20fb46.webp",
+   "credit": {
+    "by": "Assaf Yekuel",
+    "page": "https://commons.wikimedia.org/wiki/File:Netanya_Stadium_Panorama.JPG",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אצטדיון נתניה"
+   }
   },
   {
    "date": "2026-12-30",
@@ -368,7 +466,14 @@
    "summary": "שיר אישי על התבגרות, עם גיטרות, רוק רגוע וקצת סול.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%92%d7%b3%d7%95%d7%a0%d7%99-%d7%98%d7%99%d7%91%d7%a8%d7%99%d7%9f-30/",
-   "image": "art/8db4e3ea71.webp"
+   "image": "photos/a0ab18cb00.webp",
+   "credit": {
+    "by": "keith ellwood",
+    "page": "https://commons.wikimedia.org/wiki/File:Acoustic_string_pegs_(14619138832).jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "גיטרה אקוסטית"
+   }
   },
   {
    "date": "2026-12-30",
@@ -395,7 +500,14 @@
    "summary": "אליה צוברי, חובש על אופנוע, הגיע אליה מהר וטיפל בה. היא הגיעה לבית החולים במצב יציב.",
    "source": "JDN",
    "link": "https://www.jdn.co.il/municipal/2797580/",
-   "image": "art/4212b2ee92.webp"
+   "image": "photos/a195783298.webp",
+   "credit": {
+    "by": "Nizzan Cohen",
+    "page": "https://commons.wikimedia.org/wiki/File:Hatzalah_Ashdod.jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "איחוד הצלה באשדוד"
+   }
   },
   {
    "date": "2026-12-30",
@@ -422,7 +534,14 @@
    "summary": "בפברואר ייפגשו במרכז ענב נינט טייב ומאיה בלזיצמן, ערן צור ואלונה דניאל, ועוד חיבורים שלא רואים כל יום.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/music/article-1403491",
-   "image": "art/56d6f586b9.webp"
+   "image": "photos/43f883086f.webp",
+   "credit": {
+    "by": "InbalAttalCohen",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%A0%D7%99%D7%A0%D7%98_%D7%98%D7%99%D7%99%D7%91_%D7%91%D7%99%D7%AA_%D7%92%D7%95%D7%91%D7%A8%D7%99%D7%9F_%D7%90%D7%95%D7%92%D7%95%D7%A1%D7%98_24.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "נינט טייב, 2024"
+   }
   },
   {
    "date": "2026-12-30",
@@ -503,7 +622,14 @@
    "summary": "השחקנית הנורווגית כבר זכתה בפרס בקאן והייתה מועמדת לאוסקר. גם עכשיו, עם הסרט \"פיורד\", היא מחפשת תפקידים לא קלים וחיים פשוטים.",
    "source": "ynet",
    "link": "https://www.ynet.co.il/entertainment/article/r1poia1mxx",
-   "image": "art/46442693b2.webp"
+   "image": "photos/c8fa6f9eaf.webp",
+   "credit": {
+    "by": "Gabriel Hutchinson",
+    "page": "https://commons.wikimedia.org/wiki/File:Renate_Reinsve_at_the_2026_Cannes_Film_Festival.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "רנאטה ריינסבה בפסטיבל קאן, 2026"
+   }
   },
   {
    "date": "2026-12-30",
@@ -512,7 +638,14 @@
    "summary": "34 נקודות מול ברוקלין, ולצידו דמיאן לילארד שחזר לשחק. בכתבה בודקים גם את הסיכוי שלו להגיע לאולסטאר.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/worldbasketball/article/rji64ozgzqg",
-   "image": "art/ed075f592c.webp"
+   "image": "photos/3e7ec62047.webp",
+   "credit": {
+    "by": "All-Pro Reels",
+    "page": "https://commons.wikimedia.org/wiki/File:Wizards_vs._Clippers_-_51847435877_(cropped).jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "דני אבדיה, 2022"
+   }
   },
   {
    "date": "2026-12-30",
@@ -548,7 +681,14 @@
    "summary": "מכבי הובילה, אבל ברבע האחרון הפועל התעוררה וניצחה 91:89. לסקאריולו זה היה הדרבי הראשון.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880993",
-   "image": "art/62064b9735.webp"
+   "image": "photos/4e0bd84d69.webp",
+   "credit": {
+    "by": "Little Savage",
+    "page": "https://commons.wikimedia.org/wiki/File:Nokia_Arena_03.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "היכל מנורה מבטחים בתל אביב"
+   }
   },
   {
    "date": "2026-12-30",
@@ -557,7 +697,14 @@
    "summary": "הוא סגר בתוספת הזמן 2:0 על בני סכנין, אחרי שאנטווי פתח. לסכנין זה ההפסד הראשון אחרי 11 מחזורים.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880992",
-   "image": "art/00f4fc86d5.webp"
+   "image": "photos/25533148eb.webp",
+   "credit": {
+    "by": "אדם אדום",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%93%D7%A8%D7%91%D7%99.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אצטדיון טדי בירושלים"
+   }
   },
   {
    "date": "2026-12-30",
@@ -566,7 +713,14 @@
    "summary": "הנגיחה שלו בתוספת הזמן נתנה להפועל ירושלים 1:0 על קריית שמונה, אחרי עשרה משחקים בלי ניצחון.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880990",
-   "image": "art/fe9ba88e5e.webp"
+   "image": "photos/605b245e0f.webp",
+   "credit": {
+    "by": "Ryan Brookes",
+    "page": "https://commons.wikimedia.org/wiki/File:Chester_0-0_York_City_(53308603157).jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "כדור כדורגל"
+   }
   },
   {
    "date": "2026-12-30",
@@ -575,7 +729,14 @@
    "summary": "ארי כהן הבקיע בדקה ה-86 נגד מכבי פתח תקווה, והקבוצה מתחתית הטבלה קיבלה זריקת תקווה.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880988",
-   "image": "art/c8be4f8f9e.webp"
+   "image": "photos/2b6197f6a3.webp",
+   "credit": {
+    "by": "FotosLaLiga",
+    "page": "https://commons.wikimedia.org/wiki/File:Bal%C3%B3n_Invierno_Temporada_2025-26_-_Partido_Atleti_vs_Levante.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "כדור כדורגל"
+   }
   },
   {
    "date": "2026-12-29",
@@ -629,7 +790,14 @@
    "summary": "בן 39 ועדיין בגמר. אחרי הניצחון בריאד הוא אמר שזברב ראוי לגמרי להיות המדורג ראשון בעולם.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880959",
-   "image": "art/86ee5ba433.webp"
+   "image": "photos/99fce02d10.webp",
+   "credit": {
+    "by": "Vbrunophotog",
+    "page": "https://commons.wikimedia.org/wiki/File:Novak_Djokovic_at_2025_Miami_Open.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "נובאק ג'וקוביץ' במיאמי, 2025"
+   }
   },
   {
    "date": "2026-12-29",
@@ -719,7 +887,14 @@
    "summary": "בראיינט קלע 26 וסחב את הפועל תל אביב לניצחון 91:89. למכבי הייתה זריקה אחרונה לניצחון, והיא לא נכנסה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/israelibasketball/article/rjg9g11bfxg",
-   "image": "art/0ef803a006.webp"
+   "image": "photos/6cb64d3203.webp",
+   "credit": {
+    "by": "Zafer",
+    "page": "https://commons.wikimedia.org/wiki/File:Elijah_Bryant_6_Anadolu_Efes_TBSL_20250524_(1).jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "אלייז'ה בראיינט במדי אנאדולו אפס, 2025"
+   }
   },
   {
    "date": "2026-12-29",
@@ -728,7 +903,14 @@
    "summary": "אחרי עשרה משחקי ליגה בלי ניצחון בא שער של אבוהב בדקה ה-91, והקבוצה עקפה את קריית שמונה.",
    "source": "ynet ספורט",
    "link": "https://livegame.ynet.co.il/games/543058",
-   "image": "art/f4716ca486.webp"
+   "image": "photos/541b8d465d.webp",
+   "credit": {
+    "by": "אדם אדום",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%93%D7%A8%D7%91%D7%99.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אוהדים במשחק של הפועל ירושלים"
+   }
   },
   {
    "date": "2026-12-29",
@@ -755,7 +937,14 @@
    "summary": "18 אמנים, ארבעה רבעים וגם שחקן מצטיין. בין המשתתפים בהאנגר 11: עדן דרסו, פלד ואורית טשומה.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/music/article-1403543",
-   "image": "art/fd690626dd.webp"
+   "image": "photos/7d4138e3c5.webp",
+   "credit": {
+    "by": "franchise opportunities",
+    "page": "https://commons.wikimedia.org/wiki/File:Basketball_on_a_court_in_a_gym_(34294599150).jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "כדורסל על המגרש"
+   }
   },
   {
    "date": "2026-12-29",
@@ -827,7 +1016,14 @@
    "summary": "מגיטרות פסיכדליות ועד המנונים ענקיים, לד זפלין כמובן בפנים. מי הגיע למקום הראשון?",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/30-%d7%9c%d7%94%d7%99%d7%98%d7%99-%d7%94%d7%a8%d7%95%d7%a7-%d7%94%d7%92%d7%93%d7%95%d7%9c%d7%99%d7%9d/",
-   "image": "art/5921b4768e.webp"
+   "image": "photos/c79f66d387.webp",
+   "credit": {
+    "by": "Heinrich Klaffs",
+    "page": "https://commons.wikimedia.org/wiki/File:Led_Zeppelin_acoustic_1973.jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "לד זפלין בהופעה, 1973"
+   }
   },
   {
    "date": "2026-12-29",
@@ -854,7 +1050,14 @@
    "summary": "שיר כהן ומקסים ברניס, אלופי העולם באגרוף תאילנדי, הם ספורטאי השנה של ההתאחדות. 19 מהמדליות היו מזהב.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/542963.html",
-   "image": "art/c82a3eba48.webp"
+   "image": "photos/4e3fed9b24.webp",
+   "credit": {
+    "by": "Stina Hedvall (Flygvapenmuseum)",
+    "page": "https://commons.wikimedia.org/wiki/File:Boxhanskar.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "כפפות אגרוף"
+   }
   },
   {
    "date": "2026-12-28",
@@ -890,7 +1093,14 @@
    "summary": "הוא חי בקנדה וחלם על דואט עם מידד טסה. המאזינים אהבו את הקול שלו עוד לפני שידעו מי הוא.",
    "source": "JDN",
    "link": "https://www.jdn.co.il/music/2795974/",
-   "image": "art/0694ad4937.webp"
+   "image": "photos/739d5656a8.webp",
+   "credit": {
+    "by": "Kleon3",
+    "page": "https://commons.wikimedia.org/wiki/File:2019_Station_Maastricht,_interieur_(07).jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "פסנתר כנף"
+   }
   },
   {
    "date": "2026-12-28",
@@ -899,7 +1109,14 @@
    "summary": "אחרי משחק טוב מול ארסנל, הישראלי של קריסטל פאלאס מספר על ההתרגלות לליגה ועל המאמן תומאס פרנק.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880865",
-   "image": "art/e143b39873.webp"
+   "image": "photos/158c61ff9a.webp",
+   "credit": {
+    "by": "Sidney.Cortez",
+    "page": "https://commons.wikimedia.org/wiki/File:Anan_Khalaili_RUSG_2026.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ענאן חלאילי, 2026"
+   }
   },
   {
    "date": "2026-12-28",
@@ -989,7 +1206,14 @@
    "summary": "השם מזהיר שאין קשר למציאות, אבל השירים נשמעים אישיים. ביוסמיוסיק מנסים להבין מה מסתתר מאחוריו.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%a2%d7%95%d7%9e%d7%a8-%d7%90%d7%93%d7%9d-%d7%9b%d7%9c-%d7%a7%d7%a9%d7%a8-%d7%91%d7%99%d7%9f-%d7%94%d7%9e%d7%aa%d7%95%d7%90%d7%a8-%d7%91%d7%90%d7%9c%d7%91%d7%95%d7%9d-%d7%9c%d7%91%d7%99%d7%9f-%d7%94/",
-   "image": "art/922768aedd.webp"
+   "image": "photos/03d714c5aa.webp",
+   "credit": {
+    "by": "Shai Franco",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%A2%D7%95%D7%9E%D7%A8_%D7%90%D7%93%D7%9D_%D7%A6%D7%99%D7%9C%D7%95%D7%9D_%D7%A9%D7%99_%D7%A4%D7%A8%D7%A0%D7%A7%D7%95.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "עומר אדם, 2020"
+   }
   },
   {
    "date": "2026-12-28",
@@ -1016,7 +1240,14 @@
    "summary": "עדי אגאי מביא מילים חדות ובניה ברבי מביא מנגינה רכה. ב\"שורשים\" הם מראים שאפשר להיות שונים ועדיין ביחד.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%a2%d7%93%d7%99-%d7%90%d7%92%d7%90%d7%99-%d7%95%d7%91%d7%a0%d7%99%d7%94-%d7%91%d7%a8%d7%91%d7%99-%d7%a9%d7%95%d7%a8%d7%a9%d7%99%d7%9d/",
-   "image": "art/4ce0b9b2fd.webp"
+   "image": "photos/9181b68b9e.webp",
+   "credit": {
+    "by": "Elmschrat",
+    "page": "https://commons.wikimedia.org/wiki/File:03_Marlin_guitar_Body_Stratocaster_style_02.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "גיטרה חשמלית"
+   }
   },
   {
    "date": "2026-12-28",
@@ -1025,7 +1256,14 @@
    "summary": "נעה קפליושניק ואיתי שמחוביץ, בני 22, מחברים בין קלאסי לג'אז. הם מספרים איך הכול קשור לארוחה אחת עם המשפחה.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/music/article-1403157",
-   "image": "art/9473d5793c.webp"
+   "image": "photos/ef600e7b28.webp",
+   "credit": {
+    "by": "Jorge Royan",
+    "page": "https://commons.wikimedia.org/wiki/File:Cello_-_3214.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "צ'לו"
+   }
   },
   {
    "date": "2026-12-28",
@@ -1178,7 +1416,14 @@
    "summary": "\"שמות שלא שוכחים\" הוא שיר פופ לטיני לרחבה, על שתי נשים שבונות לעצמן את הדרך.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%92%d7%b3%d7%90%d7%9f-%d7%a1%d7%99%d7%a1%d7%98%d7%a8%d7%a1-%d7%a9%d7%9e%d7%95%d7%aa-%d7%a9%d7%9c%d7%90-%d7%a9%d7%95%d7%9b%d7%97%d7%99%d7%9d/",
-   "image": "art/a8ce708404.webp"
+   "image": "photos/03a2c90675.webp",
+   "credit": {
+    "by": "Kelly Sikkema kelsikkema",
+    "page": "https://commons.wikimedia.org/wiki/File:Blue_condenser_microphone_(Unsplash).jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "מיקרופון אולפן"
+   }
   },
   {
    "date": "2026-12-27",
@@ -1232,7 +1477,14 @@
    "summary": "גולובטי זכתה בשתי מדליות זהב בערב אחד בווינגייט, וציפרוב הוא לראשונה אלוף ישראל ב-100 מטר חזה.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/542836.html",
-   "image": "art/80842cf307.webp"
+   "image": "photos/c25a084808.webp",
+   "credit": {
+    "by": "Dr. Avishai Teicher",
+    "page": "https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_20597_Entrance_to_Wingate_Institute.JPG",
+    "lic": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5",
+    "what": "הכניסה למכון וינגייט"
+   }
   },
   {
    "date": "2026-12-26",
@@ -1340,7 +1592,14 @@
    "summary": "תומר שוסטר שחה 100 מטר גב ב-50.59 שניות, ויואב רומנו סיים 800 מטר חופשי ב-7:41.18 דקות.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/542763.html",
-   "image": "art/fe55962fa5.webp"
+   "image": "photos/d431bc1334.webp",
+   "credit": {
+    "by": "BAswim",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomer_Shuster_1.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "תומר שוסטר, 2026"
+   }
   },
   {
    "date": "2026-12-25",
@@ -1439,7 +1698,14 @@
    "summary": "21 שירים עם תזמורת, ומאחור ציורים שהוא צייר בעצמו. ערב שמראה כמה צדדים יש לו.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%93%d7%95%d7%93-%d7%93%d7%90%d7%95%d7%a8-%d7%9e%d7%a2%d7%91%d7%a8-%d7%9c%d7%a4%d7%9c%d7%90-%d7%94%d7%a7%d7%95%d7%9c%d7%99/",
-   "image": "art/3308679340.webp"
+   "image": "photos/b31b42c030.webp",
+   "credit": {
+    "by": "Amos Ben Gershom",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_SINGER_DAVID_DEOR_AT_THE_ISRAEL_PRIZE_CEREMONY.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "דוד ד'אור בטקס פרס ישראל"
+   }
   },
   {
    "date": "2026-12-25",
@@ -1466,7 +1732,14 @@
    "summary": "ארי וגבריאל פרייזר לקחו פיוט ששרים בשבת, והוסיפו לו קצב מזרחי וצליל של היום.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%90%d7%a8%d7%99-%d7%95%d7%92%d7%91%d7%a8%d7%99%d7%90%d7%9c-%d7%a4%d7%a8%d7%99%d7%99%d7%96%d7%a8-%d7%93%d7%a8%d7%95%d7%a8-%d7%99%d7%a7%d7%a8%d7%90/",
-   "image": "art/0ec47895e7.webp"
+   "image": "photos/c9c42b065e.webp",
+   "credit": {
+    "by": "Olaf.herfurth",
+    "page": "https://commons.wikimedia.org/wiki/File:Shabbat_Candles.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "נרות שבת"
+   }
   },
   {
    "date": "2026-12-25",
@@ -1628,7 +1901,14 @@
    "summary": "השיר \"תהיות\" מתחיל באהבה, וממשיך אל החיפוש אחרי משמעות.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%9c%d7%99%d7%90%d7%95%d7%a8-%d7%a7%d7%a7%d7%95%d7%9f-%d7%aa%d7%94%d7%99%d7%95%d7%aa/",
-   "image": "art/5960990fbd.webp"
+   "image": "photos/250eabcde9.webp",
+   "credit": {
+    "by": "IsabelleKoncar",
+    "page": "https://commons.wikimedia.org/wiki/File:A_piano.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "פסנתר"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1655,7 +1935,14 @@
    "summary": "יהונתן בן סימון שר ב\"לא צריך יותר מזה\" על קשר שמרגיש כמו בית, בלי דרמות.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%99%d7%94%d7%95%d7%a0%d7%aa%d7%9f-%d7%91%d7%9f-%d7%a1%d7%99%d7%9e%d7%95%d7%9f-%d7%9c%d7%90-%d7%a6%d7%a8%d7%99%d7%9a-%d7%99%d7%95%d7%aa%d7%a8-%d7%9e%d7%96%d7%94/",
-   "image": "art/ac150918ee.webp"
+   "image": "photos/5a7efe8af5.webp",
+   "credit": {
+    "by": "Shixart1985",
+    "page": "https://commons.wikimedia.org/wiki/File:Accoustic_guitar_and_an_old_typewriter_at_home_closeup.jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "גיטרה אקוסטית ומכונת כתיבה"
+   }
   },
   {
    "date": "2026-12-23",
@@ -1673,7 +1960,14 @@
    "summary": "נעה ורטהיים ורנה ורטהיים-קורן יצרו מחול חדש בעקבות פסוק מספר משלי. מתחילים בירושלים ב-14 בינואר וממשיכים ברחבי הארץ עד סוף מרץ.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/theater-art/article-1401694",
-   "image": "art/3319ed2a9d.webp"
+   "image": "photos/30e07dfac9.webp",
+   "credit": {
+    "by": "Douglas P. Perkins",
+    "page": "https://commons.wikimedia.org/wiki/File:Dance_Studio_First_mirror.jpg",
+    "lic": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "what": "סטודיו למחול"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1682,7 +1976,14 @@
    "summary": "השחיינית ניצחה באליפות ישראל בתוצאה של 16:26 דקות, ושיפרה את השיא הישראלי שכבר היה שלה.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/542492.html",
-   "image": "art/3af0a57993.webp"
+   "image": "photos/347b04d0b5.webp",
+   "credit": {
+    "by": "ClubRHA",
+    "page": "https://commons.wikimedia.org/wiki/File:06_-_Puesta_en_valor_Pileta_Temporada_2021_2022_02.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "בריכת שחייה"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1709,7 +2010,14 @@
    "summary": "קובי מירסקי הקליט מחרוזת בערב של ישיבת שערי דעת, שאוספת כסף לבניין קבוע בבית מאיר.",
    "source": "JDN",
    "link": "https://www.jdn.co.il/music/2792143/",
-   "image": "art/488a18be6c.webp"
+   "image": "photos/96055a87d2.webp",
+   "credit": {
+    "by": "Brian Jeffery Beggerly",
+    "page": "https://commons.wikimedia.org/wiki/File:A_Siddur.jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "סידור תפילה"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1790,7 +2098,14 @@
    "summary": "שושנה מיידנברג הייתה מורה ומנהלת מכינה במשך 45 שנה. היום היא עוזרת לתלמידים ארבעה ימים בשבוע, בתיכון ברמת גן שבו לומד הנכד שלה.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/hamekomon/ramatgan/article-1401335",
-   "image": "art/8cef801b79.webp"
+   "image": "photos/caf6855ddc.webp",
+   "credit": {
+    "by": "Giuseppe Basile 99",
+    "page": "https://commons.wikimedia.org/wiki/File:Lavagna_con_il_calcolo_di_un_limite_per_x_che_tende_a_0%2B_(2025).jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "תרגיל במתמטיקה על לוח"
+   }
   },
   {
    "date": "2026-12-22",
@@ -1844,7 +2159,14 @@
    "summary": "עשרות סרטים של אמן המתח יוקרנו לאורך השנה, מהמפורסמים ועד הנשכחים. באחת ההקרנות ינגנו מוזיקה חיה לצד סרט אילם.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/movies/article-1400991",
-   "image": "art/bf8c1a0a95.webp"
+   "image": "photos/a1282e3293.webp",
+   "credit": {
+    "by": "Photographer not credited",
+    "page": "https://commons.wikimedia.org/wiki/File:Alfred_Hitchcock_and_Dorothy_Lamour_at_the_Stork_Club_(cropped).jpg",
+    "lic": "נחלת הכלל",
+    "url": "",
+    "what": "אלפרד היצ'קוק והשחקנית דורותי למור, בסביבות 1950"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1889,7 +2211,14 @@
    "summary": "חיים בן שימול לא מבטיח תשובות ב\"מה נשאר לך\". הוא פשוט ממשיך ללכת, וזה מה שיפה בשיר.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%97%d7%99%d7%99%d7%9d-%d7%91%d7%9f-%d7%a9%d7%99%d7%9e%d7%95%d7%9c-%d7%9e%d7%94-%d7%a0%d7%a9%d7%90%d7%a8-%d7%9c%d7%9a/",
-   "image": "art/b9134bdae4.webp"
+   "image": "photos/ef72c5bc44.webp",
+   "credit": {
+    "by": "درفش کاویانی",
+    "page": "https://commons.wikimedia.org/wiki/File:Harmonica.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "מפוחית ותווים"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1907,7 +2236,14 @@
    "summary": "היא התפרסמה ב-2014, המשיכה כאמנית עצמאית וחזרה ללהיטים גדולים עם Nasty.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%98%d7%99%d7%a0%d7%90%d7%a9%d7%94-popstar-%d7%9b%d7%95%d7%9b%d7%91%d7%aa-%d7%a4%d7%95%d7%a4-%d7%a9%d7%9e%d7%a4%d7%a8%d7%a7%d7%aa-%d7%90%d7%aa-%d7%94%d7%9e%d7%99%d7%aa%d7%95%d7%a1-%d7%a9%d7%9c/",
-   "image": "art/e65052973c.webp"
+   "image": "photos/84fa308534.webp",
+   "credit": {
+    "by": "Ben Koorengevel benkoorengevel",
+    "page": "https://commons.wikimedia.org/wiki/File:Ben_Koorengevel_2017-03-17_(Unsplash).jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "מיקרופון באולפן"
+   }
   },
   {
    "date": "2026-12-21",
@@ -1961,7 +2297,14 @@
    "summary": "אביב גדרון מהפועל יקנעם היה הסיפור של המחזור. זבולון וגבעת חיים שמרו על המקומות הראשונים.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880130",
-   "image": "art/5c7dd89423.webp"
+   "image": "photos/7038df6447.webp",
+   "credit": {
+    "by": "Sean Fornelli",
+    "page": "https://commons.wikimedia.org/wiki/File:Water_polo_ball_on_water.jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "כדור כדורמים"
+   }
   },
   {
    "date": "2026-12-20",
@@ -1970,7 +2313,14 @@
    "summary": "השחיין בן ה-30 הוביל את השליחים של ארצות הברית ל-1:21.14 דקות ב-4 כפול 50 חופשי, מהר יותר מהשיא של 2018.",
    "source": "וואלה ספורט",
    "link": "https://sports.walla.co.il/item/3880056",
-   "image": "art/e7d0b58ba0.webp"
+   "image": "photos/5ca5110c57.webp",
+   "credit": {
+    "by": "JD Lasica",
+    "page": "https://commons.wikimedia.org/wiki/File:Caeleb_Dressel_after_winning_100_fly_(27900748837).jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "קיילב דרסל, 2018"
+   }
   },
   {
    "date": "2026-12-20",
@@ -2015,7 +2365,14 @@
    "summary": "קצת קלאסי, קצת ג'אז והרבה הפתעות בצלילים. מכתב אהבה לשירים שלו.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%94%d7%a9%d7%99%d7%a8%d7%99%d7%9d-%d7%a9%d7%9c-%d7%99%d7%95%d7%a0%d7%99-%d7%a8%d7%9b%d7%98%d7%a8-%d7%91%d7%9b%d7%95%d7%9c-%d7%a4%d7%a2%d7%9d-%d7%a9%d7%90%d7%a0%d7%99-%d7%9e%d7%a0%d7%92%d7%9f/",
-   "image": "art/0ad2334fbd.webp"
+   "image": "photos/c61256e2dc.webp",
+   "credit": {
+    "by": "Laliv g",
+    "page": "https://commons.wikimedia.org/wiki/File:%D7%99%D7%95%D7%A0%D7%99_%D7%A8%D7%9B%D7%98%D7%A8.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "יוני רכטר בהופעה, 2018"
+   }
   },
   {
    "date": "2026-12-20",
@@ -2060,7 +2417,14 @@
    "summary": "עמית נמצאת במסע הופעות בארצות הברית, וחושבת שם על חברות, על הורות ועל חלומות שוויתרו עליהם.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/culture/literature/article-1399772",
-   "image": "art/11d288f6ef.webp"
+   "image": "photos/b14a265b7d.webp",
+   "credit": {
+    "by": "Anastasia Zhenina disguise_truth",
+    "page": "https://commons.wikimedia.org/wiki/File:Anastasia_Zhenina_2016-02-16_(Unsplash).jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "ספר פתוח"
+   }
   },
   {
    "date": "2026-12-19",
@@ -2087,7 +2451,14 @@
    "summary": "הצמד משדות ים הגיע מהמקום השני בשנה שעברה אל הזהב, אחרי היפוך ביום האחרון. נעמה פלטניק הוסיפה כסף בגלישת רוח.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/ryzw00jqzqe",
-   "image": "art/54229204dd.webp"
+   "image": "photos/8778685aca.webp",
+   "credit": {
+    "by": "Johann-Nikolaus Andreae",
+    "page": "https://commons.wikimedia.org/wiki/File:420er_003.jpg",
+    "lic": "CC BY-SA 2.0",
+    "url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "what": "סירות מפרש מדגם 420"
+   }
   },
   {
    "date": "2026-12-18",
@@ -2105,7 +2476,14 @@
    "summary": "ב\"להיות איתה\" לא תמיד ברור אם האהבה נגמרה, אבל הקצב בהחלט מרים.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%93%d7%95%d7%93%d7%95-%d7%90%d7%94%d7%a8%d7%95%d7%9f-%d7%9c%d7%94%d7%99%d7%95%d7%aa-%d7%90%d7%99%d7%aa%d7%94/",
-   "image": "art/d5b7634c5f.webp"
+   "image": "photos/fd8b218dfd.webp",
+   "credit": {
+    "by": "ארן חן צלמים",
+    "page": "https://commons.wikimedia.org/wiki/File:Dudu_Aharon_2015.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "דודו אהרון, 2015"
+   }
   },
   {
    "date": "2026-12-18",
@@ -2114,7 +2492,14 @@
    "summary": "רוברטה גמבריני מאיטליה לא רק שרה ג'אז. היא משתמשת בקול שלה כמו נגנית בלהקה.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%a8%d7%95%d7%91%d7%a8%d7%98%d7%94-%d7%92%d7%9e%d7%91%d7%a8%d7%99%d7%a0%d7%99-%d7%9b%d7%a9%d7%94%d7%a7%d7%95%d7%9c-%d7%94%d7%90%d7%a0%d7%95%d7%a9%d7%99-%d7%94%d7%95%d7%90-%d7%9b%d7%9c%d7%99-%d7%92/",
-   "image": "art/9ce9ffad99.webp"
+   "image": "photos/7045352d37.webp",
+   "credit": {
+    "by": "Ed Newman",
+    "page": "https://commons.wikimedia.org/wiki/File:Roberta_Gambarini.jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "רוברטה גמבריני, 2008"
+   }
   },
   {
    "date": "2026-12-18",
@@ -2132,7 +2517,14 @@
    "summary": "באלבום מ\"מופע ההינדיקים\" הקהל הוא כמעט הזמר הראשי. ביוסמיוסיק שואלים אם זה תמיד טוב לשירים.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%97%d7%a0%d7%9f-%d7%91%d7%9f-%d7%90%d7%a8%d7%99-%d7%9e%d7%95%d7%a4%d7%a2-%d7%94%d7%94%d7%99%d7%a0%d7%93%d7%99%d7%a7%d7%99%d7%9d-%d7%9b%d7%a9%d7%94%d7%a7%d7%94%d7%9c-%d7%9e%d7%a9%d7%aa%d7%9c%d7%98/",
-   "image": "art/72778d0c73.webp"
+   "image": "photos/9794dea4df.webp",
+   "credit": {
+    "by": "אור חורי (Or Hory)",
+    "page": "https://commons.wikimedia.org/wiki/File:Hanan_Ben_Ari.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "חנן בן ארי"
+   }
   },
   {
    "date": "2026-12-17",
@@ -2150,7 +2542,14 @@
    "summary": "הוא גדל ב\"לב טהור\", הצליח לצאת משם עם בנו ובנה חיים בישראל. בסוף החודש ייפגש עם הקהל בפתח תקווה.",
    "source": "מעריב",
    "link": "https://www.maariv.co.il/hamekomon/petah-tikva/article-1399839",
-   "image": "art/36aca368d1.webp"
+   "image": "photos/04947a16d3.webp",
+   "credit": {
+    "by": "דוידי ורדי",
+    "page": "https://commons.wikimedia.org/wiki/File:95924_blossoming_in_petah_tikva_PikiWiki_Israel.jpg",
+    "lic": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5",
+    "what": "פתח תקווה מלמעלה"
+   }
   },
   {
    "date": "2026-12-16",
@@ -2195,7 +2594,14 @@
    "summary": "בלדה דרמטית על הצורך באהבה שמקבלת אותך גם עם החולשות.",
    "source": "יוסמיוסיק",
    "link": "https://yosmusic.com/%d7%a2%d7%93%d7%9f-%d7%91%d7%9f-%d7%96%d7%a7%d7%9f-%d7%9e%d7%99%d7%a9%d7%94%d7%95-%d7%a9%d7%99%d7%a8%d7%90%d7%94-%d7%90%d7%95%d7%aa%d7%99-%d7%91%d7%90%d7%9e%d7%aa/",
-   "image": "art/80ca2b46b4.webp"
+   "image": "photos/f4fec8825b.webp",
+   "credit": {
+    "by": "Daniel Elster (דניאל אלסטר)",
+    "page": "https://commons.wikimedia.org/wiki/File:Eden_Ben_Zaken_3.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "עדן בן זקן, 2024"
+   }
   },
   {
    "date": "2026-12-16",
@@ -2285,7 +2691,14 @@
    "summary": "מדליית הארד בבייג'ינג נתנה לה חשק לעוד. היא מספרת איך התקדמה, ולמה המאמנת בקולג' לא רצתה שתיסע.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/syiqhxex7g",
-   "image": "art/6b3d1b3696.webp"
+   "image": "photos/4eb6266d48.webp",
+   "credit": {
+    "by": "AnastasiaGorbenko",
+    "page": "https://commons.wikimedia.org/wiki/File:Anastasia_Gorbenko.webp",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אנסטסיה גורבנקו, 2021"
+   }
   },
   {
    "date": "2026-12-07",
@@ -2312,7 +2725,14 @@
    "summary": "הנבחרת קבעה 3:28.91 דקות ב-4 כפול 100 מעורב, שיא ישראלי, וסיימה במקום ה-13 באליפות העולם.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/h1abfyzx7g",
-   "image": "art/3d3f2a1103.webp"
+   "image": "photos/9cf542f431.webp",
+   "credit": {
+    "by": "Diegodlh",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubos_de_partida_en_la_pileta_del_Parque_Ol%C3%ADmpico_de_la_Juventud.jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "עמדות זינוק בבריכה"
+   }
   },
   {
    "date": "2026-12-05",
@@ -2330,7 +2750,14 @@
    "summary": "ב-100 מטר מעורב בבייג'ינג היא השתפרה משלב לשלב, וסיימה עם 57.12 שניות ומדליה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/ryrzcyyl7g",
-   "image": "art/dc7498cdfc.webp"
+   "image": "photos/4eb6266d48.webp",
+   "credit": {
+    "by": "AnastasiaGorbenko",
+    "page": "https://commons.wikimedia.org/wiki/File:Anastasia_Gorbenko.webp",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אנסטסיה גורבנקו, 2021"
+   }
   },
   {
    "date": "2026-12-04",
@@ -2339,7 +2766,14 @@
    "summary": "הוא שחה 200 מטר חופשי מהר יותר מכל ישראלי לפניו, ועזר גם לשליחים לקבוע שיא. הנבחרת סיימה עשירית בעולם.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/bkemw1gx7x",
-   "image": "art/f38ac8ae84.webp"
+   "image": "photos/9cf542f431.webp",
+   "credit": {
+    "by": "Diegodlh",
+    "page": "https://commons.wikimedia.org/wiki/File:Cubos_de_partida_en_la_pileta_del_Parque_Ol%C3%ADmpico_de_la_Juventud.jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "עמדות זינוק בבריכה"
+   }
   },
   {
    "date": "2026-12-04",
@@ -2348,7 +2782,14 @@
    "summary": "ישראל חזרה מקזחסטן עם שתי אליפויות עולם. נבחרת הגברים הצעירה ניצחה בגמר את ברזיל, והנשים את טורקיה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/s1kpzlglmg",
-   "image": "art/de2818be7a.webp"
+   "image": "photos/405ffd2f66.webp",
+   "credit": {
+    "by": "Misho1",
+    "page": "https://commons.wikimedia.org/wiki/File:Goalball-Misho1.jpg",
+    "lic": "נחלת הכלל",
+    "url": "",
+    "what": "כדורשער"
+   }
   },
   {
    "date": "2026-12-03",
@@ -2357,7 +2798,14 @@
    "summary": "יואב רומנו שיפר ביותר משתי שניות את השיא הישראלי ב-400 מטר חופשי. אנסטסיה גורבנקו הייתה שנייה במוקדמות של 100 מטר מעורב.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/sydcltrj7g",
-   "image": "art/f732bdd182.webp"
+   "image": "photos/7f441d4d46.webp",
+   "credit": {
+    "by": "Shixart1985",
+    "page": "https://commons.wikimedia.org/wiki/File:A_vibrant_blue_swimming_pool_features_white_metal_ladders_against_a_clear_sky.jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "בריכת שחייה"
+   }
   },
   {
    "date": "2026-12-03",
@@ -2402,7 +2850,14 @@
    "summary": "הוא בן 45 והתמוטט ליד בית ספר ביפעת. כשבוע אחר כך הוא נפגש עם החובש דוד פרקש.",
    "source": "JDN",
    "link": "https://www.jdn.co.il/municipal/2774645/",
-   "image": "art/2caf3f7606.webp"
+   "image": "photos/3387b536e9.webp",
+   "credit": {
+    "by": "Rakoon",
+    "page": "https://commons.wikimedia.org/wiki/File:Bus-israel-november-2015.jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "אוטובוס בישראל, 2015"
+   }
   },
   {
    "date": "2026-11-29",
@@ -2420,7 +2875,14 @@
    "summary": "שבוע אחרי הכסף באליפות העולם, הוא ניצח גם בתחרות הסיום של סבב הגרנד פרי באסטנה. אסף יסעור הגיע לחצי הגמר.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hk11kvzvjxx",
-   "image": "art/929b68a9ad.webp"
+   "image": "photos/9444d33ed1.webp",
+   "credit": {
+    "by": "Mokkie",
+    "page": "https://commons.wikimedia.org/wiki/File:Taekwondo_black_belt.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "חגורת טאקוונדו"
+   }
   },
   {
    "date": "2026-11-26",
@@ -2492,7 +2954,14 @@
    "summary": "הג'ודאי הצעיר, במשקל עד 66 ק\"ג, הגיע לגמר אליפות העולם עד גיל 21 והפסיד רק שם.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hysv3dnazg",
-   "image": "art/6852b4de98.webp"
+   "image": "photos/2728e4598e.webp",
+   "credit": {
+    "by": "Tomaskase1",
+    "page": "https://commons.wikimedia.org/wiki/File:Judo_p%C3%A1sek.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "חגורת ג'ודו"
+   }
   },
   {
    "date": "2026-11-18",
@@ -2537,7 +3006,14 @@
    "summary": "הטניסאי הפראלימפי ניצח בגמר צמוד בשלוש מערכות את אחמט קפלן מטורקיה, וזכה לראשונה בטורניר שסוגר את העונה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/b1ctzsd0fe",
-   "image": "art/71b2e9d670.webp"
+   "image": "photos/686c2964ba.webp",
+   "credit": {
+    "by": "Miscellaneous contributor",
+    "page": "https://commons.wikimedia.org/wiki/File:Closeup_of_a_tennis_ball_(2).jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "כדור טניס"
+   }
   },
   {
    "date": "2026-11-13",
@@ -2546,7 +3022,14 @@
    "summary": "הג'ודאית ניצחה בדרך עד הגמר של הגראנד פרי בקרואטיה, ושם נעצרה מול יריבה מברזיל.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/rj00bk1h0mg",
-   "image": "art/9f8277bd3a.webp"
+   "image": "photos/2728e4598e.webp",
+   "credit": {
+    "by": "Tomaskase1",
+    "page": "https://commons.wikimedia.org/wiki/File:Judo_p%C3%A1sek.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "חגורת ג'ודו"
+   }
   },
   {
    "date": "2026-11-11",
@@ -2555,7 +3038,14 @@
    "summary": "הם סיימו במקום השלישי בזוגות מעורבים בהתעמלות, והביאו לישראל מדליה שלישית באולימפיאדת הנוער.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/538648.html",
-   "image": "art/fd176831fa.webp"
+   "image": "photos/a511818dc6.webp",
+   "credit": {
+    "by": "Bauken77",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_neue_Ger%C3%A4tturnhalle_der_Mittelschule_Wolfurt_und_TS_Wolfurt.jpg",
+    "lic": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "what": "אולם התעמלות"
+   }
   },
   {
    "date": "2026-11-08",
@@ -2582,7 +3072,14 @@
    "summary": "הגולשת משדות ים הקדימה את אלופת העולם תמר שטיינברג, וזכתה לראשונה בתואר הבוגרות. שרון קנטור הייתה שלישית.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/h1lcy166gl",
-   "image": "art/5bfc1cb343.webp"
+   "image": "photos/0d56fd1472.webp",
+   "credit": {
+    "by": "Oyoyoy",
+    "page": "https://commons.wikimedia.org/wiki/File:Windsurfing_competition_Eilat_2012.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "תחרות גלישת רוח באילת, 2012"
+   }
   },
   {
    "date": "2026-11-05",
@@ -2627,7 +3124,14 @@
    "summary": "השחיינית הגיעה שלישית ב-200 מטר גב במשחקים האולימפיים לנוער. בג'ודו הגיע איתמר כהן למקום השביעי.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/537696.html",
-   "image": "art/b22c44a3f4.webp"
+   "image": "photos/347b04d0b5.webp",
+   "credit": {
+    "by": "ClubRHA",
+    "page": "https://commons.wikimedia.org/wiki/File:06_-_Puesta_en_valor_Pileta_Temporada_2021_2022_02.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "בריכת שחייה"
+   }
   },
   {
    "date": "2026-11-01",
@@ -2636,7 +3140,14 @@
    "summary": "הוא איבד רגל במלחמה, הכיר את הקשתות בזמן השיקום, וזכה בתחרות בקפריסין. דימה ביזבוז'ני הוסיף מדליית כסף.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hjgzd1spze",
-   "image": "art/f7000105e6.webp"
+   "image": "photos/5e32463797.webp",
+   "credit": {
+    "by": "No Swan So Fine",
+    "page": "https://commons.wikimedia.org/wiki/File:Archery_targets_on_Blackbirds_Moor,_for_the_2025_Box_Moor_Trust_Autumn_Festival,_Boxmoor,_Hemel_Hempstead,_September_2025.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "מטרות קשתות"
+   }
   },
   {
    "date": "2026-10-31",
@@ -2645,7 +3156,14 @@
    "summary": "הגולש ממכמורת ניצח בשיוט האחרון והמכריע ביוון, וזכה בתואר עד גיל 19.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hjx6cwxpml",
-   "image": "art/514438dae4.webp"
+   "image": "photos/47923fd009.webp",
+   "credit": {
+    "by": "David Shay",
+    "page": "https://commons.wikimedia.org/wiki/File:Windsurfing,_Herzliya.JPG",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "what": "גלישת רוח בהרצליה"
+   }
   },
   {
    "date": "2026-10-30",
@@ -2654,7 +3172,14 @@
    "summary": "הפתיחה של אליפות אירופה בג'ודו עד גיל 23, בנאפולי, הביאה לישראל שתי מדליות כבר ביום הראשון.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/sjiljbmpmx",
-   "image": "art/8d476d0a79.webp"
+   "image": "photos/f5e90e7859.webp",
+   "credit": {
+    "by": "Hoosic06 at German Wikipedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Dan_G%C3%BCrtel.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "what": "חגורת ג'ודו"
+   }
   },
   {
    "date": "2026-10-29",
@@ -2690,7 +3215,14 @@
    "summary": "אלכסנדרה דן ונמרוד קרביצקי זכו בארד בתחרות גביע העולם. ברש דורג במקום החמישי.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/537083.html",
-   "image": "art/1f44370758.webp"
+   "image": "photos/ca2c3cda12.webp",
+   "credit": {
+    "by": "Anna Taskaeva",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D1%87%D0%B0%D1%82%D0%BA%D0%B8_%D0%B4%D0%BB%D1%8F_%D1%82%D1%85%D1%8D%D0%BA%D0%B2%D0%BE%D0%BD%D0%B4%D0%BE_%E2%84%962.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "כפפות טאקוונדו"
+   }
   },
   {
    "date": "2026-10-24",
@@ -2699,7 +3231,14 @@
    "summary": "תרגיל הקרקע שלו ברוטרדם קיבל 14.466 והביא לו ארד. נועם ברקוביץ' סיים שביעי בעולם.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/rkgt2zt3zl",
-   "image": "art/0ee06f216d.webp"
+   "image": "photos/0c77d325d8.webp",
+   "credit": {
+    "by": "Aristoi",
+    "page": "https://commons.wikimedia.org/wiki/File:Internationaux_de_France_2018_-_DOLGOPYAT_Artem.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ארטיום דולגופיאט בתחרות בצרפת, 2018"
+   }
   },
   {
    "date": "2026-10-24",
@@ -2735,7 +3274,14 @@
    "summary": "אחרי שכרם הצעירה זכתה בכסף עולמי, השתיים מדברות על אימונים יחד, על ארוחות שבת ועל החלום האולימפי.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/yokra14924155",
-   "image": "art/3466d8b56e.webp"
+   "image": "photos/5c036cef67.webp",
+   "credit": {
+    "by": "MaskedSinger",
+    "page": "https://commons.wikimedia.org/wiki/File:Gefen_Primo.png",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "גפן פרימו"
+   }
   },
   {
    "date": "2026-10-20",
@@ -2753,7 +3299,14 @@
    "summary": "דולגופיאט עלה מהמקום השלישי וברקוביץ' מהשביעי, בשנתו הראשונה בבוגרים. זו הפעם הראשונה ששניים מאיתנו מתחרים יחד בגמר הקרקע.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/h1dotvgnfg",
-   "image": "art/bae36930bc.webp"
+   "image": "photos/deb26fb015.webp",
+   "credit": {
+    "by": "Mark Neyman",
+    "page": "https://commons.wikimedia.org/wiki/File:Artyom_Dolgopyat_(ISR)_2021.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ארטיום דולגופיאט, 2021"
+   }
   },
   {
    "date": "2026-10-11",
@@ -2762,7 +3315,14 @@
    "summary": "אחרי המדליה באליפות העולם היא מספרת על הדמעות, על הזהב שהיה קרוב ועל כך שהשיא שלה עוד לפניה.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/535644.html",
-   "image": "art/5201d57b55.webp"
+   "image": "photos/c44f4b74a2.webp",
+   "credit": {
+    "by": "Maayan Toaf",
+    "page": "https://commons.wikimedia.org/wiki/File:Raz_Hershko_with_Isaac_Herzog_and_Michal_Herzog_in_Beit_HaNassi.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "רז הרשקו (במרכז) בבית הנשיא, 2024"
+   }
   },
   {
    "date": "2026-10-10",
@@ -2771,7 +3331,14 @@
    "summary": "הג'ודאית, במשקל מעל 78 ק\"ג, זכתה בארד בבאקו. בדרך היא ניצחה את סוזה, האלופה האולימפית.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/535569.html",
-   "image": "art/33aa4d8449.webp"
+   "image": "photos/42585066aa.webp",
+   "credit": {
+    "by": "Daieuxetdailleurs",
+    "page": "https://commons.wikimedia.org/wiki/File:Judo_-_%C3%89preuve_mixte_par_%C3%A9quipe_-_Phase_%C3%A9liminatoire_Mongolie_vs_Isra%C3%ABl_-_Jeux_Olympiques_2024_-_Paris_Arena_Sud_(FR75)_-_2024-08-03_-_22.jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "רז הרשקו, בכחול, במשחקים האולימפיים בפריז, 2024"
+   }
   },
   {
    "date": "2026-10-10",
@@ -2807,7 +3374,14 @@
    "summary": "אסף יסעור זכה בזהב ועדנאן מילאד בכסף בגרנד פרי בטאקוונדו פראלימפי. עד היום זה עוד לא קרה לישראל.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hkyfldhifl",
-   "image": "art/97b2945742.webp"
+   "image": "photos/f2a6931b6f.webp",
+   "credit": {
+    "by": "לילך וייס-רוזנברג, הוועד הפראלימפי",
+    "page": "https://commons.wikimedia.org/wiki/File:Asaf_Yasur_-_Paris_2024_gold_medal.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אסף יסעור אחרי הזהב הפראלימפי בפריז, 2024"
+   }
   },
   {
    "date": "2026-09-28",
@@ -2825,7 +3399,14 @@
    "summary": "המתעמל קיבל 14.500 על תרגיל הקרקע בגמר גביע האתגר, וסיים ראשון.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/rydejfu9zx",
-   "image": "art/a69156b7ae.webp"
+   "image": "photos/eef0dd12f7.webp",
+   "credit": {
+    "by": "Mark Neyman",
+    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dolgopyat_Honored_at_Beit_HaNassi,_in_Jerusalem_(5136)_(cropped).jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ארטיום דולגופיאט אחרי הזהב האולימפי, 2021"
+   }
   },
   {
    "date": "2026-09-26",
@@ -2879,7 +3460,14 @@
    "summary": "נבחרת השחייה של האוניברסיטה האמריקאית בחרה בה להוביל, לקראת עונה עמוסה ומאתגרת.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/bjxrilntzx",
-   "image": "art/ded6382b36.webp"
+   "image": "photos/4eb6266d48.webp",
+   "credit": {
+    "by": "AnastasiaGorbenko",
+    "page": "https://commons.wikimedia.org/wiki/File:Anastasia_Gorbenko.webp",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "אנסטסיה גורבנקו, 2021"
+   }
   },
   {
    "date": "2026-09-17",
@@ -2915,7 +3503,14 @@
    "summary": "תמר שטיינברג אלופת העולם בגלישת רוח ושרון קנטור מיד אחריה. דניאלה פלג סיימה רביעית באותה אליפות באנגליה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/skch6cztzg",
-   "image": "art/9061ebda97.webp"
+   "image": "photos/4802838249.webp",
+   "credit": {
+    "by": "David Shay",
+    "page": "https://commons.wikimedia.org/wiki/File:Windsurfing,_Herzliya.JPG",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "what": "גלישת רוח בהרצליה"
+   }
   },
   {
    "date": "2026-09-12",
@@ -2924,7 +3519,14 @@
    "summary": "באליפות העולם בסקי מים לקח ים לב כסף ומושיקו צדקה ארד. אליאב שמר הוסיף ארד בגילי הנוער.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/r1tw7mmtze",
-   "image": "art/6766f82f4a.webp"
+   "image": "photos/37f860537e.webp",
+   "credit": {
+    "by": "Eliedion",
+    "page": "https://commons.wikimedia.org/wiki/File:BellewaerdeSkinautique.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "סירת סקי מים"
+   }
   },
   {
    "date": "2026-09-11",
@@ -2960,7 +3562,14 @@
    "summary": "הוא התחיל טאקוונדו פראלימפי רק ב-2026, וכבר הגיע לגמר בשווייץ. חברו לנבחרת עדנאן ג'רושי חזר עם ארד.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/bk6sgkiofg",
-   "image": "art/20daf5cd7b.webp"
+   "image": "photos/c51d459881.webp",
+   "credit": {
+    "by": "Anna Taskaeva",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D1%87%D0%B0%D1%82%D0%BA%D0%B8_%D0%B4%D0%BB%D1%8F_%D1%82%D1%85%D1%8D%D0%BA%D0%B2%D0%BE%D0%BD%D0%B4%D0%BE_%E2%84%961.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "כפפות טאקוונדו"
+   }
   },
   {
    "date": "2026-09-04",
@@ -2969,7 +3578,14 @@
    "summary": "הארד מדרום קוריאה מקרב את לוחם הטאקוונדו הפראלימפי אל לוס אנג'לס 2028.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hjughsdome",
-   "image": "art/32c0df82af.webp"
+   "image": "photos/9444d33ed1.webp",
+   "credit": {
+    "by": "Mokkie",
+    "page": "https://commons.wikimedia.org/wiki/File:Taekwondo_black_belt.jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "חגורת טאקוונדו"
+   }
   },
   {
    "date": "2026-09-01",
@@ -2996,7 +3612,14 @@
    "summary": "ג'יי. ג'יי הראל נולד באוסטרליה וגדל בארצות הברית. בגיל 13 כבר עבר 1.96 מטר, והוא חולם להגיע ל-2.40 ולשמוע את ההמנון.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/sypibzrvgl",
-   "image": "art/33f08b6f24.webp"
+   "image": "photos/786c6b7075.webp",
+   "credit": {
+    "by": "Santeri Viinamäki",
+    "page": "https://commons.wikimedia.org/wiki/File:High_jump_bar.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "רף קפיצה לגובה"
+   }
   },
   {
    "date": "2026-08-27",
@@ -3005,7 +3628,14 @@
    "summary": "החותרים, שזכו במדליה גם בפריז, סיימו 2,000 מטר ב-8:14.46 דקות והגיעו שלישיים.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/r1x65lrpfx",
-   "image": "art/ada111f100.webp"
+   "image": "photos/a76070b7fa.webp",
+   "credit": {
+    "by": "John Phelan",
+    "page": "https://commons.wikimedia.org/wiki/File:Rowing_shells,_Roswell_GA.jpg",
+    "lic": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0",
+    "what": "סירות חתירה"
+   }
   },
   {
    "date": "2026-08-26",
@@ -3014,7 +3644,14 @@
    "summary": "שהין ומילפלדר בגמר, טליה אילת ומושקא כהן בחצי הגמר בקיאקים, ודניאל קיבל סוף סוף את הארד מאליפות אירופה.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/531701.html",
-   "image": "art/27fb94a28b.webp"
+   "image": "photos/83cb2bc21e.webp",
+   "credit": {
+    "by": "Alex3917 at English Wikipedia",
+    "page": "https://commons.wikimedia.org/wiki/File:Israeli_boathouse.jpg",
+    "lic": "נחלת הכלל",
+    "url": "",
+    "what": "סירות חתירה במועדון בישראל"
+   }
   },
   {
    "date": "2026-08-22",
@@ -3032,7 +3669,14 @@
    "summary": "אחרי האליפות האירופית השלישית שלו הוא מדבר על יריבים צעירים, ועל הכוח להישאר בין הטובים.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/rywscx8pmx",
-   "image": "art/ff9b28a1f0.webp"
+   "image": "photos/eef0dd12f7.webp",
+   "credit": {
+    "by": "Mark Neyman",
+    "page": "https://commons.wikimedia.org/wiki/File:Artem_Dolgopyat_Honored_at_Beit_HaNassi,_in_Jerusalem_(5136)_(cropped).jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ארטיום דולגופיאט אחרי הזהב האולימפי, 2021"
+   }
   },
   {
    "date": "2026-08-21",
@@ -3041,7 +3685,14 @@
    "summary": "אחרי 2020 ו-2022, גם השנה. בזאגרב הוא קיבל 14.466 על תרגיל הקרקע וסיים ראשון.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/rkxn2eldzg",
-   "image": "art/034afc1e49.webp"
+   "image": "photos/0c77d325d8.webp",
+   "credit": {
+    "by": "Aristoi",
+    "page": "https://commons.wikimedia.org/wiki/File:Internationaux_de_France_2018_-_DOLGOPYAT_Artem.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "ארטיום דולגופיאט בתחרות בצרפת, 2018"
+   }
   },
   {
    "date": "2026-08-21",
@@ -3095,7 +3746,14 @@
    "summary": "זה ההישג הכי טוב שלו עד היום. באותו ערב כמעט נשבר ב-800 מטר לנשים שיא שמחזיק מאז 1982.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hjvylv6lfl",
-   "image": "art/c70af02d71.webp"
+   "image": "photos/eec886558f.webp",
+   "credit": {
+    "by": "Bearas",
+    "page": "https://commons.wikimedia.org/wiki/File:20260811_102447_2026_European_Athletics_Championships.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "יונתן קפיטולניק באליפות אירופה, 2026"
+   }
   },
   {
    "date": "2026-08-15",
@@ -3104,7 +3762,14 @@
    "summary": "שוסטר שיפר את השיא הישראלי ב-100 מטר גב באליפות אירופה. גם גורבנקו, בן שטרית, גליבינסקי וחרותי המשיכו הלאה.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hjv7t6pize",
-   "image": "art/6ba51feab6.webp"
+   "image": "photos/5641ec7e6a.webp",
+   "credit": {
+    "by": "BAswim",
+    "page": "https://commons.wikimedia.org/wiki/File:Tomer_Shuster_4.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "תומר שוסטר (במרכז), 2025"
+   }
   },
   {
    "date": "2026-08-15",
@@ -3158,7 +3823,14 @@
    "summary": "הוא סיים רביעי, ועלה לפודיום אחרי שמתחרה אחר נפסל. יום לפני כן זכו גם מילפלדר ושהין.",
    "source": "ynet ספורט",
    "link": "https://www.ynet.co.il/sport/article/hyq6vqargx",
-   "image": "art/69b68d0c66.webp"
+   "image": "photos/ba96b17ef4.webp",
+   "credit": {
+    "by": "GSRAegir",
+    "page": "https://commons.wikimedia.org/wiki/File:BotenAegir.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "סירות חתירה"
+   }
   },
   {
    "date": "2026-08-01",
@@ -3239,7 +3911,14 @@
    "summary": "השחיינים, בני 19 ו-18, התחרו בפולין באליפות לספורטאים על הרצף האוטיסטי. המאמן אומר שהבריכה היא כל עולמם.",
    "source": "ספורט1",
    "link": "https://sport1.maariv.co.il/other-industries/article/1892390/",
-   "image": "art/9de2ad3beb.webp"
+   "image": "photos/7f441d4d46.webp",
+   "credit": {
+    "by": "Shixart1985",
+    "page": "https://commons.wikimedia.org/wiki/File:A_vibrant_blue_swimming_pool_features_white_metal_ladders_against_a_clear_sky.jpg",
+    "lic": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0",
+    "what": "בריכת שחייה"
+   }
   },
   {
    "date": "2026-07-05",
@@ -3302,7 +3981,14 @@
    "summary": "הג'ודאית זכתה באליפות אירופה, ומספרת על השמחה שבהנפת הדגל ובשירת ההמנון.",
    "source": "ספורט1",
    "link": "https://sport1.maariv.co.il/other-industries/article/1830124/",
-   "image": "art/60c066b075.webp"
+   "image": "photos/ebcbd66231.webp",
+   "credit": {
+    "by": "Maayan Toaf",
+    "page": "https://commons.wikimedia.org/wiki/File:Raz_Hershko_with_Isaac_Herzog_and_Michal_Herzog_in_Beit_HaNassi_(cropped).jpg",
+    "lic": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "what": "רז הרשקו עם המדליה האולימפית, 2024"
+   }
   },
   {
    "date": "2026-03-14",
@@ -3311,7 +3997,14 @@
    "summary": "עידו ברש ניצח בגמר אליפות אירופה עד גיל 21, ואלביס לולקו זכה בארד. התחרות נערכה ביוון.",
    "source": "ספורט1",
    "link": "https://sport1.maariv.co.il/other-industries/article/1802728/",
-   "image": "art/ef75f110c5.webp"
+   "image": "photos/c24e72ec1f.webp",
+   "credit": {
+    "by": "Buddy23Lee",
+    "page": "https://commons.wikimedia.org/wiki/File:BJJStripeBelt.jpg",
+    "lic": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0",
+    "what": "חגורת ג'יו ג'יטסו"
+   }
   },
   {
    "date": "2026-02-20",
@@ -3320,7 +4013,14 @@
    "summary": "באליפות אירופה גברו מיכאלה משה ורועי דרור על הזוג הצרפתי בגמר המעורב.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/515353.html",
-   "image": "art/5b317b3b7b.webp"
+   "image": "photos/8ded00b2b1.webp",
+   "credit": {
+    "by": "MaskedSinger",
+    "page": "https://commons.wikimedia.org/wiki/File:Roy_Dror_and_Mikaella_Moshe.png",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "רועי דרור ומיכאלה משה, 2024"
+   }
   },
   {
    "date": "2026-02-13",
@@ -3329,7 +4029,14 @@
    "summary": "האצנים ממכבי תל אביב מחזיקים בשיאי ישראל בריצת משוכות, ומספרים איך האתלטיקה ממלאת להם את היום.",
    "source": "ONE",
    "link": "https://www.one.co.il/Article/514724.html",
-   "image": "art/5bf0a7ced6.webp"
+   "image": "photos/a7c7994815.webp",
+   "credit": {
+    "by": "Santeri Viinamäki",
+    "page": "https://commons.wikimedia.org/wiki/File:Hurdle_on_athletic_track.jpg",
+    "lic": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "what": "משוכה על מסלול הריצה"
+   }
   }
  ]
 }
