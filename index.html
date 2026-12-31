@@ -596,7 +596,7 @@ function read(n){
   const go = el("a", "go", ours ? "לכתבה המלאה" : /^[A-Za-z]/.test(n.source) ? "לכתבה ב-" : "לכתבה ב", ours ? "" : el("bdi", "", n.source));
   go.href = n.link; go.target = "_blank"; go.rel = "noopener";
   txt.append(el("span", "cat", n.category), el("h2", "", n.title), meta(n),
-    el("p", "full", n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
+    el("p", "full", n.long || n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
   const rel = news.filter(x => x !== n && x.category === n.category).slice(0, 3);
   if (rel.length) txt.append(el("h3", "rel", "עוד ב" + n.category), el("div", "rels", ...rel.map(x => card(x))));
   const x = btn("×", () => box.close(), "close");
@@ -688,7 +688,7 @@ function render(){
   else {
     const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
       (!state.cat || n.category === state.cat) && (!state.day || n.date === state.day) &&
-      (!state.q || (n.title + " " + n.summary + " " + n.source).includes(state.q)));
+      (!state.q || (n.title + " " + n.summary + " " + (n.long || "") + " " + n.source).includes(state.q)));
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && fullDate(state.day)].filter(Boolean).join(" · ");
     // בעלי חיים וגיבורים בינינו: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
