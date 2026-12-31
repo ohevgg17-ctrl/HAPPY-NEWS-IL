@@ -77,7 +77,7 @@
 .cover .hero img{height:300px}.cover .hero .words{margin-top:-50px;padding:26px 22px}
 .st.split .hero{grid-template-columns:1fr}.split .hero .words{grid-row:2;padding:30px 20px 34px}.split .hero figure{grid-column:1;grid-row:1}.split .hero img{min-height:0;height:270px}
 .poster .hero{padding-top:28px;margin-bottom:84px}.poster .hero .words{grid-template-columns:1fr}
-.night .hero img{height:560px}.night .hero .words{padding-bottom:26px}
+.night .hero img{height:330px}.night .hero figure::after{background:linear-gradient(transparent 45%,#0a1420)}.night .hero .words{grid-row:2;padding:0 0 30px;margin-top:-56px}.poster .hero img{height:auto;aspect-ratio:4/3}
 .split .row.duo,.poster .row.duo{grid-template-columns:minmax(0,1fr)}
 .st .duo>h2,.st .duo>div,.st .duo>figure{grid-column:1;grid-row:auto}
 .st section.row{margin-top:48px}.facts dl{gap:20px 40px}
