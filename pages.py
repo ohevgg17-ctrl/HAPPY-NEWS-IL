@@ -80,7 +80,29 @@ for file, (cat, title, about) in PAGES.items():
         assert n == 1, (file, pattern)
     Path(f"{file}.html").write_text(page, "utf-8")
 
-urls = [SITE] + [f"{SITE}{f}.html" for f in [*PAGES, *ARTICLES, "info"]]
+# עמוד הקרדיטים לצילומים: כל צילום עם credit ב-news.json
+import json, html
+esc = html.escape
+rows = []
+for n in json.loads(Path("news.json").read_text("utf-8"))["items"]:
+    c = n.get("credit")
+    if c and not n.get("hidden"):
+        lic = f'<a href="{esc(c["url"])}" target="_blank" rel="noopener license"><bdi>{esc(c["lic"])}</bdi></a>' if c.get("url") else f'<bdi>{esc(c["lic"])}</bdi>'
+        rows.append(f'<li><img src="{esc(n["image"])}" alt="" width="120" height="75" loading="lazy"><div><b>{esc(n["title"])}</b>'
+                    f'<span>{esc(c["what"])}. צילום: <bdi>{esc(c["by"])}</bdi>, <a href="{esc(c["page"])}" target="_blank" rel="noopener">ויקישיתוף</a>, {lic}</span></div></li>')
+info = Path("info.html").read_text("utf-8")
+head, foot = info[:info.index("<body>")], '<p><a href="info.html">אודות ויצירת קשר</a></p>\n<script src="stats.js"></script>\n<script>stat("/קרדיטים לצילומים", "קרדיטים לצילומים");</script>\n</body>\n</html>\n'
+head = re.sub(r"<title>.*?</title>", "<title>קרדיטים לצילומים | חדשות טובTO</title>", head)
+head = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>הצלמים, המקור והרישיון של הצילומים באתר חדשות טובTO.", head)
+head = head.replace("info.html", "photo-credits.html").replace("</style>", "li{display:flex;gap:14px}li img{flex:none;width:120px;height:75px;object-fit:cover;border-radius:4px}\n</style>")
+Path("photo-credits.html").write_text(head + f"""<body>
+<a href="./">חזרה לאתר</a>
+<h1>קרדיטים לצילומים</h1>
+<p>הצילומים בעמוד הזה פורסמו בוויקישיתוף ברישיון שמאפשר להשתמש בהם. תודה לכל הצלמים. חתכנו והקטנו את התמונות כדי להתאים אותן לאתר, והן זמינות באותו רישיון של הצילום המקורי. הצלמים והמצולמים אינם קשורים לאתר.</p>
+<ul>
+""" + "\n".join(rows) + "\n</ul>\n" + foot, "utf-8")
+
+urls = [SITE] + [f"{SITE}{f}.html" for f in [*PAGES, *ARTICLES, "info", "photo-credits"]]
 Path("sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", "utf-8")
 Path("robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", "utf-8")
