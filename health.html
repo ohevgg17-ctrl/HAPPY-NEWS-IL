@@ -139,6 +139,7 @@ dialog[open]{animation:up .3s ease-out}
 .read{padding:22px 32px 32px}
 .read h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin-top:4px}
 .read .full{font-size:1.2rem;line-height:1.7;max-width:65ch;margin:16px 0 22px}
+.made{margin:0;padding:6px 16px;font-size:.85rem;line-height:1.5;color:#4a5a68}
 .read .more-at{font-weight:600;max-width:65ch;margin:0 0 12px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts a,.acts button{padding:11px 20px;border-radius:6px;font-weight:700;border:2px solid var(--navy);background:#fff;color:var(--navy)}
@@ -441,7 +442,7 @@ nav a{padding-block:8px}
 <footer><div class="wrap">
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
-    <p>אנחנו מספרים במילים שלנו על סיפורים טובים שפורסמו באתרי חדשות, ומפנים לכתבה המלאה באתר שפרסם אותה. האיורים מקוריים.</p></div>
+    <p>אנחנו מספרים במילים שלנו על סיפורים טובים שפורסמו באתרי חדשות, ומפנים לכתבה המלאה באתר שפרסם אותה. רוב התמונות הן להמחשה ונוצרו בבינה מלאכותית.</p></div>
   <div><h2>מדורים</h2><ul class="two"><li><a href="heroes.html" data-go="גיבורים בינינו">גיבורים בינינו</a></li><li><a href="community.html" data-go="קהילה">קהילה</a></li><li><a href="music.html" data-go="מוזיקה">מוזיקה</a></li><li><a href="culture.html" data-go="תרבות">תרבות</a></li><li><a href="science.html" data-go="מדע">מדע</a></li><li><a href="health.html" data-go="בריאות">בריאות</a></li><li><a href="environment.html" data-go="סביבה">סביבה</a></li><li><a href="technology.html" data-go="טכנולוגיה">טכנולוגיה</a></li><li><a href="sport.html" data-go="ספורט">ספורט</a></li><li><a href="olympic.html" data-go="ספורט אולימפי">ספורט אולימפי</a></li><li><a href="animals.html" data-go="בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
@@ -591,7 +592,8 @@ function read(n){
   const x = btn("×", () => box.close(), "close");
   x.setAttribute("aria-label", "סגירה");
   box.dataset.c = n.category;
-  box.replaceChildren(x, picture(n, true), txt);
+  const note = /^art\//.test(n.image || "") ? el("p", "made", "תמונה להמחשה, נוצרה בבינה מלאכותית") : "";
+  box.replaceChildren(x, picture(n, true), note, txt);
   stat("כתבה/" + idOf(n), n.title, true);
   if (!box.open) box.showModal();
   box.scrollTop = 0;
