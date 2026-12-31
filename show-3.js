@@ -10,9 +10,9 @@ function showBox(){
   if (!next.length) return "";
   if (!document.getElementById("show-css")) document.head.insertAdjacentHTML("beforeend", `<style id="show-css">
 .stage{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1.05fr;gap:20px 48px;align-items:center;margin-block:48px 0;padding:46px 48px 40px;border-radius:10px;color:#f7ecdc;
-  background:#1c0f1a;font-family:Assistant,Arial,sans-serif;font-size:1.125rem;line-height:1.6}
+  background:#1c0f1a;font-family:Heebo,Arial,sans-serif;font-size:1.125rem;line-height:1.6}
 .stage .tag{position:absolute;top:14px;inset-inline-start:16px;font-size:.95rem;color:#e4cfc0}
-.stage h2{margin:0;max-width:none;font:900 clamp(2.9rem,6.6vw,5.2rem)/1 "Frank Ruhl Libre",David,serif;color:#ffd98a;text-align:center}
+.stage h2{margin:0;max-width:none;font:900 clamp(2.5rem,5.4vw,4.3rem)/1.05 Heebo,Arial,sans-serif;color:#ffd98a;text-align:center}
 .stage .water{display:block;position:relative;height:1em;margin-top:.02em;transform:scaleY(-1);-webkit-mask:linear-gradient(#0000 12%,#000b);mask:linear-gradient(#0000 12%,#000b);user-select:none}
 .stage .water i{position:absolute;inset:0;font-style:normal;animation:ripple 1.9s ease-in-out infinite alternate}
 @keyframes ripple{from{transform:translateX(calc(var(--a)*-1))}to{transform:translateX(var(--a))}}
@@ -35,9 +35,9 @@ function showBox(){
 .stage a:hover{background:#fff}.stage a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:760px){.stage{grid-template-columns:1fr;padding:46px 22px 30px}.stage .info{grid-column:1;grid-row:auto}}
 .stage.tall{grid-template-columns:1fr;gap:16px;margin:0;padding:48px 20px 24px;font-size:1rem;line-height:1.5}
-.stage.tall h2{font-size:3.1rem}.stage.tall .info{grid-column:1;grid-row:auto}
+.stage.tall h2{font-size:2.5rem}.stage.tall .info{grid-column:1;grid-row:auto}
 .stage.tall .pics img:not(:first-child){display:none}
-.stage.tall .who{font-size:.95rem}.stage.tall ul{margin:12px 0;gap:8px}.stage.tall li{padding:6px 10px;font-size:.95rem;flex:1}.stage.tall li b{font-size:1.05rem}
+.stage.tall .who{font-size:.95rem}.stage.tall ul{margin:12px 0;gap:8px}.stage.tall li{padding:6px 8px;font-size:.95rem;flex:1}.stage.tall li b{font-size:.9375rem;white-space:nowrap}
 .stage.tall a{display:block;text-align:center;padding:11px 12px}
 .stage.tall .stop{font-size:.875rem;top:10px;inset-inline-end:8px}
 </style>`);

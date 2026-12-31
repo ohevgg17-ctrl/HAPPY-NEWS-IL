@@ -1,4 +1,4 @@
-/* העיצוב של הכתבות המקוריות מ-2027 והלאה, נוסף על story.css.
+/* העיצוב של הכתבות המקוריות מ-2027 והלאה, נוסף על story-2.css.
    ארבע פתיחות: cover, split, poster, night. לכל כתבה צבע משלה: --c כהה, --p בהיר */
 .st h1{color:var(--c)}.st h2{color:var(--c);font-size:clamp(1.75rem,3vw,2.4rem)}
 .st .hero{margin-bottom:64px}

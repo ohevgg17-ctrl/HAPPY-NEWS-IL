@@ -1,7 +1,7 @@
 /* העיצוב של הכתבות המקוריות. לכל כתבה צבע ופתיחה משלה: vol, anem, oly */
-:root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--red:#b3122b;--serif:"Frank Ruhl Libre","David Libre",David,"Times New Roman",serif}
+:root{--navy:#0b2c4a;--sun:#ffcb2e;--sea:#1273c4;--ink:#16202a;--muted:#566473;--line:#d9dfe5;--red:#b3122b;--serif:Heebo,Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Assistant,Arial,sans-serif}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.1875rem/1.75 Heebo,Arial,sans-serif}
 article{display:grid;grid-template-columns:minmax(20px,1fr) minmax(0,1160px) minmax(20px,1fr)}
 article>*{grid-column:2;min-width:0}
 article>.full{grid-column:1/-1;display:grid;grid-template-columns:subgrid}

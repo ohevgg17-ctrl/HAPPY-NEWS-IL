@@ -47,10 +47,10 @@ TOP = f"""<!--ראש העמוד: נוצר ב-pages.py-->
 .mast a{{display:flex;align-items:center;gap:12px;width:fit-content;max-width:1240px;color:var(--navy);text-decoration:none;font:900 clamp(1.7rem,3.4vw,2.5rem)/1.15 var(--serif)}}
 .wide{{max-width:1240px;margin:auto;padding-inline:20px}}
 .mast img{{width:84px;height:84px}}
-.mast span{{display:grid}}.mast small{{font:600 1rem Assistant,Arial,sans-serif;color:var(--muted)}}
+.mast span{{display:grid}}.mast small{{font:600 1rem Heebo,Arial,sans-serif;color:var(--muted)}}
 .menu{{background:var(--sea);position:sticky;top:0;z-index:5}}
 .menu .wide{{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}}
-.menu a{{color:#fff;padding:8px 15px 12px;font:700 1.0625rem/1.55 Assistant,Arial,sans-serif;white-space:nowrap;text-decoration:none}}
+.menu a{{color:#fff;padding:8px 15px 12px;font:700 1.0625rem/1.55 Heebo,Arial,sans-serif;white-space:nowrap;text-decoration:none}}
 .menu a:hover{{background:#0d5da0}}
 .menu a:first-child{{background:var(--sun);color:var(--navy)}}
 .menu a:focus-visible{{outline-color:#fff;outline-offset:-4px}}
