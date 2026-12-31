@@ -43,10 +43,10 @@ for name in ("index.html", "info.html", "privacy.html", *(f"{a}.html" for a in A
 WAVE = """url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='20'%3E%3Cpath d='M0 10q15-8 30 0t30 0 30 0 30 0V20H0z' fill='%231273c4'/%3E%3C/svg%3E")"""
 TOP = f"""<!--ראש העמוד: נוצר ב-pages.py-->
 <style>
-.mast{{background:{WAVE} 0 100%/120px 20px repeat-x,linear-gradient(#fff3c4,#fff 82%);padding:8px 0 24px}}
+.mast{{background:{WAVE} 0 100%/120px 20px repeat-x,linear-gradient(#f8eed9,#f8eed9);padding:8px 0 26px}}
 .mast a{{display:flex;align-items:center;gap:12px;width:fit-content;max-width:1240px;color:var(--navy);text-decoration:none;font:900 clamp(1.7rem,3.4vw,2.5rem)/1.15 var(--serif)}}
 .wide{{max-width:1240px;margin:auto;padding-inline:20px}}
-.mast img{{width:80px;height:80px}}
+.mast img{{width:84px;height:84px}}
 .mast span{{display:grid}}.mast small{{font:600 1rem Assistant,Arial,sans-serif;color:var(--muted)}}
 .menu{{background:var(--sea);position:sticky;top:0;z-index:5}}
 .menu .wide{{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}}
@@ -57,10 +57,10 @@ TOP = f"""<!--ראש העמוד: נוצר ב-pages.py-->
 @media(max-width:600px){{.mast img{{width:60px;height:60px}}.mast small{{font-size:.85rem}}}}
 :target{{scroll-margin-top:70px}}
 </style>
-<header class="mast"><div class="wide"><a href="./"><img src="icon.svg" alt=""><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
+<header class="mast"><div class="wide"><a href="./"><img src="sun.svg" alt="" width="84" height="84"><span><bdi>חדשות טובTO</bdi><small>הדברים הטובים שקורים בישראל</small></span></a></div></header>
 <nav class="menu" aria-label="מדורים"><div class="wide"><a href="./">דף הבית</a>{"".join(f'<a href="{f}.html">{c[0]}</a>' for f, c in PAGES.items())}</div></nav>
 <!--/ראש העמוד-->"""
-for name in ARTICLES:
+for name in (*ARTICLES, "info", "privacy"):
     page = Path(f"{name}.html")
     text, n = re.subn(r"<!--ראש העמוד.*?<!--/ראש העמוד-->", lambda _: TOP, page.read_text("utf-8"), count=1, flags=re.S)
     assert n == 1, name
@@ -69,7 +69,7 @@ for name in ARTICLES:
 # פתיחת דף הבית כתובה גם בתוך הקובץ, כדי שגוגל והגולש יראו כותרת עוד לפני שהכתבות נטענות
 home = Path("index.html").read_text("utf-8")
 OPEN = r"<!--פתיחה-->.*?<!--/פתיחה-->"
-start = "<!--פתיחה--><div class=\"wrap daily\"><header><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></header></div><!--/פתיחה-->"
+start = "<!--פתיחה--><section class=\"hero\"><div class=\"wrap\"><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></div></section><!--/פתיחה-->"
 home, n = re.subn(OPEN, lambda _: start, home, count=1, flags=re.S)
 assert n == 1
 Path("index.html").write_text(home, "utf-8")
@@ -78,6 +78,8 @@ for file, (cat, title, about) in PAGES.items():
     url, page = f"{SITE}{file}.html", home
     for pattern, new in [
         (r'<html lang="he" dir="rtl">', f'<html lang="he" dir="rtl" data-cat="{cat}">'),
+        (r'<div id="list" class="wrap">', f'<div id="list" class="wrap" data-c="{cat}">'),
+        (r'<div class="bar" id="bar"><img id="barpic"', f'<div class="bar band" id="bar"><img id="barpic" src="look/{file}.webp"'),
         (r"<title>.*?</title>", f"<title>{title} | חדשות טובTO</title>"),
         (r'(<meta name="description" content=")[^"]*', rf"\g<1>{about}"),
         (r'(<meta property="og:title" content=")[^"]*', rf"\g<1>{title} | חדשות טובTO"),
@@ -102,12 +104,13 @@ for n in json.loads(Path("news.json").read_text("utf-8"))["items"]:
         rows.append(f'<li><img src="{esc(n["image"])}" alt="" width="120" height="75" loading="lazy"><div><b>{esc(n["title"])}</b>'
                     f'<span>{esc(c["what"])}. צילום: <bdi>{esc(c["by"])}</bdi>, <a href="{esc(c["page"])}" target="_blank" rel="noopener">ויקישיתוף</a>, {lic}</span></div></li>')
 info = Path("info.html").read_text("utf-8")
-head, foot = info[:info.index("<body>")], '<p><a href="info.html">אודות ויצירת קשר</a></p>\n<script src="stats.js"></script>\n<script>stat("/קרדיטים לצילומים", "קרדיטים לצילומים");</script>\n</body>\n</html>\n'
+head, foot = info[:info.index("<body>")], '<p><a href="info.html">אודות ויצירת קשר</a></p>\n</main>\n<script src="stats.js"></script>\n<script>stat("/קרדיטים לצילומים", "קרדיטים לצילומים");</script>\n</body>\n</html>\n'
 head = re.sub(r"<title>.*?</title>", "<title>קרדיטים לצילומים | חדשות טובTO</title>", head)
 head = re.sub(r'(<meta name="description" content=")[^"]*', r"\g<1>הצלמים, המקור והרישיון של הצילומים באתר חדשות טובTO.", head)
 head = head.replace("info.html", "photo-credits.html").replace("</style>", "li{display:flex;gap:14px}li img{flex:none;width:120px;height:75px;object-fit:cover;border-radius:4px}\n</style>")
 Path("photo-credits.html").write_text(head + f"""<body>
-<a href="./">חזרה לאתר</a>
+{TOP}
+<main>
 <h1>קרדיטים לצילומים</h1>
 <p>הצילומים בעמוד הזה פורסמו בוויקישיתוף ברישיון שמאפשר להשתמש בהם. תודה לכל הצלמים. חתכנו והקטנו את התמונות כדי להתאים אותן לאתר, והן זמינות באותו רישיון של הצילום המקורי. הצלמים והמצולמים אינם קשורים לאתר.</p>
 <ul>

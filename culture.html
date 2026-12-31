@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="חדשות טובTO">
 <meta property="og:url" content="https://happynewsil.com/culture.html">
-<meta property="og:image" content="https://happynewsil.com/share-2027.jpg">
+<meta property="og:image" content="https://happynewsil.com/share-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="שמש מעל הים והכיתוב: היום קרו גם דברים טובים. חדשות טובTO">
@@ -356,6 +356,57 @@ nav a{padding-block:8px}
 @media(max-width:480px){#people{gap:0 18px}#people b{font-size:1.2rem}#team h2{font-size:1.9rem}}
 @media(max-width:820px){#dogs{grid-template-columns:1fr}}
 @media(max-width:600px){#dogs ul{grid-template-columns:1fr 1fr}#dogs li a{padding:14px}.adopt{width:100%}}
+/* ===== המראה החדש: לוגו שמש וים, ציורי נייר ב-look/ ===== */
+:root{--sky:#f8eed9}
+.mast{background:var(--sky)}
+.logo{gap:16px}
+.logo img{width:92px;height:92px}
+.logo:hover img{transform:translateY(-3px) scale(1.04)}
+.logo b{letter-spacing:-.01em}.logo small{color:#4d5a66}
+.tools input{border-color:#7f8b96;border-radius:99px;padding-inline:16px}
+.lucky{border-radius:99px;padding-inline:18px}
+.pic,.story .pic{border-radius:14px}
+.is-home main{padding-top:0}
+.hero{--hh:340px;height:var(--hh);background:var(--sky) url(look/sunrise.webp) 50% 55%/cover no-repeat;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='16'%3E%3Cpath d='M0 8q15-7 30 0t30 0 30 0 30 0V16H0z' fill='%23fff'/%3E%3C/svg%3E") 0 0/120px 16px repeat-x}
+.hero .wrap{padding-top:42px}
+main.with-side .hero .wrap{padding-left:20px}
+.hero h1,.hero p{width:fit-content}
+.hero h1{font:900 clamp(2.5rem,6vw,4.9rem)/1.04 var(--serif);color:var(--navy);margin:0;text-wrap:balance}
+.hero p{font-size:1.3rem;font-weight:600;color:var(--navy);margin:14px 0 0}
+.daily{padding-top:44px}
+.is-home .side{top:366px}
+.story.lead{padding-top:0}
+.bar.band{position:relative;overflow:hidden;min-height:196px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;margin-bottom:34px;padding:24px 34px 24px 236px;border-radius:18px;background:var(--c);color:#fff}
+#list.feature .bar.band{border:0;padding:24px 34px 24px 236px;flex-wrap:nowrap;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;margin-bottom:34px}
+.bar.band h1,#list.feature .bar.band h1{color:#fff;font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.05}
+.bar.band p{color:#fff;max-width:44ch;font-size:1.2rem}
+.bar.band img{position:absolute;left:0;top:0;width:196px;height:100%;object-fit:cover}
+.bar:not(.band) img{display:none}
+.band .adopt{background:var(--sun);color:var(--navy)}.band .adopt:hover{background:#fff}
+.done{margin-top:44px;padding:70px 20px 0;background:linear-gradient(#fff,#f8f0dd 130px,#f8f0dd00 330px),#f6ecd8 url(look/city.webp) 50% 100%/max(100%,1100px) auto no-repeat;min-height:max(600px,calc(33.6vw + 210px))}
+.done i{display:none}
+.done a,.done button{border-radius:99px}
+.more-topics{border-top:0}
+.topics{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.topics section:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:800px){.topics{grid-template-columns:minmax(0,1fr)}}
+.topics section{background:#fff;border-radius:18px;overflow:hidden;padding:0 20px 12px;box-shadow:0 1px 0 #0b2c4a14}
+.topics h3{border:0;padding:0;margin:0 -20px 6px;font-size:1.6rem}
+.topics h3 a{display:flex;align-items:center;gap:16px;background:var(--c);color:#fff}
+.topics h3 a:hover{text-decoration:none}.topics h3 a:hover span{text-decoration:underline;text-underline-offset:5px}
+.topics h3 img{width:92px;height:92px;object-fit:cover}
+.topics li:last-child{border:0}
+footer .brand{display:flex;align-items:center;gap:12px}
+footer .brand img{width:58px;height:58px}
+@media(max-width:800px){
+  .hero{--hh:300px;background-position:14% 60%}.hero .wrap{padding-top:26px}.hero p{font-size:1.12rem;margin-top:8px}
+  .daily{padding-top:28px}
+  .bar.band,#list.feature .bar.band{min-height:0;padding:22px 20px 22px 132px}
+  .bar.band img{width:112px}.bar.band p{font-size:1.05rem;margin-top:8px}
+  .done{padding-top:50px;min-height:600px}
+}
+@media(max-width:600px){.logo{gap:10px}.logo img{width:66px;height:66px}.bar.band h1,#list.feature .bar.band h1{font-size:2.1rem}}
 </style>
 </head>
 <body>
@@ -366,7 +417,7 @@ nav a{padding-block:8px}
 <header class="mast">
   <div class="wrap">
     <a class="logo" href="./" data-go="">
-      <img src="icon.svg" alt="" width="96" height="96">
+      <img src="sun.svg" alt="" width="92" height="92">
       <span><b>חדשות טוב<bdi>TO</bdi></b><small>הדברים הטובים שקורים בישראל</small></span>
     </a>
     <div class="tools">
@@ -387,8 +438,8 @@ nav a{padding-block:8px}
 <main id="main">
 <section id="fresh" class="wrap" aria-live="polite" hidden></section>
   <div id="home"></div>
-  <div id="list" class="wrap">
-    <div class="bar"><div><h1 id="heading" aria-live="polite">תרבות</h1><p id="sub" hidden></p></div>
+  <div id="list" class="wrap" data-c="תרבות">
+    <div class="bar band" id="bar"><img id="barpic" src="look/culture.webp" alt="" width="480" height="480"><div><h1 id="heading" aria-live="polite">תרבות</h1><p id="sub" hidden></p></div>
       <button class="adopt" id="adopt" type="button" hidden>לאימוץ כלב</button></div>
     <div class="row big" id="lead" hidden></div>
     <section id="dogs" aria-labelledby="dogs-h" tabindex="-1" hidden>
@@ -441,7 +492,7 @@ nav a{padding-block:8px}
 </main>
 
 <footer><div class="wrap">
-  <div class="about"><b>חדשות טובTO</b>
+  <div class="about"><div class="brand"><img src="sun-light.svg" alt="" width="58" height="58"><b>חדשות טוב<bdi>TO</bdi></b></div>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
     <p>אנחנו מספרים במילים שלנו על סיפורים טובים שפורסמו באתרי חדשות, ומפנים לכתבה המלאה באתר שפרסם אותה. תמונה שכתוב עליה "להמחשה" נוצרה בבינה מלאכותית.</p></div>
   <div><h2>מדורים</h2><ul class="two"><li><a href="heroes.html" data-go="גיבורים בינינו">גיבורים בינינו</a></li><li><a href="community.html" data-go="קהילה">קהילה</a></li><li><a href="music.html" data-go="מוזיקה">מוזיקה</a></li><li><a href="culture.html" data-go="תרבות">תרבות</a></li><li><a href="science.html" data-go="מדע">מדע</a></li><li><a href="health.html" data-go="בריאות">בריאות</a></li><li><a href="environment.html" data-go="סביבה">סביבה</a></li><li><a href="technology.html" data-go="טכנולוגיה">טכנולוגיה</a></li><li><a href="sport.html" data-go="ספורט">ספורט</a></li><li><a href="olympic.html" data-go="ספורט אולימפי">ספורט אולימפי</a></li><li><a href="animals.html" data-go="בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
@@ -470,6 +521,8 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 let news = [], shown = PAGE;
 // לכל מדור יש עמוד משלו, כדי שגוגל ימצא אותו. את העמודים יוצר pages.py מתוך index.html
+// המשפט שמתחת לשם המדור
+const SUBS = {"גיבורים בינינו": "אנשים שראו מישהו בסכנה ולא היססו.", "קהילה": "שכנים, מתנדבים ומעשים קטנים שמחברים בין אנשים.", "מוזיקה": "שירים חדשים, הופעות ומה שמוזיקה עושה לנו.", "תרבות": "ספרים, במה, אמנות ומילים.", "מדע": "תגליות ששווה לספר עליהן בארוחת הערב.", "בריאות": "מחקרים, טיפולים והרגלים שעושים טוב.", "סביבה": "טבע, אוויר ומים, ומה שהולך ומשתפר בהם.", "טכנולוגיה": "המצאות שפותרות בעיות של אנשים.", "ספורט": "רגעים יפים מהמגרש, וגם מה שמאחוריהם.", "ספורט אולימפי": "הספורטאים שמייצגים את ישראל בעולם, ומגיע להם שנכיר אותם.", "בעלי חיים": "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב."};
 const FILES = {"גיבורים בינינו": "heroes", "קהילה": "community", "מוזיקה": "music", "תרבות": "culture", "מדע": "science", "בריאות": "health", "סביבה": "environment", "טכנולוגיה": "technology", "ספורט": "sport", "ספורט אולימפי": "olympic", "בעלי חיים": "animals"};
 const HERE = document.documentElement.dataset.cat || "", ROOT = new URL("./", location.href).href;
 // בעמוד הראשי עוברים בין מדורים בלי לטעון את הדף מחדש
@@ -657,15 +710,17 @@ function home(){
   const topics = CATEGORIES.map(c => {
     const items = news.filter(n => n.category === c && !list.includes(n)).slice(0, 3);
     const a = goTo(el("a", "", c), c);
+    const pic = el("img"); pic.src = `look/${FILES[c]}.webp`; pic.alt = ""; pic.loading = "lazy"; pic.width = pic.height = 480;
+    a.replaceChildren(pic, el("span", "", c));
     const box = el("section", "", el("h3", "", a), el("ul", "", ...items.map(n => el("li", "", link(n, n.title)))));
     box.dataset.c = c;
     return box;
   });
   $("home").replaceChildren(
-    el("div", "wrap daily", el("header", "", el("h1", "", "חדשות טובות מישראל"), el("p", "", NUM[list.length] + " שכדאי להכיר. מתחלפים כל שעתיים.")),
-      ...all.slice(0, 3), window.showBox ? showBox() : "", trio, ...all.slice(6)),
+    el("section", "hero", el("div", "wrap", el("h1", "", "חדשות טובות מישראל"), el("p", "", NUM[list.length] + " שכדאי להכיר. מתחלפים כל שעתיים."))),
+    el("div", "wrap daily", ...all.slice(0, 3), window.showBox ? showBox() : "", trio, ...all.slice(6)),
     el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
-      el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
+      el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click()))),
     el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
   colorIn();
 }
@@ -702,8 +757,10 @@ function render(){
     $("list").dataset.c = state.cat;
     for (const id of ["dogs", "adopt"]) $(id).hidden = !zoo;
     $("team").hidden = !games; if (games) team();
-    $("heroes").hidden = !brave; $("sub").hidden = !special;
-    $("sub").textContent = zoo ? "סיפורים מהטבע, מהבית ומהמחקר, ומקום אחד שבו אפשר גם לאמץ כלב." : games ? "הספורטאים שמייצגים את ישראל בעולם, ומגיע להם שנכיר אותם." : "אנשים שראו מישהו בסכנה ולא היססו.";
+    $("heroes").hidden = !brave;
+    const band = full && !!state.cat; $("bar").classList.toggle("band", band); $("sub").hidden = !band;
+    if (band) $("barpic").src = `look/${FILES[state.cat]}.webp`;
+    $("sub").textContent = SUBS[state.cat] || "";
     $("rest").textContent = zoo ? "עוד על בעלי חיים" : games ? "עוד הישגים" : "עוד סיפורים";
     $("lead").hidden = !top; $("rest").hidden = !special || items.length <= top;
     $("lead").replaceChildren(...items.slice(0, top).map((n, i) => card(n, "card", i === 0)));

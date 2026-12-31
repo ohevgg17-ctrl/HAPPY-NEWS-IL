@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -4 536 512" role="img" aria-label="חדשות טובTO">
+<clipPath id="c"><circle cx="256" cy="280" r="216"/></clipPath>
+<g fill="#ffb300"><path id="r" d="M256 10c17 0 27 14 24 32l-8 48c-2 10-8 15-16 15s-14-5-16-15l-8-48c-3-18 7-32 24-32z"/><use href="#r" transform="rotate(37 256 280)"/><use href="#r" transform="rotate(72 256 280)"/><use href="#r" transform="rotate(-37 256 280)"/><use href="#r" transform="rotate(-72 256 280)"/></g>
+<circle cx="256" cy="282" r="146" fill="#ffcb2e"/>
+<g clip-path="url(#c)"><path d="M20 292c40-40 78-40 118 0s78 40 118 0 78-40 118 0 78 40 118 0V512H20z" fill="#1273c4"/>
+<path d="M20 392c40 34 78 34 118 0s78-34 118 0 78 34 118 0 78-34 118 0V512H20z" fill="#5db4f2"/></g>
+</svg>
