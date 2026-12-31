@@ -514,6 +514,7 @@ footer .brand img{width:58px;height:58px}
 <dialog id="read" aria-label="כתבה"></dialog>
 
 <script src="stats.js"></script>
+<script src="likes.js"></script>
 <script src="show-3.js"></script>
 <script>
 const CATEGORIES = ["גיבורים בינינו","קהילה","מוזיקה","תרבות","מדע","בריאות","סביבה","טכנולוגיה","ספורט","ספורט אולימפי","בעלי חיים"];
@@ -634,7 +635,7 @@ function link(n, ...kids){
 function card(n, cls = "card", eager){
   const art = el("article", cls, link(n, picture(n, eager), el("div", "txt",
     el("span", "cat", n.category), el("h3", "", n.title), n.summary && el("p", "body", n.summary), meta(n))),
-    el("div", "mini", share(n, "וואטסאפ"), save(n)));
+    el("div", "mini", likeButton(idOf(n), n.title), share(n, "וואטסאפ"), save(n)));
   art.dataset.c = n.category;
   return art;
 }
@@ -650,7 +651,7 @@ function read(n){
   const go = el("a", "go", ours ? "לכתבה המלאה" : /^[A-Za-z]/.test(n.source) ? "לכתבה ב-" : "לכתבה ב", ours ? "" : el("bdi", "", n.source));
   go.href = n.link; go.target = "_blank"; go.rel = "noopener";
   txt.append(el("span", "cat", n.category), el("h2", "", n.title), meta(n),
-    el("p", "full", n.long || n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
+    el("p", "full", n.long || n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, likeButton(idOf(n), n.title, true), share(n, "שיתוף בוואטסאפ"), save(n)));
   const rel = news.filter(x => x !== n && x.category === n.category).slice(0, 3);
   if (rel.length) txt.append(el("h3", "rel", "עוד ב" + n.category), el("div", "rels", ...rel.map(x => card(x))));
   const x = btn("×", () => box.close(), "close");
@@ -698,7 +699,7 @@ function story(n, i, cls){
   const art = el("article", "story " + cls,
     link(n, picture(n, i < 2)),
     el("div", "", el("p", "where", n.category), link(n, el("h2", "", n.title)),
-      n.summary && el("p", "sum", n.summary), meta(n), el("div", "mini", share(n, "וואטסאפ"), save(n))));
+      n.summary && el("p", "sum", n.summary), meta(n), el("div", "mini", likeButton(idOf(n), n.title), share(n, "וואטסאפ"), save(n))));
   art.dataset.c = n.category;
   return art;
 }

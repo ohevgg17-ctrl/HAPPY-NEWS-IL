@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['saved'])
+        && request.resource.data.saved is list
+        && request.resource.data.saved.size() <= 2000;
+    }
+    match /counts/likes {
+      allow get: if true;
+      allow create: if oneLike(request.resource.data, {});
+      allow update: if oneLike(request.resource.data, resource.data.n);
+    }
+    function oneLike(d, old) {
+      let id = d.last;
+      return d.keys().hasOnly(['n', 'last'])
+        && id is string && id.matches('^[a-z0-9]{1,7}$')
+        && d.n.diff(old).affectedKeys().hasOnly([id])
+        && d.n[id] is int && d.n[id] >= 0
+        && (d.n[id] - old.get(id, 0) == 1 || d.n[id] - old.get(id, 0) == -1)
+        && d.n.size() <= 5000;
+    }
+  }
+}
