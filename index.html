@@ -263,13 +263,6 @@ nav a{padding-block:8px}
 .story.lead{grid-template-columns:1.35fr 1fr;border:0;padding-top:0}
 .story.lead h2{font-size:clamp(2rem,3.6vw,3rem)}
 .daily>.story.mid:nth-of-type(2)>a:first-child,.daily>.story.mid:nth-of-type(4)>a:first-child{order:2}
-.ours{background:#fff3c4;margin:8px 0 36px;padding:28px 30px 32px;border-radius:14px}
-.ours>h2{font-size:1.9rem;font-weight:900;color:var(--navy);margin:0 0 18px}
-.ours ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.ours .pic{aspect-ratio:3/2;border-radius:8px}
-.ours a{color:inherit;text-decoration:none;display:block}
-.ours h3{font:700 1.2rem/1.3 var(--serif);color:var(--navy);margin:12px 0 0}
-.ours a:hover h3{text-decoration:underline;text-underline-offset:4px}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;padding-block:36px;border-top:1px solid var(--line)}
 .trio .story{grid-template-columns:1fr;padding:0;border:0;align-content:start}
 .trio .story h2{font-size:1.45rem}.trio .story .sum{display:none}
@@ -290,7 +283,6 @@ nav a{padding-block:8px}
 .topics a:hover{text-decoration:underline}
 .is-home .arch{margin-top:0;background:#fff}
 @media(max-width:800px){.story,.story.lead{grid-template-columns:1fr;padding-block:26px}.daily .story.mid>a:first-child{order:0!important}
-  .ours{padding:22px 18px}.ours ul{grid-template-columns:1fr;gap:18px}.ours a{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}.ours .pic{aspect-ratio:1}.ours h3{margin:0}
   .trio{grid-template-columns:1fr;gap:22px;padding-block:26px}.trio .story{grid-template-columns:118px 1fr;gap:16px;align-items:start}.trio .story .pic{aspect-ratio:1}.trio .story h2{font-size:1.2rem;margin-bottom:4px}
   .daily header{padding-block:10px 24px}}
 /* מדורים עם עמוד מעוצב: בעלי חיים וגיבורים בינינו */
@@ -374,7 +366,7 @@ nav a{padding-block:8px}
 
 <main id="main">
 <section id="fresh" class="wrap" aria-live="polite" hidden></section>
-  <div id="home"><!--פתיחה--><div class="wrap daily"><header><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></header><section class="ours"><h2>כתבות שלנו</h2><ul><li><a href="https://happynewsil.com/volunteering.html"><div class="pic"><img src="https://happynewsil.com/volunteering-2.jpg" alt=""></div><h3>רוצים להתנדב ב-2027? כך מתחילים, גם אם יש לכם רק שעה</h3></a></li><li><a href="https://happynewsil.com/anemones.html"><div class="pic"><img src="https://happynewsil.com/anemones.jpg" alt=""></div><h3>הכלניות חוזרות: למה בצפון הן צבעוניות ובדרום אדומות</h3></a></li><li><a href="https://happynewsil.com/movement-brain.html"><div class="pic"><img src="https://happynewsil.com/movement-brain-2.jpg" alt=""></div><h3>הליכה, משקולות, ריקוד, פינג פונג ונשימה: מה כל אחד עושה למוח</h3></a></li><li><a href="https://happynewsil.com/olympic-2026.html"><div class="pic"><img src="https://happynewsil.com/olympic-2026-team.jpg" alt=""></div><h3>הספורטאים שהביאו לישראל מדליות ב-2026, ואולי לא שמעתם עליהם</h3></a></li></ul></section></div><!--/פתיחה--></div>
+  <div id="home"><!--פתיחה--><div class="wrap daily"><header><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></header></div><!--/פתיחה--></div>
   <div id="list" class="wrap" hidden>
     <div class="bar"><div><h1 id="heading" aria-live="polite">טוען כתבות…</h1><p id="sub" hidden></p></div>
       <button class="adopt" id="adopt" type="button" hidden>לאימוץ כלב</button></div>
@@ -603,9 +595,8 @@ function edition(){
   const now = new Date(), slot = now.toLocaleDateString("en-CA") + "/" + (now.getHours() >> 1);
   if (kept.length === 8 && issue.slot === slot) return kept;
   const seen = issue.seen || [], leads = issue.leads || [];
-  const any = news.filter(n => n.image && !ours(n));   // לכתבות שלנו יש מקום קבוע משלהן
-  let pool = any.filter(n => ageOf(n) <= 10);
-  if (new Set(pool.map(n => n.category)).size < 8) pool = any;
+  let pool = news.filter(n => n.image && ageOf(n) <= 10);
+  if (new Set(pool.map(n => n.category)).size < 8) pool = news.filter(n => n.image);
   const score = new Map(pool.map(n => [n, (RANK[n.category] || 1) * .4 + (WARM.test(n.title) ? 2.5 : 0) - (COLD.test(n.title) ? 6 : 0)
     - ageOf(n) * .6 - (seen.includes(n.link) ? 9 : 0) + Math.random() * 3]));
   const best = {};
@@ -626,10 +617,6 @@ function story(n, i, cls){
   art.dataset.c = n.category;
   return art;
 }
-// הכתבות המקוריות שלנו, במקום קבוע בדף הבית
-function shelf(){
-  return el("section", "ours", el("h2", "", "כתבות שלנו"), el("ul", "", ...news.filter(ours).slice(0, 4).map(n => el("li", "", link(n, picture(n), el("h3", "", n.title))))));
-}
 function home(){
   const list = edition(), NUM = ["", "סיפור אחד", "שני סיפורים", "שלושה סיפורים", "ארבעה סיפורים", "חמישה סיפורים", "שישה סיפורים", "שבעה סיפורים", "שמונה סיפורים"];
   const all = list.map((n, i) => story(n, i, i === 0 ? "lead" : i > 2 && i < 6 ? "small" : "mid"));
@@ -646,7 +633,7 @@ function home(){
   });
   $("home").replaceChildren(
     el("div", "wrap daily", el("header", "", el("h1", "", "חדשות טובות מישראל"), el("p", "", NUM[list.length] + " שכדאי להכיר. מתחלפים כל שעתיים.")),
-      all[0], shelf(), ...all.slice(1, 3), showBox(), trio, ...all.slice(6)),
+      ...all.slice(0, 3), showBox(), trio, ...all.slice(6)),
     el("section", "done", el("h2", "", "זהו. סיימתם את הטוב של היום."), el("p", "", "יש מישהו שצריך סיפור טוב עכשיו?"),
       el("div", "", send, btn("עוד סיפור אחד", () => $("lucky").click())), el("i"), ),
     el("div", "more-topics", el("div", "wrap", el("h2", "", "רוצים עוד? בחרו מדור"), el("div", "topics", ...topics))));
@@ -810,7 +797,11 @@ load().then(data => {
   const n = shared && news.find(n => idOf(n) === shared);
   if (shared) history.replaceState(null, "", location.pathname + location.hash);
   if (n) read(n);
-  else if (!state.cat && !state.mine) setTimeout(() => state.cat || state.mine || state.q || state.day || showPopup(), 700);
+  // הפרסומת קופצת רק אחרי שגוללים קצת בדף הבית, ולא מיד בכניסה
+  addEventListener("scroll", function pop(){
+    if (scrollY < 500 || $("home").hidden || document.querySelector("dialog[open]")) return;
+    removeEventListener("scroll", pop); showPopup();
+  }, {passive: true});
 }).catch(() => {
   $("list").hidden = false; $("home").hidden = true;
   $("heading").textContent = "הכתבות לא נטענו";

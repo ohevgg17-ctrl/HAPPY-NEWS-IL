@@ -1,7 +1,5 @@
 """יוצר עמוד לכל מדור מתוך index.html, ומפת אתר לגוגל. מריצים אחרי כל שינוי ב-index.html: python3 pages.py"""
-import json
 import re
-from html import escape
 from pathlib import Path
 
 # כשמחברים דומיין GitHub יוצר קובץ CNAME, והכתובות מתעדכנות לפיו בהרצה הבאה
@@ -57,17 +55,12 @@ for name in ARTICLES:
     assert n == 1, name
     page.write_text(text, "utf-8")
 
-# פתיחת דף הבית כתובה גם בתוך הקובץ, כדי שגוגל והגולש יראו כותרת וקישורים עוד לפני שהכתבות נטענות
+# פתיחת דף הבית כתובה גם בתוך הקובץ, כדי שגוגל והגולש יראו כותרת עוד לפני שהכתבות נטענות
 home = Path("index.html").read_text("utf-8")
 OPEN = r"<!--פתיחה-->.*?<!--/פתיחה-->"
-own = [n for n in json.loads(Path("news.json").read_text("utf-8"))["items"] if n["link"].startswith(SITE) and not n.get("hidden")]
-own.sort(key=lambda n: n["date"], reverse=True)
-start = ('<!--פתיחה--><div class="wrap daily"><header><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></header>'
-         '<section class="ours"><h2>כתבות שלנו</h2><ul>'
-         + "".join(f'<li><a href="{escape(n["link"])}"><div class="pic"><img src="{escape(n["image"])}" alt=""></div><h3>{escape(n["title"])}</h3></a></li>' for n in own[:4])
-         + "</ul></section></div><!--/פתיחה-->")
+start = "<!--פתיחה--><div class=\"wrap daily\"><header><h1>חדשות טובות מישראל</h1><p>סיפורים טובים שכדאי להכיר. מתחלפים כל שעתיים.</p></header></div><!--/פתיחה-->"
 home, n = re.subn(OPEN, lambda _: start, home, count=1, flags=re.S)
-assert n == 1 and own
+assert n == 1
 Path("index.html").write_text(home, "utf-8")
 home = re.sub(OPEN, "", home, flags=re.S).replace('<div id="list" class="wrap" hidden>', '<div id="list" class="wrap">')
 for file, (cat, title, about) in PAGES.items():
