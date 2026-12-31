@@ -408,6 +408,9 @@ def read_sport1():
 
 
 def main():
+    # כבוי מ-31.12.2026: אסור להעתיק לאתר כותרות, תקצירים או תמונות מאתרים אחרים.
+    # כתבה חדשה נכנסת ל-news.json רק אחרי שנוסחה במילים שלנו, עם איור מ-art.py.
+    raise SystemExit("העדכון האוטומטי כבוי: כל כתבה נכתבת במילים שלנו")
     data = json.loads(FILE.read_text("utf-8")) if FILE.exists() else {"items": []}
     known = {n["link"] for n in data["items"]} | {n["title"] for n in data["items"]}
     jobs = [(f[0], read_feed, f) for f in FEEDS] + [(f"ynet {t}", read_topic, (t,)) for t in TOPICS] + [("ספורט1", read_sport1, ())]

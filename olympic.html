@@ -139,6 +139,7 @@ dialog[open]{animation:up .3s ease-out}
 .read{padding:22px 32px 32px}
 .read h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:900;margin-top:4px}
 .read .full{font-size:1.2rem;line-height:1.7;max-width:65ch;margin:16px 0 22px}
+.read .more-at{font-weight:600;max-width:65ch;margin:0 0 12px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts a,.acts button{padding:11px 20px;border-radius:6px;font-weight:700;border:2px solid var(--navy);background:#fff;color:var(--navy)}
 .acts .go{background:var(--navy);color:#fff}
@@ -440,7 +441,7 @@ nav a{padding-block:8px}
 <footer><div class="wrap">
   <div class="about"><b>חדשות טובTO</b>
     <p>כל הדברים הטובים שקורים בישראל, במקום אחד.</p>
-    <p>האתר מרכז תקצירים וקישורים לכתבות שפורסמו באתרי חדשות. הכתבות המלאות נמצאות באתרי המקור, והזכויות על הטקסטים והתמונות שייכות להם ולצלמים.</p></div>
+    <p>אנחנו מספרים במילים שלנו על סיפורים טובים שפורסמו באתרי חדשות, ומפנים לכתבה המלאה באתר שפרסם אותה. האיורים מקוריים.</p></div>
   <div><h2>מדורים</h2><ul class="two"><li><a href="heroes.html" data-go="גיבורים בינינו">גיבורים בינינו</a></li><li><a href="community.html" data-go="קהילה">קהילה</a></li><li><a href="music.html" data-go="מוזיקה">מוזיקה</a></li><li><a href="culture.html" data-go="תרבות">תרבות</a></li><li><a href="science.html" data-go="מדע">מדע</a></li><li><a href="health.html" data-go="בריאות">בריאות</a></li><li><a href="environment.html" data-go="סביבה">סביבה</a></li><li><a href="technology.html" data-go="טכנולוגיה">טכנולוגיה</a></li><li><a href="sport.html" data-go="ספורט">ספורט</a></li><li><a href="olympic.html" data-go="ספורט אולימפי">ספורט אולימפי</a></li><li><a href="animals.html" data-go="בעלי חיים">בעלי חיים</a></li><li><a href="#אימוץ כלבים">אימוץ כלבים</a></li></ul></div>
   <div><h2>שירות ויצירת קשר</h2><ul>
     <li><a href="info.html#contact">יצירת קשר</a></li>
@@ -504,7 +505,7 @@ function btn(text, fn, cls){
 function picture(n, eager){
   const box = el("div", "pic");
   const none = () => { box.className = "pic none"; box.replaceChildren(n.category); };
-  if (!/^https:\/\//.test(n.image || "")) { none(); return box; }
+  if (!/^(https:\/\/happynewsil\.com\/|art\/)/.test(n.image || "")) { none(); return box; }  // רק תמונות שלנו
   const img = el("img");
   img.alt = "";
   img.loading = eager ? "eager" : "lazy";
@@ -580,10 +581,11 @@ function card(n, cls = "card", eager){
 // ===== חלון הקריאה =====
 function read(n){
   const box = $("read"), txt = el("div", "read");
-  const go = el("a", "go", "לכתבה המלאה ב", el("bdi", "", n.source));
+  const ours = n.source === "חדשות טובTO";
+  const go = el("a", "go", ours ? "לכתבה המלאה" : /^[A-Za-z]/.test(n.source) ? "לכתבה ב-" : "לכתבה ב", ours ? "" : el("bdi", "", n.source));
   go.href = n.link; go.target = "_blank"; go.rel = "noopener";
   txt.append(el("span", "cat", n.category), el("h2", "", n.title), meta(n),
-    el("p", "full", n.summary || ""), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
+    el("p", "full", n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, share(n, "שיתוף בוואטסאפ"), save(n)));
   const rel = news.filter(x => x !== n && x.category === n.category).slice(0, 3);
   if (rel.length) txt.append(el("h3", "rel", "עוד ב" + n.category), el("div", "rels", ...rel.map(x => card(x))));
   const x = btn("×", () => box.close(), "close");
