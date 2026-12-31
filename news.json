@@ -3,6 +3,303 @@
  "items": [
   {
    "date": "2026-12-31",
+   "category": "גיבורים בינינו",
+   "title": "הדקות הראשונות: איך אדם ברחוב יכול להציל חיים",
+   "summary": "כשהלב מפסיק לפעום, מי שעומד ליד חשוב מאוד. מה עושים עד שהאמבולנס מגיע, ולמה לא צריך להיות רופאים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/first-minutes.html",
+   "image": "https://happynewsil.com/art/first-minutes.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "קהילה",
+   "title": "למה כדאי לדבר עם מי שיושב לידכם באוטובוס",
+   "summary": "רובנו בטוחים שהאדם לידנו רוצה שקט. כשחוקרים ביקשו מאנשים לדבר בכל זאת, קרה משהו נחמד. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/talk-to-strangers.html",
+   "image": "https://happynewsil.com/art/talk-to-strangers.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מוזיקה",
+   "title": "השיר שנתקע בראש: מאיפה הוא בא ואיך נפטרים ממנו",
+   "summary": "חוקרים בדקו אילו שירים נתקעים לנו בראש, ומצאו גם טריק פשוט במיוחד: מסטיק. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/earworm.html",
+   "image": "https://happynewsil.com/art/earworm.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "תרבות",
+   "title": "28 שניות: כמה זמן אנחנו באמת מסתכלים על ציור",
+   "summary": "חוקרים מדדו מבקרים במוזיאון, והתוצאה קצרה יותר ממה שחשבתם. יש דרך אחרת להסתכל. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/slow-looking.html",
+   "image": "https://happynewsil.com/art/slow-looking.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מדע",
+   "title": "להגיד \"שלום\" ולחכות יומיים: וויאג'ר 1 התרחקה יום אור מאיתנו",
+   "summary": "החללית ששוגרה ב-1977 עברה בנובמבר 2026 גבול שאף דבר מעשה ידי אדם לא עבר. והיא עדיין משדרת. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/voyager-light-day.html",
+   "image": "https://happynewsil.com/art/voyager-light-day.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בריאות",
+   "title": "שעתיים בשבוע בטבע: המספר שחוזר במחקר גדול",
+   "summary": "לא צריך יער ולא צריך טיול. חוקרים בדקו כ-20 אלף איש ומצאו מתי מתחילים לראות הבדל. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/nature-two-hours.html",
+   "image": "https://happynewsil.com/art/nature-two-hours.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "סביבה",
+   "title": "הסיפור שנגמר טוב: שכבת האוזון חוזרת",
+   "summary": "בשנות ה-80 גילו חור בשמיים. העולם הסכים לטפל בזה, וזה עובד. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/ozone-comeback.html",
+   "image": "https://happynewsil.com/art/ozone-comeback.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "טכנולוגיה",
+   "title": "עץ אחד גדול מדי: איך טיפה הפכה להמצאה ישראלית",
+   "summary": "מהנדס מים ראה עץ שגדל יותר מכל השכנים שלו. שלושים שנה אחר כך זה שינה את החקלאות. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/drip-irrigation.html",
+   "image": "https://happynewsil.com/art/drip-irrigation.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט",
+   "title": "הוא יכול היה לנצח, ובחר להראות ליריב את קו הסיום",
+   "summary": "מרוץ שדה בספרד, דצמבר 2012. המוביל נעצר מוקדם מדי. מה שקרה אחר כך עוד מסופר היום. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/fair-finish.html",
+   "image": "https://happynewsil.com/art/fair-finish.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט אולימפי",
+   "title": "\"אפשר שתי זהב?\": השאלה הכי יפה של אולימפיאדת טוקיו",
+   "summary": "שני קופצים לגובה, תוצאה זהה, ושופט אחד שהסביר מה האפשרויות. ואז אחד מהם שאל שאלה. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/shared-gold.html",
+   "image": "https://happynewsil.com/art/shared-gold.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בעלי חיים",
+   "title": "המבט הזה של הכלב: מה קורה לשניכם כשאתם מסתכלים זה על זה",
+   "summary": "חוקרים ביפן בדקו הורמון אחד אצל כלבים ואצל הבעלים שלהם. הוא עלה אצל שניהם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/dog-gaze.html",
+   "image": "https://happynewsil.com/art/dog-gaze.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "גיבורים בינינו",
+   "title": "אם תיפלו ברחוב, מישהו יעזור? המצלמות ענו",
+   "summary": "חוקרים צפו בסרטונים ממצלמות אבטחה בשלוש מדינות. התשובה טובה יותר ממה שרובנו חושבים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/strangers-help.html",
+   "image": "https://happynewsil.com/art/strangers-help.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "קהילה",
+   "title": "כוס שוקו אחת: למה מעשה טוב קטן שווה יותר ממה שחשבתם",
+   "summary": "נתנו לזרים שוקו חם ביום קר, ואז שאלו את שני הצדדים איך היה. מי שנתנו טעו בגדול, לטובה. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/small-kindness.html",
+   "image": "https://happynewsil.com/art/small-kindness.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מוזיקה",
+   "title": "צמרמורת ממוזיקה: מה קורה בגוף ברגע הזה",
+   "summary": "השיר עולה, השיער סומר, ולשנייה אחת הכול עוצר. חוקרים הצליחו לראות את זה קורה במוח. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/music-chills.html",
+   "image": "https://happynewsil.com/art/music-chills.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "תרבות",
+   "title": "חצי שעה עם ספר ביום: מה גילו על אנשים שקוראים",
+   "summary": "מחקר ארוך עקב אחרי יותר מ-3,600 אנשים. לקוראי הספרים היה יתרון, ויש גם \"אבל\" חשוב. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/books-years.html",
+   "image": "https://happynewsil.com/art/books-years.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מדע",
+   "title": "דובוני המים: היצור הקטן ששרד את החלל",
+   "summary": "הוא קטן מגרגר חול, יש לו שמונה רגליים שמנמנות, ואולי הוא גר בטחב ליד הבית שלכם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/water-bears.html",
+   "image": "https://happynewsil.com/art/water-bears.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בריאות",
+   "title": "שנת צהריים קצרה: איך לישון 20 דקות ולקום בן אדם",
+   "summary": "למה לפעמים קמים מתנומה רעננים ולפעמים מבולבלים? ההבדל הוא בעיקר בשעון. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/short-nap.html",
+   "image": "https://happynewsil.com/art/short-nap.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "סביבה",
+   "title": "חצי מיליארד ציפורים בשמיים שלנו: למה כולן עוברות דרך ישראל",
+   "summary": "פעמיים בשנה עובר מעלינו אחד המסעות הגדולים בעולם. ובחורף חלק מהאורחים נשארים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/cranes-hula.html",
+   "image": "https://happynewsil.com/art/cranes-hula.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "טכנולוגיה",
+   "title": "מצלמה בתוך גלולה: שיחה בין שכנים שהגיעה לכל העולם",
+   "summary": "מהנדס ורופא נפגשו בבוסטון, והתחילו לחשוב איך לראות מקום בגוף שאי אפשר להגיע אליו. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/pill-camera.html",
+   "image": "https://happynewsil.com/art/pill-camera.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט",
+   "title": "האם הקהל באמת מנצח משחקים? היציעים הריקים ענו",
+   "summary": "בקורונה שיחקו בלי אוהדים. לחוקרים זה היה ניסוי ענק שאי אפשר היה לתכנן. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/home-crowd.html",
+   "image": "https://happynewsil.com/art/home-crowd.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט אולימפי",
+   "title": "חמישה ענפים שיחכו לנו בלוס אנג'לס 2028",
+   "summary": "סקווש סוף סוף בפנים, קריקט חוזר אחרי 128 שנה, ויש גם פוטבול בלי מכות. מדריך קצר למי שרוצה להבין לפני כולם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/la28-new-sports.html",
+   "image": "https://happynewsil.com/art/la28-new-sports.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בעלי חיים",
+   "title": "לפילים יש כנראה שמות, והם קוראים בהם זה לזה",
+   "summary": "חוקרים השמיעו לפילים הקלטות מהרמקול. הם ידעו מתי מדברים אליהם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/elephant-names.html",
+   "image": "https://happynewsil.com/art/elephant-names.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "גיבורים בינינו",
+   "title": "האיש שתרם 1,173 פעמים והציל תינוקות שלא הכיר",
+   "summary": "לג'יימס הריסון מאוסטרליה היה בדם משהו נדיר. במשך יותר מ-60 שנה הוא חזר לתרום אותו, כמעט כל שבועיים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/golden-arm.html",
+   "image": "https://happynewsil.com/art/golden-arm.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "קהילה",
+   "title": "הטוסטר מת? יש מקום שבו זרים יתקנו אותו איתכם",
+   "summary": "זה התחיל באולם קטן באמסטרדם, והיום יש אלפי קבוצות כאלה בעולם. ככה עובד קפה תיקונים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/repair-cafe.html",
+   "image": "https://happynewsil.com/art/repair-cafe.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מוזיקה",
+   "title": "כששרים ביחד, גם הלב מצטרף לקצב",
+   "summary": "חוקרים בשוודיה חיברו זמרים למד דופק. הלבבות שלהם התחילו להאט ולהאיץ יחד. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/choir-hearts.html",
+   "image": "https://happynewsil.com/art/choir-hearts.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "תרבות",
+   "title": "גלידה, מילון, חביתה: המילים שמישהו פשוט המציא",
+   "summary": "אליעזר בן־יהודה חידש כ-220 מילים. את רובן אתם אומרים בלי לחשוב, ויש כמה שנשכחו לגמרי. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/ben-yehuda-words.html",
+   "image": "https://happynewsil.com/art/ben-yehuda-words.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "מדע",
+   "title": "שתלו גרעין בן 2,000 שנה. היום יש עליו תמרים",
+   "summary": "גרעינים שנמצאו בחפירות במדבר יהודה נבטו בערבה. אחר כך הגיע גם הפרי. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/ancient-dates.html",
+   "image": "https://happynewsil.com/art/ancient-dates.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בריאות",
+   "title": "למה אנחנו צוחקים, ומה הצחוק עושה ללחץ",
+   "summary": "רוב הצחוק בכלל לא מגיע מבדיחות. ומה קורה להורמון הלחץ כשצוחקים באמת? כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/laughter.html",
+   "image": "https://happynewsil.com/art/laughter.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "סביבה",
+   "title": "העץ שברחוב שלכם שווה יותר ממזגן",
+   "summary": "חוקרים חישבו מה יקרה אם ערים יהיו קצת יותר ירוקות. התוצאה נמדדת גם בחיי אדם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/city-trees.html",
+   "image": "https://happynewsil.com/art/city-trees.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "טכנולוגיה",
+   "title": "מ-128 דולר לפחות מדולר: איך השמש נעשתה זולה",
+   "summary": "לפני 50 שנה פאנל סולארי היה דבר של לוויינים. היום הוא על הגג של השכנים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/solar-price.html",
+   "image": "https://happynewsil.com/art/solar-price.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט",
+   "title": "האושר של הרצים: זה כנראה לא האנדורפינים",
+   "summary": "שנים אמרו לנו שריצה משחררת אנדורפינים ולכן נעים. ניסוי חכם הראה שהסיפור אחר. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/runners-high.html",
+   "image": "https://happynewsil.com/art/runners-high.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "ספורט אולימפי",
+   "title": "כדורשער: המשחק שבו כולם צריכים לשתוק",
+   "summary": "הכדור מצלצל, העיניים מכוסות, והקהל לא מוציא מילה. ככה משחקים ענף שבו ישראל מהטובות בעולם. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/goalball.html",
+   "image": "https://happynewsil.com/art/goalball.jpg"
+  },
+  {
+   "date": "2026-12-31",
+   "category": "בעלי חיים",
+   "title": "איך אומרים לחתול \"אני חבר\"? ממצמצים לאט",
+   "summary": "חוקרות בבריטניה בדקו את הטריק שבעלי חתולים מכירים כבר שנים. הוא עובד גם על חתולים זרים. כתבה מקורית של חדשות טובTO.",
+   "source": "חדשות טובTO",
+   "link": "https://happynewsil.com/cat-slow-blink.html",
+   "image": "https://happynewsil.com/art/cat-slow-blink.jpg"
+  },
+  {
+   "date": "2026-12-31",
    "category": "ספורט",
    "title": "מכבי תל אביב מובילה, בעיקר עם שחקנים ישראלים",
    "summary": "היתרון בפסגה הוא תשע נקודות. בגלל פציעות שיחקו העונה רק שישה זרים, והישראלים לקחו את המושכות.",

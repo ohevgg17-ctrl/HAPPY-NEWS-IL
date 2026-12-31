@@ -20,7 +20,18 @@ PAGES = {
     "animals": ("בעלי חיים", "סיפורים על בעלי חיים ואימוץ כלבים", "סיפורים וחדשות טובות על בעלי חיים, ומקומות לאימוץ כלבים בכל הארץ."),
 }
 
-ARTICLES = ["olympic-2026", "movement-brain", "anemones", "volunteering"]      # כתבות מקוריות שלנו: שם הקובץ בלי .html
+ARTICLES = ["olympic-2026", "movement-brain", "anemones", "volunteering",
+            "first-minutes", "strangers-help", "golden-arm",
+            "talk-to-strangers", "small-kindness", "repair-cafe",
+            "earworm", "music-chills", "choir-hearts",
+            "slow-looking", "books-years", "ben-yehuda-words",
+            "voyager-light-day", "water-bears", "ancient-dates",
+            "nature-two-hours", "short-nap", "laughter",
+            "ozone-comeback", "cranes-hula", "city-trees",
+            "drip-irrigation", "pill-camera", "solar-price",
+            "fair-finish", "home-crowd", "runners-high",
+            "shared-gold", "la28-new-sports", "goalball",
+            "dog-gaze", "elephant-names", "cat-slow-blink"]      # כתבות מקוריות שלנו: שם הקובץ בלי .html
 
 for name in ("index.html", "info.html", "privacy.html", *(f"{a}.html" for a in ARTICLES)):
     page = Path(name)
