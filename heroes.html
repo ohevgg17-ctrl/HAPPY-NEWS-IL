@@ -636,6 +636,13 @@ function refreshMine(){
 // לחיצה רגילה פותחת את חלון הקריאה. Ctrl+לחיצה פותחת את אתר המקור
 // כתבה מקורית שלנו: נפתחת ישר בעמוד שלה
 const ours = n => n.link.startsWith("https://happynewsil.com/");
+// סדר מעורב: כתבות מאתרים אחרים ושלנו באותו רצף, כל קבוצה לפי תאריך. at הוא המקום של הכתבה הראשונה שלנו, ואחריה אחת מכל שלוש
+function mix(items, at = 1){
+  const own = items.filter(ours), rest = items.filter(n => !ours(n)), out = [];
+  while (own.length || rest.length) out.push((rest.length && (out.length % 3 !== at || !own.length) ? rest : own).shift());
+  return out;
+}
+const place = c => CATEGORIES.indexOf(c) % 2 + 1;  // בחלק מהמדורים שלנו שנייה ובחלק שלישית
 function link(n, ...kids){
   const a = el("a", "", ...kids);
   a.href = n.link;
@@ -664,7 +671,7 @@ function read(n){
   go.href = n.link; go.target = "_blank"; go.rel = "noopener";
   txt.append(el("span", "cat", n.category), el("h2", "", n.title), meta(n),
     el("p", "full", n.long || n.summary || ""), el("p", "more-at", ours ? "רוצים להמשיך לקרוא?" : "רוצים לקרוא את הכתבה המלאה? לחצו על הכפתור ותגיעו לאתר שפרסם אותה."), el("div", "acts", go, likeButton(idOf(n), n.title, true), share(n, "שיתוף בוואטסאפ"), save(n)));
-  const rel = news.filter(x => x !== n && x.category === n.category).slice(0, 3);
+  const rel = mix(news.filter(x => x !== n && x.category === n.category)).slice(0, 3);
   if (rel.length) txt.append(el("h3", "rel", "עוד ב" + n.category), el("div", "rels", ...rel.map(x => card(x))));
   const x = btn("×", () => box.close(), "close");
   x.setAttribute("aria-label", "סגירה");
@@ -697,11 +704,14 @@ function edition(){
   if (new Set(pool.map(n => n.category)).size < 8) pool = news.filter(n => n.image);
   const score = new Map(pool.map(n => [n, (RANK[n.category] || 1) * .4 + (WARM.test(n.title) ? 2.5 : 0) - (COLD.test(n.title) ? 6 : 0)
     - ageOf(n) * .6 - (seen.includes(n.link) ? 9 : 0) + Math.random() * 3]));
-  const best = {};
-  for (const n of pool) if (!best[n.category] || score.get(n) > score.get(best[n.category])) best[n.category] = n;
-  const list = Object.values(best).sort((a, b) => score.get(b) - score.get(a)).slice(0, 8);
-  const lead = list.findIndex(n => !leads.includes(n.category));
-  if (lead > 0) list.unshift(...list.splice(lead, 1));
+  // שלושה סיפורים שלנו וחמישה מאתרים אחרים, כל אחד ממדור אחר
+  const list = [], from = (test, max) => [...pool].filter(test).sort((a, b) => score.get(b) - score.get(a))
+    .forEach(n => { if (max > 0 && !list.some(x => x.category === n.category)) { list.push(n); max--; } });
+  from(ours, 3); from(n => !ours(n), 8 - list.length); from(() => true, 8 - list.length);
+  // מדור שפתח את העמוד לאחרונה לא פותח שוב, והמקום של הסיפורים שלנו משתנה
+  const fresh = n => leads.includes(n.category) ? 1 : 0;
+  list.sort((a, b) => fresh(a) - fresh(b) || score.get(b) - score.get(a));
+  list.splice(0, 8, ...mix(list, Math.floor(Math.random() * 3)));
   const links = list.map(n => n.link);
   issue = {slot, now: links, seen: [...new Set([...links, ...seen])].slice(0, 60), leads: list.slice(0, 1).map(n => n.category).concat(leads).slice(0, 4)};
   try { localStorage.setItem("home", JSON.stringify(issue)); } catch {}
@@ -723,7 +733,7 @@ function home(){
   send.href = "https://wa.me/?text=" + encodeURIComponent("הטוב של היום, במקום אחד:\n" + ROOT);
   send.target = "_blank"; send.rel = "noopener";
   const topics = CATEGORIES.map(c => {
-    const items = news.filter(n => n.category === c && !list.includes(n)).slice(0, 3);
+    const items = mix(news.filter(n => n.category === c && !list.includes(n)), place(c)).slice(0, 3);
     const a = goTo(el("a", "", c), c);
     const pic = el("img"); pic.src = `look/${FILES[c]}.webp`; pic.alt = ""; pic.loading = "lazy"; pic.width = pic.height = 480;
     a.replaceChildren(pic, el("span", "", c));
@@ -755,9 +765,10 @@ function render(){
   document.body.classList.toggle("is-home", isHome);
   if (isHome) home();
   else {
-    const items = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
+    const found = news.filter(n => (!state.mine || mine.ids.has(idOf(n))) &&
       (!state.cat || n.category === state.cat) && (!state.day || n.date === state.day) &&
       (!state.q || (n.title + " " + n.summary + " " + (n.long || "") + " " + n.source).includes(state.q)));
+    const items = state.mine ? found : mix(found, state.cat ? place(state.cat) : 1);
     $("heading").textContent = state.q ? "תוצאות חיפוש: " + state.q : state.mine ? "הכתבות שלי" :
       [state.cat, state.day && fullDate(state.day)].filter(Boolean).join(" · ");
     // בעלי חיים וגיבורים בינינו: כתבה גדולה וארבע קטנות, אחר כך אזור מיוחד, ואז שאר הכתבות
@@ -766,7 +777,7 @@ function render(){
     const top = special && items.length >= 5 ? 5 : 0;
     // בראש המדור: סיפור על כלב מהחודש האחרון, ואם אין, הכתבה החדשה ביותר עם תמונה
     const month = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-    const dog = n => n.image && n.date >= month && /(^|[\s"])ה?כלב(ים|ה)?(?=[\s,:?]|$)/.test(n.title) && !/אימוץ|בית חם/.test(n.title);
+    const dog = n => !ours(n) && n.image && n.date >= month && /(^|[\s"])ה?כלב(ים|ה)?(?=[\s,:?]|$)/.test(n.title) && !/אימוץ|בית חם/.test(n.title);
     if (top) { const d = zoo ? items.findIndex(dog) : -1, i = d < 0 ? items.findIndex(n => n.image) : d; if (i > 0) items.unshift(...items.splice(i, 1)); }
     $("list").classList.toggle("feature", special);
     $("list").dataset.c = state.cat;
@@ -828,7 +839,7 @@ $("adopt").onclick = () => toAdopt(calm ? "instant" : "smooth");
 
 // הפס הרץ: הרשימה מופיעה פעמיים כדי שהתנועה תהיה רציפה
 function ticker(){
-  const items = news.slice(0, 10), ul = $("tick").querySelector("ul");
+  const items = mix(news).slice(0, 10), ul = $("tick").querySelector("ul");
   const li = (n, copy) => { const a = link(n, n.title), x = el("li", "", a); if (copy) { x.ariaHidden = "true"; a.tabIndex = -1; } return x; };
   ul.append(...items.map(n => li(n)), ...(calm ? [] : items.map(n => li(n, true))));
   ul.style.setProperty("--t", items.length * 8 + "s");
