@@ -409,6 +409,19 @@ footer .brand img{width:58px;height:58px}
   .done{padding-top:50px;min-height:600px}
 }
 @media(max-width:600px){.logo{gap:10px}.logo img{width:66px;height:66px}.bar.band h1,#list.feature .bar.band h1{font-size:2.1rem}}
+/* ברכה לשנה החדשה, רק בדף הבית וב-1.1.2027 */
+.ny{position:relative;overflow:hidden;background:var(--navy);color:#fff}
+body:not(.is-home) .ny{display:none}
+.ny .wrap{position:relative;display:flex;align-items:center;justify-content:center;gap:10px 34px;flex-wrap:wrap;padding-block:30px;text-align:center}
+.ny b{font:800 clamp(3.4rem,8vw,5.4rem)/1 var(--serif);color:var(--sun);letter-spacing:.01em}
+.ny div div{text-align:start}
+.ny h2{margin:0;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.15;color:#fff}
+.ny p{margin:4px 0 0;font-size:1.15rem}
+.ny a{padding:11px 20px;border-radius:99px;background:#25d366;color:var(--navy);font-weight:700;text-decoration:none}
+.ny a:hover{background:#fff}.ny a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ny i{position:absolute;top:0;width:10px;height:16px;border-radius:2px;transform:translateY(var(--y)) rotate(var(--r))}
+@media(prefers-reduced-motion:no-preference){.ny i{animation:confetti 2.6s var(--d) cubic-bezier(.2,.7,.3,1) backwards}@keyframes confetti{from{transform:translateY(-40px) rotate(0)}}}
+@media(max-width:600px){.ny .wrap{padding-block:24px}.ny div div{text-align:center}.ny i.in{display:none}}
 </style>
 </head>
 <body>
@@ -895,7 +908,26 @@ load().then(data => {
   $("grid").append(el("p", "empty", "רעננו את הדף. אם זה נמשך, בדקו שהקובץ news.json נמצא ב-GitHub ליד index.html."));
 });
 </script>
-<script>document.getElementById("up").onclick = e => { e.preventDefault(); scrollTo({top: 0, behavior: calm ? "instant" : "smooth"}); };</script>
+<script>document.getElementById("up").onclick = e => { e.preventDefault(); scrollTo({top: 0, behavior: calm ? "instant" : "smooth"}); };// ברכה ל-1.1.2027. מופיעה רק ביום הזה לפי השעון בישראל, ויורדת לבד
+if (new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Jerusalem"}) === "2027-01-01") {
+  const wa = el("a", "", "לשלוח ברכה בוואטסאפ");
+  wa.href = "https://wa.me/?text=" + encodeURIComponent("שנה אזרחית טובה! שתהיה שנה מלאה בחדשות טובות.\n" + ROOT);
+  wa.target = "_blank"; wa.rel = "noopener";
+  wa.addEventListener("click", () => stat("שיתוף/שנה-חדשה", "ברכה לשנה החדשה", true));
+  const ny = el("section", "ny", el("div", "wrap", el("b", "", "2027"), el("div", "", el("h2", "", "שנה אזרחית טובה!"), el("p", "", "שתהיה שנה מלאה בחדשות טובות.")), wa));
+  ny.setAttribute("aria-label", "ברכה לשנה החדשה");
+  const colors = ["#ffcb2e", "#5db4f2", "#f3738a", "#7fd1a0", "#f8eed9"];
+  for (let i = 0; i < 44; i++) {
+    const c = el("i"), side = i % 11;  // רוב הנייר הצבעוני בצדדים, כדי לא להסתיר את הברכה
+    const x = i % 2 ? side * 1.9 : 100 - side * 1.9 - 1;
+    c.className = side > 2 ? "in" : "";
+    c.style.cssText = `left:${x}%;background:${colors[i % 5]};--y:${(i * 37) % 130 + 4}px;--r:${(i * 71) % 180}deg;--d:${(i % 9) * .13}s`;
+    c.setAttribute("aria-hidden", "true");
+    ny.prepend(c);
+  }
+  $("main").before(ny);
+}
+</script>
 <script type="module" src="auth.js"></script>
 </body>
 </html>
